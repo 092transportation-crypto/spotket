@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TermsNote } from "@/components/terms-note";
 import { CountUp } from "@/components/count-up";
 import { LetterFadeHeading } from "@/components/letter-fade-heading";
 import { Reveal } from "@/components/reveal";
@@ -222,6 +223,7 @@ export default function HomePage() {
                   >
                     Get Started
                   </Link>
+                  <TermsNote />
                 </div>
               </Reveal>
             ))}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TermsNote } from "@/components/terms-note";
 import { Reveal } from "@/components/reveal";
 import { TierIcon, StepIcon } from "@/components/icons";
 import {
@@ -159,6 +160,7 @@ export default function ServicesPage() {
               >
                 Get Started
               </Link>
+              <TermsNote />
             </div>
           </Reveal>
         ))}

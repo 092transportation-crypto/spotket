@@ -76,7 +76,7 @@ export default function RefundPolicyPage() {
               </a>{" "}
               and we&apos;ll take a look. See our{" "}
               <Link
-                href="/terms-of-service"
+                href="/terms"
                 className="text-brand-light transition-colors hover:text-white"
               >
                 Terms of Service

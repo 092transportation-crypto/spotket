@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TermsNote } from "@/components/terms-note";
 import { TierIcon, StepIcon } from "@/components/icons";
 import { FaqSection } from "@/components/faq-section";
 import {
@@ -78,6 +79,7 @@ export default function PricingPage() {
             >
               Get Started
             </Link>
+            <TermsNote />
           </div>
         ))}
       </div>

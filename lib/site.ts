@@ -106,7 +106,7 @@ export const SERVICES_FAQ = [
 
 export const LEGAL_LINKS = [
   { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms-of-service", label: "Terms of Service" },
+  { href: "/terms", label: "Terms" },
   { href: "/refund-policy", label: "Refund Policy" },
 ] as const;
 

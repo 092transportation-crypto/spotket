@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
       { source: "/checkout", destination: "/", permanent: true },
       { source: "/about", destination: "/", permanent: true },
       { source: "/about-us", destination: "/", permanent: true },
+      // Old terms URL — the current terms live at /terms.
+      { source: "/terms-of-service", destination: "/terms", permanent: true },
     ];
   },
 };

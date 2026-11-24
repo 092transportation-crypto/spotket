@@ -7,9 +7,10 @@ import { AgentMonitor } from "@/components/admin/agent-monitor";
 import { ClientsSection } from "@/components/admin/clients-section";
 import { DashboardOverview } from "@/components/admin/dashboard-overview";
 import { EmailCampaignsSection } from "@/components/admin/email-campaigns-section";
+import { OutreachSection } from "@/components/admin/outreach-section";
 import { PaymentsTracker } from "@/components/admin/payments-tracker";
 
-const TABS = ["Dashboard", "Leads", "Clients", "Email Campaigns", "Payments", "Agents"] as const;
+const TABS = ["Dashboard", "Leads", "Outreach", "Clients", "Email Campaigns", "Payments", "Agents"] as const;
 type Tab = (typeof TABS)[number];
 
 interface Stats {
@@ -108,6 +109,7 @@ export default function AdminDashboardPage() {
         <div className="mt-6">
           {tab === "Dashboard" && <DashboardOverview stats={stats} activity={activity} />}
           {tab === "Leads" && <AdminLeadsTable />}
+          {tab === "Outreach" && <OutreachSection />}
           {tab === "Clients" && <ClientsSection />}
           {tab === "Email Campaigns" && <EmailCampaignsSection />}
           {tab === "Payments" && <PaymentsTracker />}

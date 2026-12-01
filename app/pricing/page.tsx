@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TermsNote } from "@/components/terms-note";
 import { TierIcon, StepIcon } from "@/components/icons";
 import { FaqSection } from "@/components/faq-section";
 import {
@@ -13,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/pricing",
   "Pricing",
-  "AI automation for small business — $500/month flat. Custom website, AI chatbot, AI receptionist, instant lead alerts, and monthly SEO. No long-term contracts.",
+  "$500/month flat for the Spotket Growth Package: a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. Month to month.",
 );
 
 export default function PricingPage() {
@@ -27,7 +28,7 @@ export default function PricingPage() {
           Simple monthly pricing
         </h1>
         <p className="mt-4 text-base leading-relaxed text-neutral-400">
-          No long-term contracts. Cancel any time.
+          Month to month, no setup fee. Cancel any time with 30 days&apos; notice.
         </p>
       </div>
 
@@ -78,6 +79,7 @@ export default function PricingPage() {
             >
               Get Started
             </Link>
+            <TermsNote />
           </div>
         ))}
       </div>

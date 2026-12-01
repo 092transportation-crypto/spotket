@@ -145,13 +145,13 @@ export default async function LandingPage({ params }: Props) {
         <div className="mx-auto mt-16 max-w-3xl text-center">
           <Reveal className="rounded-2xl border border-white/10 bg-navy-900/60 p-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
-              Plans
+              Pricing
             </p>
             <p className="mt-3 text-2xl font-bold text-white">
-              Starting at ${Math.min(...PRICING_TIERS.map((t) => t.price))}/month
+              ${PRICING_TIERS[0].price}/month, flat
             </p>
             <p className="mt-2 text-sm text-neutral-400">
-              No long-term contracts. Cancel any time.
+              Month to month, no setup fee. Cancel any time with 30 days&apos; notice.
             </p>
           </Reveal>
         </div>

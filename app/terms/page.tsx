@@ -100,12 +100,15 @@ export default function TermsPage() {
           <Section title="3. Term and cancellation">
             <Bullets>
               <li>
-                <B>No minimum term.</B> The agreement runs month to month from
-                the Start Date.
+                <B>3-month minimum.</B> The first 3 months from the Start Date
+                are the minimum term. After that, the agreement continues month
+                to month.
               </li>
               <li>
-                Either party can cancel at any time with{" "}
-                <B>30 days&apos; written notice</B> (email is fine).
+                Either party can cancel with{" "}
+                <B>30 days&apos; written notice</B> (email is fine). Notice
+                given during the minimum term takes effect at the end of the
+                3 months or 30 days after the notice, whichever is later.
               </li>
               <li>Months already paid are not refunded.</li>
               <li>

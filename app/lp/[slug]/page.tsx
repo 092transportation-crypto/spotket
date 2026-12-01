@@ -151,7 +151,7 @@ export default async function LandingPage({ params }: Props) {
               ${PRICING_TIERS[0].price}/month, flat
             </p>
             <p className="mt-2 text-sm text-neutral-400">
-              Month to month, no setup fee. Cancel any time with 30 days&apos; notice.
+              3-month minimum, then month to month. No setup fee. Cancel with 30 days&apos; notice.
             </p>
           </Reveal>
         </div>

@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/pricing",
   "Pricing",
-  "$500/month flat for the Spotket Growth Package: a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. Month to month.",
+  "$500/month flat for the Spotket Growth Package: a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. 3-month minimum, then month to month.",
 );
 
 export default function PricingPage() {
@@ -28,7 +28,7 @@ export default function PricingPage() {
           Simple monthly pricing
         </h1>
         <p className="mt-4 text-base leading-relaxed text-neutral-400">
-          Month to month, no setup fee. Cancel any time with 30 days&apos; notice.
+          3-month minimum, then month to month. No setup fee. Cancel with 30 days&apos; notice.
         </p>
       </div>
 

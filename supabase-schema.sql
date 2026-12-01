@@ -102,7 +102,10 @@ create table if not exists clients (
   created_at timestamptz not null default now()
 );
 
-create table if not exists payments (
+-- Spotket's own payments table. This Supabase project is shared with the
+-- 92 Limo platform: `payments` belongs to 92 Limo (reservation payments) and
+-- must not be used or altered by Spotket.
+create table if not exists spotket_payments (
   id uuid primary key default gen_random_uuid(),
   client_id uuid references clients(id) on delete cascade,
   lead_id uuid references leads(id) on delete set null,
@@ -114,15 +117,8 @@ create table if not exists payments (
   created_at timestamptz not null default now(),
   paid_at timestamptz
 );
-
--- Repairs an older `payments` table created before client_id/paid_at existed
--- in this file (PostgREST error: "Could not find the 'client_id' column of
--- 'payments' in the schema cache" / "column payments.paid_at does not
--- exist"). `create table if not exists` above is a no-op once the table
--- already exists, so these columns never land on an existing table without
--- this. Safe to re-run — add column if not exists is idempotent.
-alter table payments add column if not exists client_id uuid references clients(id) on delete cascade;
-alter table payments add column if not exists paid_at timestamptz;
+-- Server-side service-role access only; no public (anon) access.
+alter table spotket_payments enable row level security;
 notify pgrst, 'reload schema';
 
 create table if not exists email_campaigns (
@@ -174,8 +170,9 @@ create index if not exists agent_activity_log_created_idx on agent_activity_log 
 create index if not exists blog_posts_published_idx on blog_posts (published_at desc);
 create index if not exists landing_pages_published_idx on landing_pages (published_at desc);
 create index if not exists clients_status_idx on clients (status);
-create index if not exists payments_status_idx on payments (status);
-create index if not exists payments_created_idx on payments (created_at desc);
+create index if not exists spotket_payments_status_idx on spotket_payments (status);
+create index if not exists spotket_payments_created_idx on spotket_payments (created_at desc);
+create index if not exists spotket_payments_paid_idx on spotket_payments (paid_at) where status = 'paid';
 create index if not exists email_recipients_campaign_idx on email_recipients (campaign_id);
 create index if not exists email_recipients_follow_up_idx on email_recipients (sent_at) where status = 'sent' and follow_up_sent = false;
 create index if not exists client_chat_messages_client_idx on client_chat_messages (client_id, created_at);

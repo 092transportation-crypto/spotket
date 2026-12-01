@@ -681,6 +681,13 @@ export async function insertClient(input: {
   return data as Client;
 }
 
+/**
+ * Spotket's own payments table. This Supabase project is shared with the
+ * 92 Limo platform, whose reservation payments live in `payments`; Spotket
+ * must never read or write that table.
+ */
+export const PAYMENTS_TABLE = "spotket_payments";
+
 export interface Payment {
   id: string;
   client_id: string | null;
@@ -697,7 +704,7 @@ export interface Payment {
 export async function listPayments(): Promise<Payment[]> {
   const client = getClient();
   if (!client) return [];
-  const { data, error } = await client.from("payments").select("*").order("created_at", { ascending: false });
+  const { data, error } = await client.from(PAYMENTS_TABLE).select("*").order("created_at", { ascending: false });
   if (error) {
     console.error("listPayments failed:", error.message);
     return [];
@@ -715,7 +722,7 @@ export async function insertPayment(input: {
 }): Promise<Payment | null> {
   const client = getClient();
   if (!client) return null;
-  const { data, error } = await client.from("payments").insert(input).select("*").single();
+  const { data, error } = await client.from(PAYMENTS_TABLE).insert(input).select("*").single();
   if (error) {
     console.error("insertPayment failed:", error.message);
     return null;
@@ -728,7 +735,7 @@ export async function updatePaymentStatus(id: string, status: PaymentStatus): Pr
   if (!client) return false;
   const updates: { status: PaymentStatus; paid_at?: string } = { status };
   if (status === "paid") updates.paid_at = new Date().toISOString();
-  const { error } = await client.from("payments").update(updates).eq("id", id);
+  const { error } = await client.from(PAYMENTS_TABLE).update(updates).eq("id", id);
   if (error) {
     console.error("updatePaymentStatus failed:", error.message);
     return false;
@@ -740,7 +747,7 @@ export async function updatePaymentStatus(id: string, status: PaymentStatus): Pr
 export async function listPaymentsEnriched(): Promise<Array<Payment & { label: string }>> {
   const client = getClient();
   if (!client) return [];
-  const { data, error } = await client.from("payments").select("*").order("created_at", { ascending: false });
+  const { data, error } = await client.from(PAYMENTS_TABLE).select("*").order("created_at", { ascending: false });
   if (error) {
     console.error("listPaymentsEnriched failed:", error.message);
     return [];
@@ -765,7 +772,7 @@ export async function findPaymentByStripeLinkId(stripeLinkId: string): Promise<P
   const client = getClient();
   if (!client) return null;
   const { data, error } = await client
-    .from("payments")
+    .from(PAYMENTS_TABLE)
     .select("*")
     .eq("stripe_payment_link_id", stripeLinkId)
     .order("created_at", { ascending: false })
@@ -804,7 +811,7 @@ export async function revenueLast30Days(days = 30): Promise<Array<{ date: string
   const since = new Date(today);
   since.setDate(since.getDate() - (days - 1));
   const { data, error } = await client
-    .from("payments")
+    .from(PAYMENTS_TABLE)
     .select("amount, paid_at")
     .eq("status", "paid")
     .gte("paid_at", since.toISOString());

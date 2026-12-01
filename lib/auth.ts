@@ -5,7 +5,7 @@
  * knowing SESSION_SECRET. Verified in proxy.ts on every /admin and
  * /api/admin/* request, server-side only.
  */
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHash, createHmac, scryptSync, timingSafeEqual } from "crypto";
 
 export const SESSION_COOKIE = "spotket_admin_session";
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -34,13 +34,34 @@ export function verifySessionToken(token: string | undefined | null): boolean {
   return timingSafeEqual(a, b);
 }
 
-/** Compares the submitted admin password against ADMIN_DASHBOARD_PASSWORD. */
+/**
+ * Admin password check.
+ *   ADMIN_DASHBOARD_PASSWORD_HASH  scrypt:N:r:p:<salt b64url>:<hash b64url>
+ *                                  (preferred; set with `node scripts/set-admin-password.mjs`)
+ *   ADMIN_DASHBOARD_PASSWORD       plain-text fallback (legacy), only if no hash is set
+ * The hash uses ":" separators because Next.js expands "$" inside .env files.
+ */
 export function checkAdminPassword(submitted: string): boolean {
-  const expected = process.env.ADMIN_DASHBOARD_PASSWORD;
-  if (!expected || !submitted) return false;
-  const a = Buffer.from(submitted);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length) return false;
+  if (!submitted) return false;
+  const stored = process.env.ADMIN_DASHBOARD_PASSWORD_HASH;
+  if (stored) {
+    const m = stored.match(/^scrypt:(\d+):(\d+):(\d+):([\w-]+):([\w-]+)$/);
+    if (!m) return false;
+    const [, N, r, p, salt, hash] = m;
+    const expected = Buffer.from(hash, "base64url");
+    const actual = scryptSync(submitted, Buffer.from(salt, "base64url"), expected.length, {
+      N: Number(N),
+      r: Number(r),
+      p: Number(p),
+      maxmem: 128 * Number(N) * Number(r) * 2,
+    });
+    return actual.length === expected.length && timingSafeEqual(actual, expected);
+  }
+  const legacy = process.env.ADMIN_DASHBOARD_PASSWORD;
+  if (!legacy) return false;
+  // Compare digests so the check doesn't reveal the password's length.
+  const a = createHash("sha256").update(submitted).digest();
+  const b = createHash("sha256").update(legacy).digest();
   return timingSafeEqual(a, b);
 }
 

@@ -369,6 +369,19 @@ export async function contentStats() {
   };
 }
 
+/**
+ * Blog posts hidden from the site (list, post page → 404, sitemap) without
+ * deleting them from the database (2026-12-01, owner's request: they claim
+ * things that aren't true or backed by real numbers). Remove a slug here to
+ * show the post again.
+ */
+export const HIDDEN_BLOG_SLUGS: readonly string[] = [
+  "92-transportation-extra-bookings-with-ai", // made-up "5 extra bookings" case study, old business name
+  "why-small-businesses-lose-40-percent-of-inquiries", // unsourced "40% of inquiries" claim
+];
+export const isHiddenBlogSlug = (slug: string) => HIDDEN_BLOG_SLUGS.includes(slug);
+export const visibleBlogPosts = <T extends { slug: string }>(rows: T[]) => rows.filter((r) => !isHiddenBlogSlug(r.slug));
+
 export async function listBlogPosts() {
   const client = getClient();
   if (!client) return [];
@@ -377,10 +390,11 @@ export async function listBlogPosts() {
     console.error("listBlogPosts failed:", error.message);
     return [];
   }
-  return data ?? [];
+  return visibleBlogPosts(data ?? []);
 }
 
 export async function getBlogPost(slug: string) {
+  if (isHiddenBlogSlug(slug)) return null;
   const client = getClient();
   if (!client) return null;
   const { data, error } = await client.from("blog_posts").select("*").eq("slug", slug).maybeSingle();

@@ -35,7 +35,10 @@ export async function GET(request: NextRequest) {
   const topic = pickTopic(recentTopics);
 
   const system = `You write SEO-optimized blog posts for Spotket, an AI automation and web design agency for small businesses. Output ONLY valid JSON (no markdown fences, no commentary) matching exactly:
-{"title": string, "metaDescription": string (<=160 chars), "excerpt": string (1-2 sentences), "bodyMarkdown": string (800-1200 words, uses ## for H2 section headings, ends with a short call-to-action to visit /contact)}`;
+{"title": string, "metaDescription": string (<=160 chars), "excerpt": string (1-2 sentences), "bodyMarkdown": string (800-1200 words, uses ## for H2 section headings, ends with a short call-to-action to visit /contact)}
+Rules:
+- Never invent statistics, percentages, client names, case studies, testimonials, quotes or results. Don't name any client.
+- If you mention pricing: one plan, $500/month, no setup fee, 3-month minimum then month to month, 30 days' notice to cancel. Never state any other price or contract term.`;
 
   const result = await callAnthropic({
     system,

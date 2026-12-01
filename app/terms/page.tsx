@@ -39,9 +39,8 @@ export default function TermsPage() {
           <div className="space-y-3">
             <p>
               These terms are between{" "}
-              <B>92 Transportation LLC, doing business as Spotket</B>{" "}
-              (&quot;Spotket&quot;), 5903 Tamar Dr, Unit 1, Columbia, MD 21045,
-              and any business that buys or uses Spotket&apos;s services
+              <B>Spotket LLC, a Maryland limited liability company</B>{" "}
+              (&quot;Spotket&quot;), and any business that buys or uses Spotket&apos;s services
               (&quot;Client&quot;). The &quot;Start Date&quot; is the date of
               Client&apos;s first payment.
             </p>
@@ -51,7 +50,7 @@ export default function TermsPage() {
                 these terms.
               </B>
             </p>
-            <p className="text-neutral-500">Last updated: November 24, 2026</p>
+            <p className="text-neutral-500">Last updated: December 1, 2026</p>
           </div>
 
           <Section title="1. Services">

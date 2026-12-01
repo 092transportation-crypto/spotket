@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import { InitialsAvatar } from "@/components/icons";
 import { FaqSection } from "@/components/faq-section";
 import {
   BUSINESS_PHOTO,
   CASE_STUDIES,
+  LIMO_RESULT,
   RESULTS_COMPARISON,
   RESULTS_FAQ,
   RESULTS_IMAGE,
@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/results",
   "Results",
-  "See how AI automation gets small businesses more bookings — real results for 92 Transportation, DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service.",
+  "See how AI automation gets small businesses more bookings — real results for 92 Limo, DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service.",
 );
 
 const BEFORE = [
@@ -76,25 +76,18 @@ export default function ResultsPage() {
             Case Study
           </p>
           <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-            92 Transportation
+            {LIMO_RESULT.business}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-white">
-            Our client 92 Transportation saw zero missed inquiries after
-            setup.
+            {LIMO_RESULT.clicks} Google clicks in 28 days, up from{" "}
+            {LIMO_RESULT.prevClicks} the month before.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-            Before Spotket Digital, every inquiry that came in outside office
-            hours was a coin flip — answered in the morning, or lost to a
-            competitor overnight. After rolling out the AI chatbot and
-            booking automation, every lead gets an instant response and an
-            immediate alert to staff, day or night.
+            {LIMO_RESULT.impressions} search impressions ({LIMO_RESULT.impressionsChange}) on
+            92limo.com, the website we built and manage. {LIMO_RESULT.period}, from Google Search
+            Console.
           </p>
-          <div className="mt-5 flex items-center justify-center gap-3">
-            <InitialsAvatar name="92 Transportation" />
-            <span className="text-sm text-neutral-400">
-              Owner, 92 Transportation
-            </span>
-          </div>
+          <p className="mt-4 text-xs text-neutral-500">{LIMO_RESULT.note}</p>
         </div>
       </Reveal>
 
@@ -196,15 +189,6 @@ export default function ResultsPage() {
                 ))}
               </ul>
 
-              <blockquote className="mt-5 flex-1 rounded-xl border border-white/10 bg-white/5 p-4 text-sm leading-relaxed text-neutral-300 italic">
-                &ldquo;{study.quote}&rdquo;
-                <footer className="mt-3 flex items-center gap-2.5 not-italic">
-                  <InitialsAvatar name={study.business} />
-                  <span className="text-xs font-semibold text-neutral-500">
-                    {study.quoteAttribution}
-                  </span>
-                </footer>
-              </blockquote>
             </div>
           </Reveal>
         ))}

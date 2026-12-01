@@ -116,6 +116,21 @@ export const RESULTS_STATS = [
   { value: "24/7", label: "AI Coverage" },
 ] as const;
 
+/**
+ * 92 Limo (92limo.com): REAL numbers from Google Search Console only.
+ * Update them from Search Console with the exact dates; never estimate.
+ * Pulled 2026-12-01: Nov 2–29, 2026 vs the 28 days before (Oct 5–Nov 1).
+ */
+export const LIMO_RESULT = {
+  business: "92 Limo",
+  period: "Nov 2–29, 2026",
+  clicks: 111,
+  prevClicks: 60,
+  impressions: "17,544",
+  impressionsChange: "up 72% from the month before",
+  note: "92 Limo is a family business we work with.",
+} as const;
+
 export const CASE_STUDIES = [
   {
     business: "DCA Limos",
@@ -129,9 +144,6 @@ export const CASE_STUDIES = [
       "No more after-hours leads lost to voicemail",
       "A steady stream of new Google reviews without manual follow-up",
     ],
-    quote:
-      "Before Spotket, after-hours inquiries went to voicemail and were often lost. Now every inquiry gets an instant AI response, and the team gets a text the moment a lead comes in.",
-    quoteAttribution: "Owner, DCA Limos",
   },
   {
     business: "BWI Chauffeur",
@@ -145,9 +157,6 @@ export const CASE_STUDIES = [
       "New booking requests get routed to the team immediately",
       "Reviews now come in automatically after every trip",
     ],
-    quote:
-      "We used to lose rides because we couldn't answer fast enough during our busiest hours. Now the AI handles it instantly, day or night.",
-    quoteAttribution: "Owner, BWI Chauffeur",
   },
   {
     business: "IAD Airport Limo",
@@ -161,9 +170,6 @@ export const CASE_STUDIES = [
       "The team can focus on bookings that are ready to close",
       "A faster, cleaner website experience for every visitor",
     ],
-    quote:
-      "The AI chatbot answers the questions we used to repeat all day, so our team can focus on the bookings that matter.",
-    quoteAttribution: "Owner, IAD Airport Limo",
   },
   {
     business: "MSY Limo Service",
@@ -177,9 +183,6 @@ export const CASE_STUDIES = [
       "A steady increase in new reviews with zero manual follow-up",
       "Faster responses to every incoming inquiry",
     ],
-    quote:
-      "We don't have to remember to ask for reviews anymore — it just happens after every ride.",
-    quoteAttribution: "Owner, MSY Limo Service",
   },
 ] as const;
 
@@ -395,7 +398,7 @@ export const RESULTS_FAQ = [
   {
     question: "Are these real businesses?",
     answer:
-      "Yes. 92 Transportation, DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service are all real Spotket clients.",
+      "Yes. 92 Limo (a family business we work with), DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service are all real Spotket clients.",
   },
   {
     question: "Do you only work with limo and transportation companies?",

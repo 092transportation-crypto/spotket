@@ -5,7 +5,7 @@ import { CountUp } from "@/components/count-up";
 import { LetterFadeHeading } from "@/components/letter-fade-heading";
 import { Reveal } from "@/components/reveal";
 import { TrustBadges } from "@/components/trust-badges";
-import { TierIcon, StepIcon, InitialsAvatar } from "@/components/icons";
+import { TierIcon, StepIcon } from "@/components/icons";
 import { ServicesSlider } from "@/components/services-slider";
 import { FaqSection } from "@/components/faq-section";
 import { ExploreLinks } from "@/components/explore-links";
@@ -17,6 +17,7 @@ import {
   HOME_FAQ,
   HOW_IT_WORKS_STEPS,
   LANDING_PAGES,
+  LIMO_RESULT,
   MISSED_INQUIRIES_STAT,
   OFFICE_HERO_IMAGE,
   PHOTO_ENHANCEMENT,
@@ -346,15 +347,14 @@ export default function HomePage() {
               Real Results
             </p>
             <p className="mt-4 text-xl font-semibold text-white sm:text-2xl">
-              &ldquo;Our client 92 Transportation saw zero missed inquiries
-              after setup.&rdquo;
+              {LIMO_RESULT.clicks} Google clicks in 28 days for 92 Limo, up from{" "}
+              {LIMO_RESULT.prevClicks} the month before.
             </p>
-            <div className="mt-5 flex items-center justify-center gap-3 lg:justify-start">
-              <InitialsAvatar name="92 Transportation" />
-              <span className="text-sm text-neutral-400">
-                Owner, 92 Transportation
-              </span>
-            </div>
+            <p className="mt-3 text-sm text-neutral-400">
+              {LIMO_RESULT.impressions} search impressions ({LIMO_RESULT.impressionsChange}) on the
+              website we built and manage, {LIMO_RESULT.period}. Source: Google Search Console.
+            </p>
+            <p className="mt-2 text-xs text-neutral-500">{LIMO_RESULT.note}</p>
             <div className="mt-8">
               <Link
                 href="/results"

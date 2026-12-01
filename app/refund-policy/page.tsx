@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/refund-policy",
   "Refund Policy",
-  `${SITE_NAME}'s refund policy — months already paid are not refunded, and you can cancel any time with 30 days' notice.`,
+  `${SITE_NAME}'s refund policy — months already paid are not refunded. 3-month minimum, then month to month; cancel with 30 days' notice.`,
 );
 
 export default function RefundPolicyPage() {
@@ -24,7 +24,7 @@ export default function RefundPolicyPage() {
 
         <div className="mt-10 rounded-2xl border border-brand/30 bg-gradient-to-br from-brand/15 via-navy-900 to-accent/15 p-6 text-center">
           <p className="text-lg font-semibold text-white">
-            Paid months are not refunded. Cancel any time with 30 days&apos; notice.
+            Paid months are not refunded. 3-month minimum, then cancel with 30 days&apos; notice.
           </p>
         </div>
 
@@ -44,9 +44,11 @@ export default function RefundPolicyPage() {
           <section>
             <h2 className="text-lg font-semibold text-white">Cancellation</h2>
             <p className="mt-3">
-              There is no minimum term and no cancellation fee. You can cancel
-              at any time with 30 days&apos; written notice (email is fine), as
-              set out in our{" "}
+              There is a 3-month minimum term, then the plan is month to month
+              with no cancellation fee. You can cancel with 30 days&apos;
+              written notice (email is fine); notice given during the first 3
+              months takes effect at the end of the 3 months or 30 days later,
+              whichever is later, as set out in our{" "}
               <Link href="/terms" className="text-brand-light transition-colors hover:text-white">
                 Terms of Service
               </Link>

@@ -29,7 +29,7 @@ export const PRICING_TIERS = [
       "Text alerts to your phone when the assistant captures a new lead",
       "3–4 SEO blog posts per week about your business and service area",
       "A monthly report of leads, website visitors and search performance",
-      "Month to month, no setup fee. Cancel any time with 30 days' notice",
+      "3-month minimum, then month to month. No setup fee. Cancel with 30 days' notice",
     ],
     featured: true,
     icon: "rocket",
@@ -84,7 +84,7 @@ export const SERVICES_FAQ = [
   {
     question: "Do I need a contract?",
     answer:
-      "There is no minimum term. It's month to month, and you can cancel any time with 30 days' written notice. Our Terms of Service cover the details.",
+      "Yes, a short one: there's a 3-month minimum, then it's month to month. You can cancel with 30 days' written notice. Our Terms of Service cover the details.",
   },
   {
     question: "What businesses do you work with?",
@@ -94,7 +94,7 @@ export const SERVICES_FAQ = [
   {
     question: "What if I want to cancel?",
     answer:
-      "Email us at least 30 days before you want to stop. There is no cancellation fee. Months already paid are not refunded.",
+      "Email us at least 30 days before you want to stop. The first 3 months are the minimum; after that, there's no cancellation fee. Months already paid are not refunded.",
   },
 ] as const;
 
@@ -270,7 +270,7 @@ export const WHAT_YOU_GET = [
   "Text alerts to your phone for every new lead",
   "3–4 SEO blog posts per week",
   "A monthly report of leads, website visitors and search performance",
-  "Month to month, no setup fee",
+  "3-month minimum, then month to month. No setup fee",
 ] as const;
 
 export const HERO_IMAGE = {
@@ -342,7 +342,7 @@ export const PRICING_FAQ = [
   {
     question: "What happens if I want to cancel?",
     answer:
-      "There is no minimum term. Cancel any time with 30 days' written notice (email is fine). Months already paid are not refunded.",
+      "There's a 3-month minimum, then it's month to month. Cancel with 30 days' written notice (email is fine). Months already paid are not refunded.",
   },
 ] as const;
 
@@ -507,7 +507,7 @@ export const LANDING_PAGES = [
       {
         question: "Is there a contract?",
         answer:
-          "There is no minimum term. It's month to month, and you can cancel any time with 30 days' written notice.",
+          "There's a 3-month minimum, then it's month to month. You can cancel with 30 days' written notice.",
       },
       {
         question: "How fast can a cleaning company get set up?",
@@ -789,7 +789,7 @@ export const LANDING_PAGES = [
     keyword: "booking automation for small business",
     metaTitle: "Booking Automation for Small Business | Spotket Digital",
     metaDescription:
-      "Booking requests on your website get a 24/7 AI chat answer and a text alert to your phone. $500/month flat, month to month.",
+      "Booking requests on your website get a 24/7 AI chat answer and a text alert to your phone. $500/month flat, 3-month minimum, then month to month.",
     h1: "Booking Automation for Small Business",
     heroSubheading:
       "Every booking question on your website gets an answer, and you get a text with the details.",

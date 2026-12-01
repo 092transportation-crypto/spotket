@@ -44,8 +44,8 @@ export default function ServicesPage() {
           Everything you need to automate growth
         </h1>
         <p className="mt-4 text-base leading-relaxed text-neutral-400">
-          One flat monthly plan. Month to month, no setup fee. Cancel any
-          time with 30 days&apos; notice.
+          One flat monthly plan. 3-month minimum, then month to month. No
+          setup fee. Cancel with 30 days&apos; notice.
         </p>
       </div>
 

@@ -124,7 +124,7 @@ export function buildFollowUpEmail(
     "",
     `For 92 Limo, a family business we work with in Maryland, the website we built and manage got ${LIMO_RESULT.clicks} clicks from Google in 28 days (${LIMO_RESULT.period}), up from ${LIMO_RESULT.prevClicks} the month before (Google Search Console).`,
     "",
-    "It's $500/month, month to month, with no setup fee.",
+    "It's $500/month with no setup fee: a 3-month minimum, then month to month.",
     "",
     "Would you be open to a quick 10 minute call this week?",
     "",
@@ -138,7 +138,7 @@ export function buildFollowUpEmail(
       `<p style="font-size:15px;line-height:1.6;">I wanted to follow up on your interest in Spotket.</p>` +
       `<p style="font-size:15px;line-height:1.6;">I help small businesses like yours get more customers using AI — we build a custom website, add a 24/7 AI chat assistant that texts you every new lead, and publish 3–4 SEO blog posts a week.</p>` +
       `<p style="font-size:15px;line-height:1.6;">For <strong>92 Limo</strong>, a family business we work with in Maryland, the website we built and manage got <strong>${LIMO_RESULT.clicks} clicks from Google in 28 days</strong> (${LIMO_RESULT.period}), up from ${LIMO_RESULT.prevClicks} the month before (Google Search Console).</p>` +
-      `<p style="font-size:15px;line-height:1.6;">It&#39;s <strong>$500/month</strong>, month to month, with no setup fee.</p>` +
+      `<p style="font-size:15px;line-height:1.6;">It&#39;s <strong>$500/month</strong> with no setup fee: a 3-month minimum, then month to month.</p>` +
       `<p style="font-size:15px;line-height:1.6;">Would you be open to a quick 10 minute call this week?</p>` +
       `<div style="text-align:center;margin:24px 0;">` +
       `<a href="${BOOKING_URL}" style="display:inline-block;background:linear-gradient(100deg,#6366f1,#4f46e5 55%,#a855f7);color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;padding:14px 32px;border-radius:999px;">Book a Call</a>` +

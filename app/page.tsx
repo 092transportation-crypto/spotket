@@ -36,7 +36,7 @@ const exploreLinks = LANDING_PAGES.filter((page) =>
 export const metadata = pageMetadata(
   "/",
   "Spotket | AI Automation That Gets Small Businesses More Customers",
-  "We build your small business website, add a 24/7 AI chat assistant that texts you every new lead, and publish 3–4 SEO blog posts a week. $500/month, month to month.",
+  "We build your small business website, add a 24/7 AI chat assistant that texts you every new lead, and publish 3–4 SEO blog posts a week. $500/month, 3-month minimum, then month to month.",
 );
 
 const localBusinessSchema = {
@@ -169,7 +169,7 @@ export default function HomePage() {
               Pricing
             </p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-              One flat plan. Month to month.
+              One flat plan. 3-month minimum, then month to month.
             </h2>
           </Reveal>
 

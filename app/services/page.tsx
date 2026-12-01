@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/services",
   "Services",
-  "AI automation for small business and AI chatbots for limo companies — custom website, AI chatbot, AI receptionist, instant lead alerts, and monthly SEO. $500/month flat.",
+  "Websites and AI chat assistants for small businesses and limo companies: a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. $500/month flat.",
 );
 
 const servicesFaqSchema = {
@@ -44,8 +44,8 @@ export default function ServicesPage() {
           Everything you need to automate growth
         </h1>
         <p className="mt-4 text-base leading-relaxed text-neutral-400">
-          One flat monthly plan, built to run on its own. No long-term
-          contracts. Cancel any time.
+          One flat monthly plan. Month to month, no setup fee. Cancel any
+          time with 30 days&apos; notice.
         </p>
       </div>
 

@@ -18,7 +18,6 @@ import {
   HOW_IT_WORKS_STEPS,
   LANDING_PAGES,
   LIMO_RESULT,
-  MISSED_INQUIRIES_STAT,
   OFFICE_HERO_IMAGE,
   PHOTO_ENHANCEMENT,
   PRICING_TIERS,
@@ -37,7 +36,7 @@ const exploreLinks = LANDING_PAGES.filter((page) =>
 export const metadata = pageMetadata(
   "/",
   "Spotket | AI Automation That Gets Small Businesses More Customers",
-  "We build custom websites, AI chatbots, and AI receptionists for small businesses — plus monthly SEO to grow your Google rankings. Stop missing inquiries. $500/month, no contracts.",
+  "We build your small business website, add a 24/7 AI chat assistant that texts you every new lead, and publish 3–4 SEO blog posts a week. $500/month, month to month.",
 );
 
 const localBusinessSchema = {
@@ -101,14 +100,9 @@ export default function HomePage() {
               className="animate-fade-up mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg lg:mx-0"
               style={{ animationDelay: "0.5s" }}
             >
-              We build AI systems that respond to every customer 24/7 so you
-              never lose another booking.
-            </p>
-            <p
-              className="animate-fade-up mx-auto mt-4 max-w-xl text-sm font-semibold text-brand-light sm:text-base lg:mx-0"
-              style={{ animationDelay: "0.55s" }}
-            >
-              {MISSED_INQUIRIES_STAT}
+              We build your website, add a 24/7 AI chat assistant that answers
+              customer questions and texts you every new lead, and publish SEO
+              blog posts every week.
             </p>
             <div
               className="animate-fade-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start"
@@ -175,7 +169,7 @@ export default function HomePage() {
               Pricing
             </p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-              One flat plan. No long-term contracts.
+              One flat plan. Month to month.
             </h2>
           </Reveal>
 
@@ -301,7 +295,7 @@ export default function HomePage() {
               How It Works
             </p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-              Up and running in 48 hours
+              From first call to launch
             </h2>
           </Reveal>
 

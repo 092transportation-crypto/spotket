@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/contact",
   "Contact",
-  "Book a free automation audit with Spotket Digital — AI automation for small business, including AI chatbots and AI receptionists that get you more bookings.",
+  "Book a free automation audit with Spotket Digital — AI automation for small business, including a new website, a 24/7 AI chat assistant and text alerts for every new lead.",
 );
 
 export default function ContactPage() {

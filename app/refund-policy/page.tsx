@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/refund-policy",
   "Refund Policy",
-  `${SITE_NAME}'s refund policy — all sales are final, and you can cancel anytime for future months.`,
+  `${SITE_NAME}'s refund policy — months already paid are not refunded, and you can cancel any time with 30 days' notice.`,
 );
 
 export default function RefundPolicyPage() {
@@ -19,12 +19,12 @@ export default function RefundPolicyPage() {
           Refund Policy
         </h1>
         <p className="mt-4 text-sm text-neutral-500">
-          Last updated: October 20, 2026
+          Last updated: December 1, 2026
         </p>
 
         <div className="mt-10 rounded-2xl border border-brand/30 bg-gradient-to-br from-brand/15 via-navy-900 to-accent/15 p-6 text-center">
           <p className="text-lg font-semibold text-white">
-            All sales are final. Cancel anytime for future months.
+            Paid months are not refunded. Cancel any time with 30 days&apos; notice.
           </p>
         </div>
 
@@ -44,11 +44,14 @@ export default function RefundPolicyPage() {
           <section>
             <h2 className="text-lg font-semibold text-white">Cancellation</h2>
             <p className="mt-3">
-              You can cancel your plan at any time, with no cancellation fees
-              and no questions asked. Cancelling stops billing for future
-              months — it does not refund the current billing period you have
-              already paid for. Your service will remain active through the
-              end of the period already billed.
+              There is no minimum term and no cancellation fee. You can cancel
+              at any time with 30 days&apos; written notice (email is fine), as
+              set out in our{" "}
+              <Link href="/terms" className="text-brand-light transition-colors hover:text-white">
+                Terms of Service
+              </Link>
+              . Billing stops after the notice period ends. Months already
+              paid are not refunded.
             </p>
           </section>
 

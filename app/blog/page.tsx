@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata(
   "/blog",
   "Blog",
-  "AI automation for small business, AI receptionists, automated review requests, and tips to get more bookings with AI — from Spotket Digital.",
+  "Tips on small business websites, AI chat assistants, lead alerts and local SEO, from Spotket Digital.",
 );
 
 export default async function BlogIndexPage() {

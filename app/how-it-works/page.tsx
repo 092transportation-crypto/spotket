@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/how-it-works",
   "How It Works",
-  "Our four-step process to get more bookings with AI: Free Audit, Custom Build, Go Live, and Ongoing Support — live within 48 hours.",
+  "Our four-step process: Free Audit, Custom Build, Go Live, and Ongoing Support with weekly SEO blog posts and a monthly report.",
 );
 
 const howItWorksFaqSchema = {

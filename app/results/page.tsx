@@ -6,9 +6,9 @@ import {
   BUSINESS_PHOTO,
   CASE_STUDIES,
   LIMO_RESULT,
-  RESULTS_COMPARISON,
   RESULTS_FAQ,
   RESULTS_IMAGE,
+  RESULTS_PERIOD,
   RESULTS_STATS,
 } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -16,22 +16,8 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/results",
   "Results",
-  "See how AI automation gets small businesses more bookings — real results for 92 Limo, DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service.",
+  "Real Google Search Console numbers for the five websites Spotket built and manages: 92 Limo, DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service.",
 );
-
-const BEFORE = [
-  "Inquiries came in after hours and sat unanswered until morning",
-  "Leads booked with a competitor while waiting for a callback",
-  "Reviews only came in when someone remembered to ask",
-  "No visibility into how many inquiries were being missed",
-] as const;
-
-const AFTER = [
-  "Every inquiry gets an instant AI response, 24/7",
-  "Staff get a text alert the moment a new lead comes in",
-  "Every completed job triggers an automatic review request",
-  "Zero missed inquiries since the system went live",
-] as const;
 
 export default function ResultsPage() {
   return (
@@ -41,7 +27,7 @@ export default function ResultsPage() {
           Results
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Proof it works
+          Real numbers, no estimates
         </h1>
       </div>
 
@@ -104,49 +90,17 @@ export default function ResultsPage() {
         </div>
       </Reveal>
 
-      <div className="mx-auto mt-16 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
-        <Reveal className="rounded-2xl border border-white/10 bg-navy-900/60 p-7">
-          <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
-            Before
-          </p>
-          <ul className="mt-4 space-y-3">
-            {BEFORE.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-sm leading-relaxed text-neutral-400"
-              >
-                <span className="mt-0.5 text-neutral-600">&times;</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal delay={120} className="rounded-2xl border border-brand/30 bg-navy-900/60 p-7">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
-            After
-          </p>
-          <ul className="mt-4 space-y-3">
-            {AFTER.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-sm leading-relaxed text-neutral-200"
-              >
-                <span className="mt-0.5 text-brand-light">✓</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-
       <div className="mx-auto mt-20 max-w-3xl text-center">
         <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
           More Results
         </p>
         <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-          More businesses, same results
+          The other websites we manage
         </h2>
+        <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+          Google Search Console, {RESULTS_PERIOD} compared with the 28 days before. Some months
+          go up and some go down; we show them either way.
+        </p>
       </div>
 
       <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2">
@@ -162,82 +116,27 @@ export default function ResultsPage() {
                 </span>
               </div>
 
-              <div className="mt-4 space-y-3 text-sm leading-relaxed">
-                <p className="text-neutral-400">
-                  <span className="font-semibold text-neutral-300">
-                    Before:{" "}
-                  </span>
-                  {study.problem}
-                </p>
-                <p className="text-neutral-400">
-                  <span className="font-semibold text-neutral-300">
-                    What we built:{" "}
-                  </span>
-                  {study.built}
-                </p>
-              </div>
-
-              <ul className="mt-4 space-y-2">
-                {study.results.map((result) => (
-                  <li
-                    key={result}
-                    className="flex gap-3 text-sm leading-relaxed text-neutral-200"
-                  >
-                    <span className="mt-0.5 text-brand-light">✓</span>
-                    <span>{result}</span>
-                  </li>
-                ))}
-              </ul>
-
+              <p className="mt-4 text-base leading-relaxed text-white">
+                {study.clicks} Google clicks, compared with {study.prevClicks} the month before.
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                {study.impressions} search impressions ({study.impressionsChange}) on {study.site}.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                <span className="font-semibold text-neutral-300">What we built: </span>
+                {study.built}
+              </p>
+              <p className="mt-4 text-xs text-neutral-500">{study.note}</p>
             </div>
           </Reveal>
         ))}
       </div>
 
-      <div className="mx-auto mt-20 max-w-3xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
-          At A Glance
-        </p>
-        <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-          Before Spotket vs. After Spotket
-        </h2>
-      </div>
-
-      <Reveal className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-white/10">
-        <div className="grid grid-cols-3 bg-white/5 text-xs font-semibold uppercase tracking-widest text-neutral-400">
-          <div className="px-4 py-3 sm:px-6">&nbsp;</div>
-          <div className="px-4 py-3 text-neutral-500 sm:px-6">
-            Before Spotket
-          </div>
-          <div className="px-4 py-3 text-brand-light sm:px-6">
-            After Spotket
-          </div>
-        </div>
-        {RESULTS_COMPARISON.map((row, i) => (
-          <div
-            key={row.label}
-            className={`grid grid-cols-3 text-sm leading-relaxed ${
-              i % 2 === 0 ? "bg-navy-900/40" : "bg-navy-900/60"
-            }`}
-          >
-            <div className="px-4 py-4 font-semibold text-white sm:px-6">
-              {row.label}
-            </div>
-            <div className="px-4 py-4 text-neutral-500 sm:px-6">
-              {row.before}
-            </div>
-            <div className="px-4 py-4 text-neutral-200 sm:px-6">
-              {row.after}
-            </div>
-          </div>
-        ))}
-      </Reveal>
-
-      <FaqSection eyebrow="Results FAQ" heading="Proof it's real" items={RESULTS_FAQ} />
+      <FaqSection eyebrow="Results FAQ" heading="About these numbers" items={RESULTS_FAQ} />
 
       <Reveal className="mx-auto mt-20 max-w-2xl text-center">
         <h2 className="text-2xl font-bold text-white sm:text-3xl">
-          Want results like this for your business?
+          Want a website like this for your business?
         </h2>
         <div className="mt-8">
           <Link

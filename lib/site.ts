@@ -3,7 +3,7 @@ export const SITE_URL =
 
 export const SITE_NAME = "Spotket Digital";
 export const SITE_TAGLINE =
-  "AI automation for small business — AI chatbots, AI receptionists, and automated review requests that get you more bookings, 24/7.";
+  "Websites and 24/7 AI chat assistants for small businesses, with text alerts for every new lead and weekly SEO blog posts.";
 export const CONTACT_EMAIL = "hello@spotket.com";
 
 /** The "Book a Call" link used in outbound emails. Set NEXT_PUBLIC_BOOKING_URL (a real Calendly link) to override — defaults to the contact page. */
@@ -19,17 +19,17 @@ export const NAV_LINKS = [
 
 export const PRICING_TIERS = [
   {
-    name: "Standard",
+    name: "Growth Package",
     price: 500,
     description:
-      "The complete automation suite for local businesses — website, AI chatbot, AI receptionist, and ongoing SEO, all in one flat monthly plan.",
+      "Everything in the Spotket Growth Package from our Terms of Service, in one flat monthly price.",
     features: [
-      "Custom website built for your business",
-      "AI chatbot that answers customer questions 24/7",
-      "AI receptionist that answers calls and texts automatically",
-      "Never miss an inquiry — instant alerts + automated follow up",
-      "Monthly SEO — blog posts and landing pages to increase Google rankings",
-      "No contracts — cancel anytime",
+      "A new website for your business, designed for desktop and mobile",
+      "A 24/7 AI chat assistant on your website that answers questions and collects contact details",
+      "Text alerts to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts per week about your business and service area",
+      "A monthly report of leads, website visitors and search performance",
+      "Month to month, no setup fee. Cancel any time with 30 days' notice",
     ],
     featured: true,
     icon: "rocket",
@@ -47,36 +47,27 @@ export const FEATURE_HIGHLIGHTS = [
     },
   },
   {
-    name: "AI Chatbot",
+    name: "AI Chat Assistant",
     description:
-      "Answers customer questions instantly, 24/7 — pricing, availability, hours, and more — so no inquiry ever goes unanswered.",
+      "Answers customer questions on your website 24/7, from pricing and hours to services, and collects their contact details.",
     image: {
       src: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=75&w=1200&auto=format&fit=crop",
       alt: "A sleek white robotic hand reaching outward, representing an AI assistant",
     },
   },
   {
-    name: "AI Receptionist",
+    name: "Instant Text Alerts",
     description:
-      "A dedicated AI voice receptionist that answers every call and text automatically — no more voicemail, no more missed walk-ins.",
-    image: {
-      src: "https://images.unsplash.com/photo-1758876204242-787309002a8f?q=75&w=1200&auto=format&fit=crop",
-      alt: "A man talking on the phone at his desk while working on a laptop",
-    },
-  },
-  {
-    name: "Instant Alerts & Follow-Up",
-    description:
-      "The moment a customer reaches out, you get an instant alert — and automated follow-up makes sure no inquiry ever slips through the cracks.",
+      "When the chat assistant captures a new lead, you get a text on your phone right away so you can follow up.",
     image: {
       src: "https://images.unsplash.com/photo-1557200134-90327ee9fafa?q=75&w=1200&auto=format&fit=crop",
       alt: "A laptop screen showing an email inbox with new message alerts",
     },
   },
   {
-    name: "Monthly SEO",
+    name: "Weekly SEO Blog Posts",
     description:
-      "Fresh blog posts and landing pages published every month, built to climb Google rankings and bring in new organic traffic.",
+      "3–4 blog posts a week about your business and service area, written to help customers find you on Google. You get a monthly report of leads, visitors and search performance.",
     image: {
       src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=75&w=1200&auto=format&fit=crop",
       alt: "A laptop displaying website traffic and SEO analytics charts",
@@ -87,20 +78,23 @@ export const FEATURE_HIGHLIGHTS = [
 export const SERVICES_FAQ = [
   {
     question: "How long does setup take?",
-    answer: "Most businesses are fully up and running within 48 hours of signing up.",
+    answer:
+      "It depends on the size of your site. We give you a launch date on our first call, once we know your services and pages.",
   },
   {
     question: "Do I need a contract?",
-    answer: "No. There are no long-term contracts — you can cancel any time.",
+    answer:
+      "There is no minimum term. It's month to month, and you can cancel any time with 30 days' written notice. Our Terms of Service cover the details.",
   },
   {
     question: "What businesses do you work with?",
     answer:
-      "Any local business that takes inbound calls, messages, or bookings — from service providers to retail.",
+      "Any local business that gets customers through its website, from service providers to retail.",
   },
   {
     question: "What if I want to cancel?",
-    answer: "Cancel any time, no questions asked. There are no cancellation fees or lock-in periods.",
+    answer:
+      "Email us at least 30 days before you want to stop. There is no cancellation fee. Months already paid are not refunded.",
   },
 ] as const;
 
@@ -110,10 +104,11 @@ export const LEGAL_LINKS = [
   { href: "/refund-policy", label: "Refund Policy" },
 ] as const;
 
+/** Totals of the five sites below, Google Search Console, Nov 2–29, 2026. */
 export const RESULTS_STATS = [
-  { value: "5+", label: "Businesses Automated" },
-  { value: "0", label: "Missed Inquiries" },
-  { value: "24/7", label: "AI Coverage" },
+  { value: "5", label: "Websites We Built and Manage" },
+  { value: "512", label: "Google Clicks, Nov 2–29" },
+  { value: "90,253", label: "Search Impressions, Nov 2–29" },
 ] as const;
 
 /**
@@ -131,86 +126,62 @@ export const LIMO_RESULT = {
   note: "92 Limo is a family business we work with.",
 } as const;
 
+/** Period for CASE_STUDIES numbers (Google Search Console, vs the 28 days before: Oct 5–Nov 1). */
+export const RESULTS_PERIOD = "Nov 2–29, 2026";
+
+/**
+ * REAL numbers from Google Search Console only (domain properties), pulled 2026-12-01
+ * for Nov 2–29, 2026 vs Oct 5–Nov 1. Update with exact dates; never estimate.
+ * "built" lists only what is live on each site.
+ */
 export const CASE_STUDIES = [
   {
     business: "DCA Limos",
     location: "Washington, D.C.",
-    problem:
-      "After-hours inquiries went straight to voicemail, and the team had no way to respond to quote requests outside business hours.",
+    site: "dcalimos.com",
+    clicks: 94,
+    prevClicks: 46,
+    impressions: "20,765",
+    impressionsChange: "up 75% from the month before",
     built:
-      "An AI chatbot for instant quotes and FAQs, booking automation across text and email, and automatic review requests after every ride.",
-    results: [
-      "Every inquiry gets an instant response, day or night",
-      "No more after-hours leads lost to voicemail",
-      "A steady stream of new Google reviews without manual follow-up",
-    ],
+      "A custom website with SEO landing pages, regular blog posts, and a quote request form that emails every inquiry to the team.",
+    note: "DCA Limos is a family business we work with.",
   },
   {
     business: "BWI Chauffeur",
     location: "Baltimore, MD",
-    problem:
-      "Every quote request had to be answered manually, which meant slow replies during the busiest travel days.",
+    site: "bwichauffeur.com",
+    clicks: 167,
+    prevClicks: 192,
+    impressions: "32,921",
+    impressionsChange: "up 20% from the month before",
     built:
-      "A custom-built website paired with an AI chatbot that answers quote and availability questions instantly, plus automated booking alerts.",
-    results: [
-      "Customers get instant answers at any hour",
-      "New booking requests get routed to the team immediately",
-      "Reviews now come in automatically after every trip",
-    ],
+      "A custom website with SEO landing pages, regular blog posts, and a quote request form that emails every inquiry to the team.",
+    note: "BWI Chauffeur is a family business we work with.",
   },
   {
     business: "IAD Airport Limo",
     location: "Dulles / Northern Virginia",
-    problem:
-      "The team spent time answering the same repeat questions instead of focusing on customers who were ready to book.",
+    site: "iadairportlimo.com",
+    clicks: 31,
+    prevClicks: 26,
+    impressions: "9,255",
+    impressionsChange: "up 29% from the month before",
     built:
-      "An AI chatbot that handles FAQs and initial screening, automatic lead routing, and a rebuilt, mobile-optimized website.",
-    results: [
-      "Repeat questions are now answered automatically",
-      "The team can focus on bookings that are ready to close",
-      "A faster, cleaner website experience for every visitor",
-    ],
+      "A custom website with SEO landing pages, regular blog posts, and a quote request form that emails every inquiry to the team.",
+    note: "IAD Airport Limo is a family business we work with.",
   },
   {
     business: "MSY Limo Service",
     location: "New Orleans, LA",
-    problem:
-      "Happy customers rarely left a review unless someone remembered to ask them personally after the ride.",
+    site: "msylimoservice.com",
+    clicks: 109,
+    prevClicks: 57,
+    impressions: "9,768",
+    impressionsChange: "up 32% from the month before",
     built:
-      "An automatic post-ride review request system, booking automation, and an AI chatbot for instant customer questions.",
-    results: [
-      "Review requests go out automatically after every completed ride",
-      "A steady increase in new reviews with zero manual follow-up",
-      "Faster responses to every incoming inquiry",
-    ],
-  },
-] as const;
-
-export const RESULTS_COMPARISON = [
-  {
-    label: "Response time",
-    before: "Hours, or next business day",
-    after: "Instant, 24/7",
-  },
-  {
-    label: "After-hours inquiries",
-    before: "Missed or sent to voicemail",
-    after: "Answered automatically by AI",
-  },
-  {
-    label: "Reviews",
-    before: "Only when someone remembered to ask",
-    after: "Requested automatically after every job",
-  },
-  {
-    label: "Lead visibility",
-    before: "No way to know what was missed",
-    after: "Every inquiry logged and tracked",
-  },
-  {
-    label: "Website",
-    before: "Outdated, or no website at all",
-    after: "Custom-built and mobile-optimized",
+      "A custom website with SEO landing pages, regular blog posts, and a quote request form that emails every inquiry to the team.",
+    note: "MSY Limo Service is a family business we work with.",
   },
 ] as const;
 
@@ -237,13 +208,14 @@ export const HOW_IT_WORKS_STEPS = [
   {
     title: "Custom Build",
     icon: "build",
-    summary: "We build everything in 48 hours.",
+    summary: "We build your website and chat assistant.",
     description:
-      "We set up your AI chatbot, booking automation, and website, tuned to how your business actually runs. No generic templates — it's built around your services, hours, and pricing.",
+      "We build your website and set up your AI chat assistant around how your business actually runs: your services, hours, and pricing. No generic templates.",
     faq: [
       {
         question: "How long does the build take?",
-        answer: "Most builds are completed within 48 hours of the audit.",
+        answer:
+          "It depends on the size of your site. We give you a launch date before we start.",
       },
       {
         question: "Will it match my branding?",
@@ -255,9 +227,9 @@ export const HOW_IT_WORKS_STEPS = [
   {
     title: "Go Live",
     icon: "launch",
-    summary: "Your AI system starts working immediately.",
+    summary: "Your website and chat assistant go live.",
     description:
-      "Your AI chatbot, booking alerts, and review automation go live and start working the moment they're switched on — answering inquiries and notifying your team around the clock.",
+      "Your website launches with the AI chat assistant and text alerts switched on, answering website questions around the clock and texting you each new lead.",
     faq: [
       {
         question: "Do I need to do anything to launch?",
@@ -274,30 +246,31 @@ export const HOW_IT_WORKS_STEPS = [
   {
     title: "Ongoing Support",
     icon: "support",
-    summary: "We monitor and improve every month.",
+    summary: "Weekly blog posts and a monthly report.",
     description:
-      "We monitor performance every month, make improvements, and keep your system tuned as your business grows — so it keeps getting better, not stale.",
+      "We publish 3–4 SEO blog posts a week about your business and service area, and send you a monthly report of leads, website visitors and search performance.",
     faq: [
       {
         question: "What does ongoing support include?",
         answer:
-          "Monitoring, a monthly performance summary, and ongoing adjustments to your chatbot, automations, and website.",
+          "3–4 SEO blog posts a week, a monthly report of leads, visitors and search performance, and updates to your chat assistant's answers.",
       },
       {
-        question: "Can I upgrade my plan later?",
-        answer: "Yes — you can move to a higher plan at any time as your needs grow.",
+        question: "Is there more than one plan?",
+        answer:
+          "No. There is one plan, the $500/month Growth Package. Work outside it, such as ads, logos, photography or extra pages, is quoted separately.",
       },
     ],
   },
 ] as const;
 
 export const WHAT_YOU_GET = [
-  "A custom AI chatbot trained on your business",
-  "Instant booking and inquiry automation",
-  "Automatic review requests after every job",
-  "A professional, mobile-optimized website (Standard & Premium)",
-  "Monthly performance reporting",
-  "Ongoing support and improvements",
+  "A new website for your business, designed for desktop and mobile",
+  "A 24/7 AI chat assistant that answers questions and collects contact details",
+  "Text alerts to your phone for every new lead",
+  "3–4 SEO blog posts per week",
+  "A monthly report of leads, website visitors and search performance",
+  "Month to month, no setup fee",
 ] as const;
 
 export const HERO_IMAGE = {
@@ -325,54 +298,51 @@ export const BUSINESS_PHOTO = {
   alt: "A black chauffeur car driving down a city street",
 };
 
-export const MISSED_INQUIRIES_STAT =
-  "The average small business misses 40% of inquiries — we fix that.";
-
+/** Real totals for the five sites on /results (Google Search Console, Nov 2–29, 2026). */
 export const STATS = [
-  { value: 24, suffix: "/7", label: "AI Response" },
-  { value: 0, suffix: "", label: "Missed Bookings" },
-  { value: 5, suffix: "x", label: "More Google Reviews" },
+  { value: 5, suffix: "", label: "Websites We Manage" },
+  { value: 512, suffix: "", label: "Google Clicks in 28 Days" },
+  { value: 90, suffix: "K+", label: "Search Impressions in 28 Days" },
 ] as const;
 
 export const TRUST_BADGES = [
-  "Trusted by Limo Companies",
-  "24/7 AI Support",
-  "Results-Driven",
+  "Websites for Limo Companies",
+  "24/7 AI Chat Assistant",
+  "Real Search Console Results",
 ] as const;
 
 export const HOME_FAQ = [
   {
     question: "What does Spotket actually build for my business?",
     answer:
-      "A custom website, an AI chatbot and AI receptionist that answer every customer instantly, instant alerts and automated follow-up the moment a lead comes in, and ongoing monthly SEO to grow your Google rankings — all in one flat monthly plan.",
+      "A new website, a 24/7 AI chat assistant that answers customer questions and collects contact details, text alerts to your phone for every new lead, 3–4 SEO blog posts a week, and a monthly report. All for $500/month.",
   },
   {
-    question: "How is this different from hiring a receptionist?",
+    question: "Does the AI answer phone calls?",
     answer:
-      "The AI never sleeps, never takes a break, and never misses a call — at a fraction of the cost of a full-time hire. It answers every inquiry 24/7, including nights, weekends, and holidays.",
+      "No. The chat assistant answers questions on your website at any hour and texts you each new lead so you can call them back. Phone answering isn't part of the package.",
   },
   {
     question: "How quickly can I get started?",
     answer:
-      "Most businesses go live within 48 hours of signing up. We handle the setup — you just tell us about your business.",
+      "As soon as you sign up and send us your business details. We give you a launch date on our first call.",
   },
 ] as const;
 
 export const PRICING_FAQ = [
   {
     question: "Is there a setup fee?",
-    answer:
-      "No hidden setup fees. Your monthly plan covers everything, including the initial build.",
+    answer: "No. The $500/month covers the website build too.",
   },
   {
-    question: "Can I switch plans later?",
+    question: "What isn't included?",
     answer:
-      "Yes — you can upgrade or downgrade at any time as your business needs change.",
+      "Ads, logos, photography and extra pages are not part of the package. We quote them separately if you want them.",
   },
   {
     question: "What happens if I want to cancel?",
     answer:
-      "There are no long-term contracts on any plan. Cancel any time, no questions asked.",
+      "There is no minimum term. Cancel any time with 30 days' written notice (email is fine). Months already paid are not refunded.",
   },
 ] as const;
 
@@ -383,9 +353,9 @@ export const CONTACT_FAQ = [
       "We'll reach out within one business day to learn about your business and walk you through exactly what automation would look like for you — no pressure, no obligation.",
   },
   {
-    question: "Do I need to know which plan I want before reaching out?",
+    question: "Do I need to prepare anything before reaching out?",
     answer:
-      "No. Most people aren't sure which plan fits best until we talk through their business — we'll recommend the right one for you.",
+      "No. There is one plan, and we'll walk you through what it would look like for your business on the call.",
   },
   {
     question: "Is the first call really free?",
@@ -398,17 +368,17 @@ export const RESULTS_FAQ = [
   {
     question: "Are these real businesses?",
     answer:
-      "Yes. 92 Limo (a family business we work with), DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service are all real Spotket clients.",
+      "Yes. 92 Limo, DCA Limos, BWI Chauffeur, IAD Airport Limo and MSY Limo Service are family businesses we work with. Spotket built and manages all five websites.",
+  },
+  {
+    question: "Where do the numbers come from?",
+    answer:
+      "Straight from Google Search Console for each site: clicks and impressions for Nov 2–29, 2026, compared with the 28 days before (Oct 5–Nov 1). We don't round up or estimate, and we show months that went down too.",
   },
   {
     question: "Do you only work with limo and transportation companies?",
     answer:
-      "No — those are simply our longest-running clients. The same AI chatbot, booking automation, and review system work for any local business that takes calls, messages, or bookings.",
-  },
-  {
-    question: "How soon do businesses typically see a difference?",
-    answer:
-      "Most businesses notice the difference within the first week — inquiries that used to go to voicemail start getting answered instantly instead.",
+      "No. These are simply the sites we've run longest. The same package works for any local business. Results depend on your market, and we don't guarantee rankings or leads.",
   },
 ] as const;
 
@@ -424,35 +394,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for barbershops",
     metaTitle: "AI Automation for Barbershops | Spotket Digital",
     metaDescription:
-      "AI automation for barbershops — an AI chatbot and receptionist that answers every call and booking request, 24/7, so you never lose a walk-in. From $200/month.",
+      "A website and 24/7 AI chat assistant for barbershops that answers questions about hours, prices and openings, and texts you every new lead. $500/month flat.",
     h1: "AI Automation for Barbershops",
     heroSubheading:
-      "Stop losing walk-ins and bookings to a phone that rings while you're mid-cut.",
+      "Let your website answer customers while you're mid-cut, and get a text when someone wants to book.",
     painPoints: [
-      "Calls go to voicemail while you're mid-cut, and most callers never call back",
-      "Walk-ins get turned away when no one knows real-time chair availability",
-      "No one asks for a review after a good haircut, so your Google rating stalls",
-      "You're running the shop and answering the phone at the same time",
+      "Customers have questions while you're mid-cut and can't pick up",
+      "People want to know your hours, prices and openings before they come in",
+      "Your shop doesn't show up when people nearby search on Google",
+      "You're running the shop and answering messages at the same time",
     ],
     included: [
-      "An AI chatbot that answers hours, pricing, and availability questions instantly",
-      "Booking alerts sent to your phone the second a new request comes in",
-      "Automatic review requests sent after every appointment",
+      "A new website for your shop, designed for desktop and mobile",
+      "A 24/7 AI chat assistant that answers hours, pricing and availability questions",
+      "A text to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts a week about your shop and neighborhood, plus a monthly report",
     ],
     faq: [
       {
-        question: "Can an AI chatbot handle booking requests for a barbershop?",
+        question: "Can an AI chat assistant handle booking requests for a barbershop?",
         answer:
-          "Yes. It answers questions about hours, pricing, and availability instantly, and sends booking requests straight to your phone.",
+          "It answers questions about hours, pricing and availability on your website, collects the customer's contact details, and texts you so you can confirm the booking.",
       },
       {
-        question: "What if a customer calls instead of texting?",
+        question: "Does it answer phone calls?",
         answer:
-          "Add the AI Receptionist plan and every call gets answered — no more voicemail, no more lost walk-ins.",
+          "No. The assistant works on your website. Phone answering isn't part of the package.",
       },
       {
         question: "How fast can a barbershop get set up?",
-        answer: "Most shops are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -466,36 +438,37 @@ export const LANDING_PAGES = [
     keyword: "AI chatbot for limo companies",
     metaTitle: "AI Chatbot for Limo Companies | Spotket Digital",
     metaDescription:
-      "An AI chatbot for limo companies that answers quote requests instantly, 24/7 — built for airport runs, weddings, and corporate accounts. From $200/month.",
+      "A website and 24/7 AI chat assistant for limo companies that answers quote questions and texts you every new lead, built for airport runs, weddings and corporate accounts. $500/month flat.",
     h1: "AI Chatbot for Limo Companies",
     heroSubheading:
-      "Give every quote request an instant answer — even at 2am before an airport run.",
+      "Answer quote questions on your website at any hour, even at 2am before an airport run.",
     painPoints: [
-      "After-hours quote requests go to voicemail and get booked with a competitor instead",
-      "Repeat questions about pricing, availability, and vehicle options eat up dispatcher time",
-      "Drivers and dispatchers can't answer the phone and run routes at the same time",
-      "Great rides rarely turn into Google reviews unless someone remembers to ask",
+      "Quote requests come in after hours and get booked with a competitor instead",
+      "Repeat questions about pricing, availability and vehicles eat up dispatcher time",
+      "Drivers and dispatchers can't answer messages and run routes at the same time",
+      "Travelers searching for airport rides find competitors first on Google",
     ],
     included: [
-      "An AI chatbot trained on your fleet, pricing, and service area",
-      "Instant quote responses with booking alerts sent to your team",
-      "Automatic review requests sent after every completed ride",
+      "A 24/7 AI chat assistant that answers from your fleet, pricing and service-area details",
+      "A text to your team when the assistant captures a new quote request",
+      "A new website plus 3–4 SEO blog posts a week about your service area",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "Does the AI chatbot know our pricing and vehicle options?",
+        question: "Does the AI chat assistant know our pricing and vehicle options?",
         answer:
-          "Yes — it's trained on your specific services, rates, and fleet, so answers are accurate, not generic.",
+          "It answers from the services, rates and fleet details you give us, so answers are specific to your company. You review its answers, and it can make mistakes, so tell us anything that needs fixing.",
       },
       {
         question: "Can it handle airport run requests outside business hours?",
         answer:
-          "That's exactly what it's built for — instant answers 24/7, with a text alert to your team the moment a request comes in.",
+          "Yes. It answers website questions 24/7 and texts your team the moment it captures a request, so you can confirm the ride.",
       },
       {
         question: "Do you already work with limo and chauffeur companies?",
         answer:
-          "Yes. Spotket built the automation behind DCA Limos, BWI Chauffeur, IAD Airport Limo, and MSY Limo Service — see their [results](/results).",
+          "Yes. Spotket built and manages the websites for DCA Limos, BWI Chauffeur, IAD Airport Limo and MSY Limo Service. See their real Search Console numbers on our [results](/results) page.",
       },
     ],
     relatedSlugs: [
@@ -509,34 +482,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for cleaning companies",
     metaTitle: "AI Automation for Cleaning Companies | Spotket Digital",
     metaDescription:
-      "AI automation for cleaning companies — instant quote responses, booking alerts, and automatic review requests, 24/7. Plans from $200/month.",
+      "A website and 24/7 AI chat assistant for cleaning companies that answers quote questions at night and on weekends and texts you every new lead. $500/month flat.",
     h1: "AI Automation for Cleaning Companies",
     heroSubheading:
-      "Quote requests don't wait for business hours — now your response doesn't either.",
+      "Quote requests don't wait for business hours. Now your website doesn't either.",
     painPoints: [
       "Quote requests come in at night and on weekends and sit unanswered until Monday",
-      "Crews are out cleaning, so no one's available to answer the phone",
-      "Recurring clients don't get reminders, leading to missed or late visits",
-      "Happy clients rarely leave a review unless asked right after the job",
+      "Crews are out cleaning, so no one's free to reply",
+      "Customers searching for cleaners nearby find competitors first",
+      "You never know how many people visited your site and left",
     ],
     included: [
-      "An AI chatbot that answers pricing and scheduling questions instantly",
-      "Booking automation that alerts your team the moment a quote request comes in",
-      "Automatic review requests sent after every completed cleaning",
+      "A 24/7 AI chat assistant that answers pricing and scheduling questions",
+      "A text to your phone the moment it captures a new quote request",
+      "A new website plus 3–4 SEO blog posts a week about your service area",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "Can this handle recurring client scheduling?",
+        question: "Can this handle recurring client requests?",
         answer:
-          "Yes — booking automation can route recurring and one-time requests to your team the moment they come in.",
+          "The assistant collects the details for recurring and one-time requests and texts you each one, so your team can schedule it.",
       },
       {
         question: "Is there a contract?",
-        answer: "No long-term contract on any plan. Cancel any time.",
+        answer:
+          "There is no minimum term. It's month to month, and you can cancel any time with 30 days' written notice.",
       },
       {
         question: "How fast can a cleaning company get set up?",
-        answer: "Most businesses are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -548,38 +524,39 @@ export const LANDING_PAGES = [
   {
     slug: "ai-receptionist-for-small-business",
     keyword: "AI receptionist for small business",
-    metaTitle: "AI Receptionist for Small Business | Spotket Digital",
+    metaTitle: "AI Receptionist Alternative for Small Business | Spotket Digital",
     metaDescription:
-      "A dedicated AI receptionist for small business that answers every call, 24/7 — no hold music, no voicemail, no missed customers. From $200/month.",
-    h1: "AI Receptionist for Small Business",
+      "A 24/7 AI chat assistant on your website that answers customer questions, collects contact details and texts you every new lead. Not a phone line. $500/month flat.",
+    h1: "An AI Receptionist for Your Website",
     heroSubheading:
-      "A dedicated AI voice receptionist that answers every call, 24/7 — no hold music, no voicemail.",
+      "A 24/7 AI chat assistant that greets website visitors, answers their questions and texts you every new lead.",
     painPoints: [
-      "Missed calls during busy hours mean missed business",
+      "Website visitors leave when no one is there to answer a quick question",
       "Hiring a full-time receptionist is expensive for a small team",
-      "Most callers hang up rather than leave a voicemail",
-      "After-hours calls go unanswered until the next business day",
+      "Contact forms sit in an inbox until someone checks it",
+      "After-hours visitors have no way to get an answer until the next business day",
     ],
     included: [
-      "An AI voice receptionist that answers and screens every incoming call",
-      "Instant call summaries and transcripts sent to your team",
-      "Missed-call text-back so no caller is ever left hanging",
+      "A 24/7 AI chat assistant on your website that answers questions and collects contact details",
+      "A text to your phone when the assistant captures a new lead",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "How is this different from a human receptionist?",
+        question: "Does it answer phone calls?",
         answer:
-          "The AI receptionist never sleeps, takes a break, or calls in sick — and it costs a fraction of a full-time hire.",
+          "No. It works on your website, not your phone line. It answers chat questions and texts you each new lead so you can call them back.",
       },
       {
-        question: "Will it sound robotic to callers?",
+        question: "How does it know what to say?",
         answer:
-          "It's built with a custom greeting and FAQ script for your business, so it sounds natural and answers accurately.",
+          "It answers from the services, prices, hours and FAQs you give us. You review its answers, and it can make mistakes, so tell us anything that needs fixing.",
       },
       {
-        question: "What happens to calls it can't fully resolve?",
+        question: "What happens with questions it can't answer?",
         answer:
-          "It takes a message, sends your team an instant summary and transcript, and makes sure nothing falls through the cracks.",
+          "It collects the visitor's contact details and texts you, so you or your team can follow up directly.",
       },
     ],
     relatedSlugs: [
@@ -591,37 +568,39 @@ export const LANDING_PAGES = [
   {
     slug: "automated-review-requests-for-small-business",
     keyword: "automated review requests for small business",
-    metaTitle: "Automated Review Requests for Small Business | Spotket Digital",
+    metaTitle: "Win More Customers Online for Small Business | Spotket Digital",
     metaDescription:
-      "Automated review requests for small business — turn every completed job into a 5-star Google review automatically. Plans from $200/month.",
-    h1: "Automated Review Requests for Small Business",
+      "Review requests aren't part of our package. Here's what is: a new website, a 24/7 AI chat assistant, text lead alerts and weekly SEO blog posts. $500/month flat.",
+    h1: "Win More Customers Online, Beyond Reviews",
     heroSubheading:
-      "Turn every completed job into a 5-star Google review — without lifting a finger.",
+      "Reviews matter, but so does what customers find when they click. We build the website, chat assistant and content that turn searches into leads.",
     painPoints: [
-      "Happy customers rarely leave a review unless someone remembers to ask",
-      "Manually texting or emailing every customer for a review takes time you don't have",
-      "Competitors with more reviews win the click, even with the same service quality",
-      "There's no way to track which customers were actually asked for a review",
+      "Competitors with stronger websites win the click, even with the same service quality",
+      "Visitors leave when they can't get a quick answer",
+      "There's no fresh content telling Google what you do and where",
+      "You can't see how many people found you or what they did next",
     ],
     included: [
-      "An automatic review request sent right after every completed job",
-      "Review tracking so you always know who's been asked",
-      "Built-in alongside the AI chatbot and booking automation for a full front line",
+      "A new website for your business, designed for desktop and mobile",
+      "A 24/7 AI chat assistant that answers questions and collects contact details",
+      "A text to your phone for every new lead",
+      "3–4 SEO blog posts a week, plus a monthly report of leads, visitors and search performance",
     ],
     faq: [
       {
-        question: "How does the review request go out?",
+        question: "Do you send automatic review requests?",
         answer:
-          "Automatically by text or email right after a job is marked complete, while the experience is still fresh.",
+          "No. Review requests aren't part of the Spotket Growth Package. We focus on your website, chat assistant, lead alerts and SEO content.",
       },
       {
-        question: "Does it only work for Google reviews?",
+        question: "Can you add review requests separately?",
         answer:
-          "Google is the primary focus since it drives the most new customer trust, but requests can point wherever you want feedback.",
+          "Work outside the package is quoted separately. Ask us on your first call.",
       },
       {
-        question: "Do I have to remember to turn it on for each customer?",
-        answer: "No — once it's set up, every completed job triggers the request automatically.",
+        question: "Do you guarantee more customers?",
+        answer:
+          "No. We do the work carefully, but leads, sales and rankings depend on factors outside our control.",
       },
     ],
     relatedSlugs: [
@@ -635,35 +614,37 @@ export const LANDING_PAGES = [
     keyword: "website and AI automation Maryland",
     metaTitle: "Website and AI Automation for Maryland Businesses | Spotket",
     metaDescription:
-      "Website and AI automation for Maryland small businesses — a custom website plus a 24/7 AI chatbot that never misses an inquiry. Plans from $200/month.",
+      "Website and AI automation for Maryland small businesses: a custom website plus a 24/7 AI chat assistant that texts you every new lead. $500/month flat.",
     h1: "Website and AI Automation for Maryland Small Businesses",
     heroSubheading:
-      "A custom website plus a 24/7 AI chatbot — built for small businesses across Maryland.",
+      "A custom website plus a 24/7 AI chat assistant, built for small businesses across Maryland.",
     painPoints: [
       "An outdated or missing website costs you credibility with local customers",
-      "Maryland small business owners juggle calls, texts, and walk-ins with no central system",
-      "Local competitors show up first on Google when their site and reviews are stronger",
+      "Maryland small business owners juggle calls, texts and walk-ins with no central system",
+      "Local competitors show up first on Google when their site is stronger",
       "No way to capture after-hours inquiries from your own website",
     ],
     included: [
-      "A custom-built, mobile-optimized website designed to turn visitors into customers",
-      "An AI chatbot on your site that answers questions and captures leads 24/7",
-      "Booking automation and review requests layered on top",
+      "A new website designed for desktop and mobile",
+      "A 24/7 AI chat assistant on your site that answers questions and collects contact details",
+      "A text to your phone for every new lead",
+      "3–4 SEO blog posts a week about your business and service area, plus a monthly report",
     ],
     faq: [
       {
         question: "Do you work with businesses outside Maryland too?",
         answer:
-          "Yes — Spotket works with small businesses anywhere, including several already serving the Maryland and D.C. area.",
+          "Yes. Spotket is a Maryland company, and the websites we manage also serve D.C., Northern Virginia and New Orleans.",
       },
       {
-        question: "Is the website included in every plan?",
+        question: "Is the website included?",
         answer:
-          "A custom website is included on the Standard and Premium plans. The Starter plan covers the AI chatbot alone.",
+          "Yes. There is one plan, and the website is part of it, with no setup fee.",
       },
       {
         question: "How long does the website build take?",
-        answer: "Most builds are completed within 48 hours as part of the initial setup.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -677,34 +658,36 @@ export const LANDING_PAGES = [
     keyword: "AI automation for nail salons",
     metaTitle: "AI Automation for Nail Salons | Spotket Digital",
     metaDescription:
-      "AI automation for nail salons — an AI chatbot that answers booking questions instantly so you stop losing clients to voicemail. From $200/month.",
+      "A website and 24/7 AI chat assistant for nail salons that answers booking questions between appointments and texts you every new lead. $500/month flat.",
     h1: "AI Automation for Nail Salons",
-    heroSubheading: "Stop losing bookings to voicemail between appointments.",
+    heroSubheading: "Answer booking questions on your website, even between appointments.",
     painPoints: [
-      "Calls go unanswered while you're mid-appointment",
-      "No-shows and late cancellations cost you chair time",
-      "Clients don't know your real-time availability without calling",
-      "Reviews pile up slower than they should without automatic requests",
+      "Messages go unanswered while you're mid-appointment",
+      "Clients don't know your prices or availability without asking",
+      "Nearby customers find other salons first on Google",
+      "You can't tell how many people visit your site and leave",
     ],
     included: [
-      "An AI chatbot that answers pricing and availability questions instantly",
-      "Booking alerts sent to your phone the moment a request comes in",
-      "Automatic review requests sent after every appointment",
+      "A 24/7 AI chat assistant that answers pricing and availability questions",
+      "A text to your phone the moment it captures a new request",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "Can clients book directly through the chatbot?",
+        question: "Can clients book directly through the chat assistant?",
         answer:
-          "The chatbot answers questions and captures the request instantly, then routes it to your team to confirm — so nothing slips through.",
+          "The assistant answers questions and collects the request, then texts you so your team can confirm the appointment.",
       },
       {
-        question: "Will it help with no-shows?",
+        question: "Does it send appointment reminders?",
         answer:
-          "Booking automation includes reminders that cut down on missed appointments.",
+          "No. Reminders aren't part of the package. The assistant answers website questions and texts you each new lead.",
       },
       {
         question: "How fast can a salon get set up?",
-        answer: "Most salons are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -716,37 +699,39 @@ export const LANDING_PAGES = [
   {
     slug: "get-more-google-reviews-automatically",
     keyword: "get more Google reviews automatically",
-    metaTitle: "Get More Google Reviews Automatically | Spotket Digital",
+    metaTitle: "Get Found on Google, Beyond Reviews | Spotket Digital",
     metaDescription:
-      "Get more Google reviews automatically with a system that asks every customer right after their experience, while it's still fresh. From $200/month.",
-    h1: "Get More Google Reviews Automatically",
+      "We don't send review requests. We help customers find you on Google with a new website, weekly SEO blog posts and a 24/7 AI chat assistant. $500/month flat.",
+    h1: "Get Found on Google, Beyond Reviews",
     heroSubheading:
-      "A system that asks every customer for a review right after their experience — while it's still fresh.",
+      "Reviews are one part of showing up on Google. Fresh content and a strong website are another, and that's what we build.",
     painPoints: [
-      "Manually asking for reviews falls through the cracks on busy days",
-      "Most happy customers need a nudge to actually leave a review",
-      "A stale Google rating makes new customers choose a competitor instead",
-      "No visibility into who's been asked for a review and who hasn't",
+      "A thin or outdated website gives Google little to rank",
+      "No new content means no new searches you can show up for",
+      "Visitors who do find you leave without an answer",
+      "No clear picture of how people find you or what they search",
     ],
     included: [
-      "An automatic review request triggered right after a job or appointment",
-      "Tracking so you always know who's been asked",
-      "Paired with the AI chatbot and booking automation for a full front line",
+      "3–4 SEO blog posts a week about your business and service area",
+      "A new website designed for desktop and mobile",
+      "A 24/7 AI chat assistant plus a text to your phone for every new lead",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "How soon after a job does the request go out?",
+        question: "Do you ask my customers for reviews?",
         answer:
-          "Right after the job is marked complete, while the experience is still fresh in the customer's mind.",
+          "No. Review requests aren't part of the Spotket Growth Package. Work outside the package is quoted separately.",
       },
       {
-        question: "Does this replace asking customers in person?",
+        question: "How do the blog posts help on Google?",
         answer:
-          "No — it's a backup that makes sure every customer gets asked, even on your busiest days.",
+          "Each post covers a service or area you serve, giving Google more pages to show for local searches. Your monthly report shows search performance.",
       },
       {
-        question: "Can I see which customers were asked?",
-        answer: "Yes, review request activity is tracked as part of your monthly performance summary.",
+        question: "Do you guarantee rankings?",
+        answer:
+          "No. Rankings depend on factors outside our control, so we don't promise any specific result.",
       },
     ],
     relatedSlugs: [
@@ -760,34 +745,37 @@ export const LANDING_PAGES = [
     keyword: "AI chatbot for restaurants",
     metaTitle: "AI Chatbot for Restaurants | Spotket Digital",
     metaDescription:
-      "An AI chatbot for restaurants that answers reservation and menu questions instantly — even during the dinner rush. Plans from $200/month.",
+      "A website and 24/7 AI chat assistant for restaurants that answers reservation and menu questions, even during the dinner rush. $500/month flat.",
     h1: "AI Chatbot for Restaurants",
     heroSubheading:
-      "Answer reservation and menu questions instantly — even during the dinner rush.",
+      "Answer reservation and menu questions on your website, even during the dinner rush.",
     painPoints: [
-      "Phones ring off the hook during peak hours and calls go unanswered",
       "Staff get pulled off the floor to answer the same questions about hours and menu",
-      "Reservation requests outside business hours go straight to voicemail",
-      "Wait times and online reviews suffer when the front desk is overwhelmed",
+      "Reservation questions come in when no one is free to reply",
+      "Diners searching nearby find other restaurants first",
+      "Your website doesn't answer the questions people actually ask",
     ],
     included: [
-      "An AI chatbot trained on your hours, menu, and reservation policy",
-      "Instant answers to common questions so staff can stay on the floor",
-      "Automatic review requests sent after a great visit",
+      "A 24/7 AI chat assistant that answers from your hours, menu and reservation policy",
+      "A text to your phone when it captures a reservation request or lead",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "Can the chatbot take reservations directly?",
+        question: "Can the chat assistant take reservations directly?",
         answer:
-          "It answers questions instantly and captures the request, routing it straight to your team to confirm.",
+          "It answers questions and collects the request, then texts you so your team can confirm it.",
       },
       {
         question: "Will it know our current menu and hours?",
-        answer: "Yes — it's trained on your specific menu, hours, and policies, not a generic script.",
+        answer:
+          "It answers from the menu, hours and policies you give us. Tell us when they change and we'll update it.",
       },
       {
         question: "How fast can a restaurant get set up?",
-        answer: "Most restaurants are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -801,33 +789,37 @@ export const LANDING_PAGES = [
     keyword: "booking automation for small business",
     metaTitle: "Booking Automation for Small Business | Spotket Digital",
     metaDescription:
-      "Booking automation for small business — every request gets an instant response and an immediate alert to your team, 24/7. Plans from $200/month.",
+      "Booking requests on your website get a 24/7 AI chat answer and a text alert to your phone. $500/month flat, month to month.",
     h1: "Booking Automation for Small Business",
     heroSubheading:
-      "Every booking request gets an instant response and an immediate alert to your team.",
+      "Every booking question on your website gets an answer, and you get a text with the details.",
     painPoints: [
       "Slow replies to booking requests lose customers to faster competitors",
-      "Manually checking texts, emails, and calls for new bookings wastes time",
-      "There's no central place to see every inquiry that's come in",
-      "Double-booked slots and missed follow-ups happen without automation",
+      "Contact forms sit in an inbox until someone checks it",
+      "There's no single report showing the leads your website brought in",
+      "Visitors leave when they can't get a quick answer",
     ],
     included: [
-      "Instant booking alerts sent across text, chat, and email",
-      "Lead routing to the right person on your team",
-      "A monthly performance summary showing every inquiry logged",
+      "A 24/7 AI chat assistant that answers booking questions and collects contact details",
+      "A text to your phone the moment it captures a new request",
+      "A monthly report of leads, website visitors and search performance",
+      "A new website plus 3–4 SEO blog posts a week",
     ],
     faq: [
       {
-        question: "Which channels does booking automation cover?",
-        answer: "Text, chat, and email — wherever your customers already reach out.",
+        question: "Which channels does it cover?",
+        answer:
+          "Your website chat. When the assistant captures a lead, it sends you a text. It doesn't answer phone calls or email.",
       },
       {
-        question: "Will I know if an inquiry gets missed?",
-        answer: "No — that's the point. Every inquiry is logged and tracked so nothing is missed.",
+        question: "Does it put bookings straight into my calendar?",
+        answer:
+          "No. It collects the request and texts you the details so you can confirm the booking yourself.",
       },
       {
-        question: "Does this work alongside an AI chatbot?",
-        answer: "Yes, booking automation and the AI chatbot are designed to work together as one system.",
+        question: "Can I see how many leads came in?",
+        answer:
+          "Yes. Your monthly report includes leads, website visitors and search performance.",
       },
     ],
     relatedSlugs: [
@@ -841,33 +833,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for dentists",
     metaTitle: "AI Automation for Dental Practices | Spotket Digital",
     metaDescription:
-      "AI automation for dentists — patients get instant answers on appointments and hours, any time of day, with automatic booking alerts. From $200/month.",
+      "A website and 24/7 AI chat assistant for dental practices that answers appointment and office-hours questions any time and texts your front desk new leads. $500/month flat.",
     h1: "AI Automation for Dental Practices",
     heroSubheading:
-      "Patients get instant answers about appointments and office hours, any time of day.",
+      "Patients get answers about appointments and office hours on your website, any time of day.",
     painPoints: [
-      "Front desk calls pile up during patient hours",
-      "After-hours appointment requests go unanswered until the next morning",
-      "Reminder calls and review requests take staff time away from patients",
-      "New patient inquiries get lost when no one can pick up the phone",
+      "Front desk staff are busy with patients in the office",
+      "After-hours appointment questions go unanswered until the next morning",
+      "New patients searching nearby find other practices first",
+      "New patient inquiries get lost in a contact-form inbox",
     ],
     included: [
-      "An AI chatbot that answers hours, insurance, and appointment questions instantly",
-      "Booking alerts sent to your front desk the moment a request comes in",
-      "Automatic review requests sent after every visit",
+      "A 24/7 AI chat assistant that answers hours, insurance and appointment questions you provide",
+      "A text to your front desk the moment it captures a new request",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
         question: "Can it answer insurance-related questions?",
-        answer: "It can answer general insurance and policy questions you provide, and route anything specific to your front desk.",
+        answer:
+          "It can answer the general insurance and policy information you give us, and collects details for anything specific so your front desk can follow up. It doesn't give medical advice.",
       },
       {
-        question: "Will patients notice it's AI?",
-        answer: "It's designed to answer naturally and accurately — and it always makes clear a staff member can follow up.",
+        question: "Will patients know it's AI?",
+        answer:
+          "Yes. It's presented as an AI assistant, and it makes clear that your team will follow up.",
       },
       {
         question: "How fast can a dental practice get set up?",
-        answer: "Most practices are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -881,33 +877,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for auto repair shops",
     metaTitle: "AI Automation for Auto Repair Shops | Spotket Digital",
     metaDescription:
-      "AI automation for auto repair shops — instant answers on estimates and appointment availability, 24/7, plus automatic review requests. From $200/month.",
+      "A website and 24/7 AI chat assistant for auto repair shops that answers service and appointment questions and texts you every new lead. $500/month flat.",
     h1: "AI Automation for Auto Repair Shops",
     heroSubheading:
-      "Give every customer an instant answer on estimates and appointment availability.",
+      "Customers get answers about services and appointments on your website while your techs keep working.",
     painPoints: [
-      "Techs can't stop mid-repair to answer the phone",
+      "Techs can't stop mid-repair to answer questions",
       "Estimate requests sent after hours sit until the shop reopens",
       "Customers don't know your hours or services without calling",
-      "Reviews rarely come in unless someone asks right after pickup",
+      "Drivers searching for a shop nearby find competitors first",
     ],
     included: [
-      "An AI chatbot that answers service and estimate questions instantly",
-      "Booking alerts sent to your team the moment a request comes in",
-      "Automatic review requests sent after every completed repair",
+      "A 24/7 AI chat assistant that answers service and pricing questions you provide",
+      "A text to your phone the moment it captures a new request",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
         question: "Can it give customers an exact price quote?",
-        answer: "It answers general pricing and service questions and routes specific estimate requests straight to your team.",
+        answer:
+          "It answers general pricing and service questions from what you provide, and texts you specific estimate requests so your team can quote them.",
       },
       {
         question: "Does this help with after-hours drop-off requests?",
-        answer: "Yes — every after-hours inquiry gets an instant response instead of waiting until you reopen.",
+        answer:
+          "Yes. After-hours website visitors get answers right away, and you get a text with their details.",
       },
       {
         question: "How fast can a shop get set up?",
-        answer: "Most shops are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -921,32 +921,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for HVAC companies",
     metaTitle: "AI Automation for HVAC Companies | Spotket Digital",
     metaDescription:
-      "AI automation for HVAC companies — never miss an emergency repair call again, even at 2am. Instant answers and booking alerts. From $200/month.",
+      "A website and 24/7 AI chat assistant for HVAC companies that answers repair questions at any hour and texts your dispatcher every new lead. $500/month flat.",
     h1: "AI Automation for HVAC Companies",
-    heroSubheading: "Never miss an emergency repair call again — even at 2am.",
+    heroSubheading:
+      "When someone's AC dies at 2am, your website answers and your dispatcher gets a text.",
     painPoints: [
-      "Emergency HVAC calls at night go straight to voicemail",
-      "Techs in the field can't answer new customer calls",
-      "Scheduling requests pile up without a system to track them",
-      "Competitors who answer first usually win the job",
+      "Repair requests come in at night when no one is in the office",
+      "Techs in the field can't reply to new customers",
+      "Requests pile up in an inbox without a system to flag them",
+      "Competitors who reply first usually win the job",
     ],
     included: [
-      "A 24/7 AI receptionist or chatbot that answers every emergency call",
-      "Instant booking alerts sent to your dispatcher",
-      "Automatic review requests sent after every completed job",
+      "A 24/7 AI chat assistant on your website that answers repair and service questions",
+      "A text to your dispatcher the moment it captures a new request",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "Can it handle true after-hours emergencies?",
-        answer: "Yes — that's exactly the gap it closes. Every call gets answered instantly, 24/7.",
+        question: "Does it answer emergency phone calls?",
+        answer:
+          "No. It answers on your website, not your phone line. It collects the details and texts your team right away so you can call the customer back.",
       },
       {
         question: "Will my techs get notified immediately?",
-        answer: "Yes, booking and emergency alerts are sent straight to your team the moment they come in.",
+        answer:
+          "Yes. A text goes to the number you choose as soon as the assistant captures a new lead.",
       },
       {
         question: "How fast can an HVAC company get set up?",
-        answer: "Most companies are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -960,32 +965,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for plumbers",
     metaTitle: "AI Automation for Plumbers | Spotket Digital",
     metaDescription:
-      "AI automation for plumbers — answer every leak, clog, and emergency call instantly, day or night, with automatic booking alerts. From $200/month.",
+      "A website and 24/7 AI chat assistant for plumbers that answers leak and clog questions day or night and texts you every new lead. $500/month flat.",
     h1: "AI Automation for Plumbers",
-    heroSubheading: "Answer every leak, clog, and emergency call instantly — day or night.",
+    heroSubheading:
+      "Answer leak, clog and emergency questions on your website, day or night, and get a text with every lead.",
     painPoints: [
-      "A burst pipe at midnight shouldn't go to voicemail",
-      "Plumbers on a job site can't stop to answer new customer calls",
-      "Missed emergency calls often go straight to the next plumber on Google",
-      "There's no automatic way to request reviews after a completed job",
+      "A burst pipe at midnight shouldn't go unanswered",
+      "Plumbers on a job site can't stop to reply to new customers",
+      "People with an emergency go to the first plumber they find on Google",
+      "Contact forms sit in an inbox until someone checks it",
     ],
     included: [
-      "A 24/7 AI receptionist that answers every emergency and routine call",
-      "Instant booking alerts sent to your team the moment a job comes in",
-      "Automatic review requests sent after every completed job",
+      "A 24/7 AI chat assistant on your website that answers emergency and routine questions",
+      "A text to your phone the moment it captures a new job request",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "Can it triage true emergencies from routine requests?",
-        answer: "Yes — it's set up with your service priorities so urgent calls get flagged for immediate follow-up.",
+        question: "Can it tell an emergency from a routine request?",
+        answer:
+          "It asks the questions you set up, and the text you receive includes what the customer said, so you can prioritize.",
       },
       {
         question: "Does it work if I'm the only plumber on staff?",
-        answer: "Yes, it's built for solo operators and crews of any size — it's your 24/7 front line either way.",
+        answer:
+          "Yes. It works the same for solo plumbers and crews of any size.",
       },
       {
         question: "How fast can a plumbing business get set up?",
-        answer: "Most businesses are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -999,33 +1009,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for real estate agents",
     metaTitle: "AI Automation for Real Estate Agents | Spotket Digital",
     metaDescription:
-      "AI automation for real estate agents — instant answers for showing requests and listing questions, even while you're with another client. From $200/month.",
+      "A website and 24/7 AI chat assistant for real estate agents that answers listing and showing questions while you're with another client. $500/month flat.",
     h1: "AI Automation for Real Estate Agents",
     heroSubheading:
-      "Instant answers for showing requests and listing questions, even while you're with another client.",
+      "Answer showing requests and listing questions on your website, even while you're with another client.",
     painPoints: [
       "Showing requests come in while you're already with a client",
       "Buyers and renters expect a fast reply or they move to the next listing",
-      "Following up on every lead manually takes hours each week",
-      "There's no automated way to collect reviews after a closed deal",
+      "Following up on every website lead by hand takes hours each week",
+      "Buyers searching your area find other agents first",
     ],
     included: [
-      "An AI chatbot that answers listing and showing questions instantly",
-      "Booking alerts sent to your phone the moment a lead comes in",
-      "Automatic review requests sent after every closed deal",
+      "A 24/7 AI chat assistant that answers listing and showing questions you provide",
+      "A text to your phone the moment it captures a new lead",
+      "A new website plus 3–4 SEO blog posts a week about your market",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
         question: "Can it answer questions about specific listings?",
-        answer: "Yes — it's trained on your current listings so answers stay accurate as your inventory changes.",
+        answer:
+          "It answers from the listing details you give us. Tell us when listings change and we'll update it.",
       },
       {
-        question: "Will I lose personal touch with leads?",
-        answer: "No — it handles the instant first response so you can focus your time on serious buyers and sellers.",
+        question: "Will I lose the personal touch with leads?",
+        answer:
+          "No. It handles the first answer and texts you the lead, so you spend your time on serious buyers and sellers.",
       },
       {
         question: "How fast can an agent get set up?",
-        answer: "Most agents are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -1039,33 +1053,37 @@ export const LANDING_PAGES = [
     keyword: "AI chatbot for salons and spas",
     metaTitle: "AI Chatbot for Salons and Spas | Spotket Digital",
     metaDescription:
-      "An AI chatbot for salons and spas that answers booking and service questions instantly, even when every stylist is with a client. From $200/month.",
+      "A website and 24/7 AI chat assistant for salons and spas that answers booking and service questions while every stylist is busy. $500/month flat.",
     h1: "AI Chatbot for Salons and Spas",
     heroSubheading:
-      "Answer booking and service questions instantly, even when every stylist is with a client.",
+      "Answer booking and service questions on your website, even when every stylist is with a client.",
     painPoints: [
-      "Calls go unanswered while staff are with clients",
-      "Clients want instant answers on pricing and availability before booking",
-      "No-shows cost you revenue without automated reminders",
-      "Reviews need a nudge right after a great appointment",
+      "Messages go unanswered while staff are with clients",
+      "Clients want answers on pricing and availability before booking",
+      "Nearby clients find other salons first on Google",
+      "Your website doesn't explain your services well",
     ],
     included: [
-      "An AI chatbot that answers service and pricing questions instantly",
-      "Booking alerts sent to your team the moment a request comes in",
-      "Automatic review requests sent after every appointment",
+      "A 24/7 AI chat assistant that answers service and pricing questions",
+      "A text to your phone the moment it captures a new request",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
         question: "Can it describe our specific services and packages?",
-        answer: "Yes — it's trained on your menu of services, pricing, and policies.",
+        answer:
+          "Yes. It answers from the services, pricing and policies you give us.",
       },
       {
-        question: "Does it help reduce no-shows?",
-        answer: "Booking automation includes reminders that help cut down on missed appointments.",
+        question: "Does it send appointment reminders?",
+        answer:
+          "No. Reminders aren't part of the package. The assistant answers website questions and texts you each new lead.",
       },
       {
         question: "How fast can a salon or spa get set up?",
-        answer: "Most businesses are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -1077,35 +1095,39 @@ export const LANDING_PAGES = [
   {
     slug: "24-7-ai-receptionist-for-small-business",
     keyword: "24/7 AI receptionist for small business",
-    metaTitle: "24/7 AI Receptionist for Small Business | Spotket Digital",
+    metaTitle: "24/7 AI Website Assistant for Small Business | Spotket Digital",
     metaDescription:
-      "A 24/7 AI receptionist for small business — every call answered, every hour of every day, without hiring a night shift. Plans from $200/month.",
-    h1: "24/7 AI Receptionist for Small Business",
+      "A 24/7 AI chat assistant on your website that answers visitors every hour of every day and texts you each new lead, without hiring a night shift. $500/month flat.",
+    h1: "A 24/7 AI Assistant for Your Website",
     heroSubheading:
-      "Every call answered, every hour of every day — without hiring a night shift.",
+      "Website visitors get answers every hour of every day, and you get a text with every new lead.",
     painPoints: [
-      "Nights, weekends, and holidays are when calls go unanswered most",
-      "A missed call after hours often becomes a lost customer",
-      "Hiring staff to cover round-the-clock phone coverage isn't realistic for most small businesses",
-      "Voicemail boxes go unchecked for hours or days at a time",
+      "Nights, weekends and holidays are when website questions go unanswered most",
+      "A visitor who can't get an answer after hours often becomes a lost customer",
+      "Round-the-clock staff isn't realistic for most small businesses",
+      "Contact forms go unchecked for hours or days at a time",
     ],
     included: [
-      "An AI receptionist that answers calls around the clock, including holidays",
-      "Instant call summaries and transcripts sent to your team",
-      "Missed-call text-back so no caller is ever left hanging",
+      "A 24/7 AI chat assistant on your website, including nights and holidays",
+      "A text to your phone when it captures a new lead",
+      "A new website plus 3–4 SEO blog posts a week",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
         question: "Does it really work at 3am on a Sunday?",
-        answer: "Yes — it answers every call the same way, any hour, any day, with no staffing required.",
+        answer:
+          "Yes. The website chat assistant answers at any hour, any day. It doesn't answer phone calls.",
       },
       {
-        question: "What if a call needs a human?",
-        answer: "It takes a message, sends your team an instant summary, and makes sure the right person follows up.",
+        question: "What if a visitor needs a person?",
+        answer:
+          "It collects their contact details and texts you, so the right person can follow up.",
       },
       {
         question: "How fast can this be set up?",
-        answer: "Most businesses are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -1119,33 +1141,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for landscaping companies",
     metaTitle: "AI Automation for Landscaping Companies | Spotket Digital",
     metaDescription:
-      "AI automation for landscaping companies — quote requests don't stop when your crew is out mowing, and now your response doesn't either. From $200/month.",
+      "A website and 24/7 AI chat assistant for landscaping companies that answers quote questions while your crew is out and texts you every new lead. $500/month flat.",
     h1: "AI Automation for Landscaping Companies",
     heroSubheading:
-      "Quote requests don't stop when your crew is out mowing — now your response doesn't either.",
+      "Quote requests don't stop when your crew is out mowing. Now your website keeps answering.",
     painPoints: [
-      "Crews in the field can't stop to answer new quote requests",
-      "Seasonal rushes mean the phone rings faster than anyone can answer",
-      "Recurring clients need reminders your team doesn't have time to send",
-      "Reviews rarely come in without someone asking after the job",
+      "Crews in the field can't stop to reply to new quote requests",
+      "Seasonal rushes bring more requests than anyone can answer",
+      "Homeowners searching nearby find competitors first",
+      "Contact forms sit in an inbox until someone checks it",
     ],
     included: [
-      "An AI chatbot that answers service and quote questions instantly",
-      "Booking alerts sent to your team the moment a request comes in",
-      "Automatic review requests sent after every completed job",
+      "A 24/7 AI chat assistant that answers service and quote questions",
+      "A text to your phone the moment it captures a new request",
+      "A new website plus 3–4 SEO blog posts a week about your service area",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
         question: "Can it handle seasonal spikes in requests?",
-        answer: "Yes — it answers every inquiry the same way whether it's one request a day or fifty during spring rush.",
+        answer:
+          "Yes. It answers every website visitor the same way whether it's one request a day or fifty.",
       },
       {
         question: "Does it work for recurring maintenance clients?",
-        answer: "Booking automation can route recurring requests just as easily as one-time quotes.",
+        answer:
+          "It collects recurring requests the same way as one-time quotes and texts you each one.",
       },
       {
         question: "How fast can a landscaping company get set up?",
-        answer: "Most companies are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -1159,33 +1185,37 @@ export const LANDING_PAGES = [
     keyword: "custom website for small business",
     metaTitle: "Custom Website for Small Business | Spotket Digital",
     metaDescription:
-      "A custom website for small business, built fast and mobile-optimized, paired with an AI chatbot that works while you don't. Plans from $300/month.",
+      "A custom website for small business, designed for desktop and mobile, with a 24/7 AI chat assistant and weekly SEO blog posts. $500/month flat, no setup fee.",
     h1: "Custom Website for Small Business",
     heroSubheading:
-      "A fast, mobile-optimized website built around your services — paired with an AI chatbot that works while you don't.",
+      "A website built around your services, with a 24/7 AI chat assistant that works while you don't.",
     painPoints: [
       "An outdated website turns customers away before they even call",
-      "A site with no AI chatbot misses every after-hours visitor",
+      "A site with no way to answer questions loses after-hours visitors",
       "DIY website builders rarely load fast or rank well on Google",
-      "There's no way to capture leads directly from the site instead of just a phone number",
+      "There's no way to capture leads from the site beyond a phone number",
     ],
     included: [
-      "A custom-built, mobile-optimized website designed to turn visitors into customers",
-      "An AI chatbot built into the site that answers questions 24/7",
-      "Ongoing website edits included on the Standard plan",
+      "A new website for your business, designed for desktop and mobile",
+      "A 24/7 AI chat assistant built into the site, with a text to you for every new lead",
+      "3–4 SEO blog posts a week about your business and service area",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
-        question: "Which plan includes the website?",
-        answer: "A custom website is included on the Standard and Premium plans.",
+        question: "Is the website included in the price?",
+        answer:
+          "Yes. There is one plan at $500/month, and the website is part of it, with no setup fee.",
       },
       {
-        question: "Can I request changes after it's live?",
-        answer: "Yes — ongoing website edits are included so your site keeps up with your business.",
+        question: "What about extra pages, logos or photos?",
+        answer:
+          "Work outside the package, such as extra pages, logos or photography, is quoted separately.",
       },
       {
         question: "How long does the build take?",
-        answer: "Most website builds are completed within 48 hours as part of the initial setup.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [
@@ -1199,33 +1229,37 @@ export const LANDING_PAGES = [
     keyword: "AI automation for law firms",
     metaTitle: "AI Automation for Law Firms | Spotket Digital",
     metaDescription:
-      "AI automation for law firms — give every potential client an instant response before they call the next firm on the list. Plans from $200/month.",
+      "A website and 24/7 AI chat assistant for law firms that answers general intake questions and texts you every consultation request. $500/month flat.",
     h1: "AI Automation for Law Firms",
     heroSubheading:
-      "Give every potential client an instant response — before they call the next firm on the list.",
+      "Give every potential client an answer on your website before they contact the next firm on the list.",
     painPoints: [
-      "Consultation requests after hours go to voicemail and often never follow up",
-      "Staff spend hours manually screening and routing new inquiries",
-      "Slow response times lose leads to firms that answer first",
-      "Client reviews rarely happen without a system to ask for them",
+      "Consultation requests after hours sit in an inbox until morning",
+      "Staff spend hours sorting through new website inquiries",
+      "Slow replies lose leads to firms that answer first",
+      "People searching for a lawyer nearby find other firms first",
     ],
     included: [
-      "An AI chatbot that answers general intake questions and screens new inquiries",
-      "Instant alerts sent to your team the moment a consultation request comes in",
-      "Automatic review requests sent after a case concludes",
+      "A 24/7 AI chat assistant that answers general intake questions and collects contact details",
+      "A text to your team the moment it captures a consultation request",
+      "A new website plus 3–4 SEO blog posts a week about your practice areas",
+      "A monthly report of leads, website visitors and search performance",
     ],
     faq: [
       {
         question: "Can it screen leads by practice area?",
-        answer: "Yes — it can be set up to ask qualifying questions and route inquiries to the right attorney.",
+        answer:
+          "It can ask the qualifying questions you set up, and the text you receive includes the answers. It doesn't give legal advice.",
       },
       {
-        question: "Is client information handled securely?",
-        answer: "The chatbot is built to collect only what's needed to route an inquiry, which your team then follows up on directly.",
+        question: "Is client information handled carefully?",
+        answer:
+          "The assistant collects only what's needed to follow up on an inquiry, which your team then handles directly.",
       },
       {
         question: "How fast can a firm get set up?",
-        answer: "Most firms are fully live within 48 hours of signing up.",
+        answer:
+          "It depends on the size of your site. We give you a launch date on our first call.",
       },
     ],
     relatedSlugs: [

@@ -378,6 +378,27 @@ export async function contentStats() {
 export const HIDDEN_BLOG_SLUGS: readonly string[] = [
   "92-transportation-extra-bookings-with-ai", // made-up "5 extra bookings" case study, old business name
   "why-small-businesses-lose-40-percent-of-inquiries", // unsourced "40% of inquiries" claim
+  // 2026-12-01, owner's request: hidden because they sell plans or features outside the
+  // $500 Growth Package (review requests, booking automation, AI receptionist, Standard/Premium
+  // plans, 48-hour setup, custom workflow builds, automatic follow-ups) or cite unsourced stats.
+  "ai-automation-for-small-businesses-a-practical-guide-to-saving-time-and-money-mvqah89j", // custom workflow mapping/builds
+  "10-practical-seo-tips-small-businesses-can-use-to-get-found-online-mvnflk8s", // offers automated review requests
+  "how-to-get-more-google-reviews-a-practical-guide-for-small-businesses-mvm05md6", // offers automated review requests
+  "ai-automation-for-small-businesses-where-to-start-and-what-it-actually-saves-you-mvkkpt5o", // booking flows/custom systems
+  "limo-company-marketing-how-to-fill-your-fleet-with-premium-bookings-mvj5a0ux", // booking system, custom plan
+  "automate-your-small-business-in-48-hours", // 48-hour setup, booking automation
+  "website-and-ai-automation-why-small-business-needs-both", // Standard/Premium plans, review requests
+  "ai-automation-for-barbershops-complete-guide", // review requests, 48 hours
+  "never-miss-a-customer-inquiry-again-guide", // AI receptionist, booking automation
+  "best-ai-tools-limo-companies-2026", // review requests, AI receptionist, booking automation
+  "get-more-google-reviews-automatically-guide", // review requests, MSY review result
+  "ai-chatbot-vs-human-receptionist-small-business", // AI receptionist, "compare plans"
+  "ai-automation-small-businesses-more-customers-2026", // review requests, AI receptionist, 48 hours
+  "never-miss-a-customer-inquiry-again", // AI receptionist, booking/review requests
+  "ai-chatbot-vs-hiring-a-receptionist", // AI receptionist that books/schedules
+  "get-more-google-reviews-automatically", // automated review requests
+  "why-limo-companies-miss-bookings", // unsourced 40% stat, review requests
+  "ai-automation-small-business-more-customers", // automatic follow-ups
 ];
 export const isHiddenBlogSlug = (slug: string) => HIDDEN_BLOG_SLUGS.includes(slug);
 export const visibleBlogPosts = <T extends { slug: string }>(rows: T[]) => rows.filter((r) => !isHiddenBlogSlug(r.slug));

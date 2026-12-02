@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
             href="/contact"
             className="btn-shimmer inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-white"
           >
-            Get Your Free Automation Audit
+            Get Your Free Preview
           </Link>
         </div>
       </div>

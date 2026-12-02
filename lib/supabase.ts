@@ -399,6 +399,7 @@ export const HIDDEN_BLOG_SLUGS: readonly string[] = [
   "get-more-google-reviews-automatically", // automated review requests
   "why-limo-companies-miss-bookings", // unsourced 40% stat, review requests
   "ai-automation-small-business-more-customers", // automatic follow-ups
+  "limo-company-marketing-how-to-fill-your-fleet-with-bookings-all-year-mvov1fn5", // vague "limo marketing plan" CTA (owner request)
 ];
 export const isHiddenBlogSlug = (slug: string) => HIDDEN_BLOG_SLUGS.includes(slug);
 export const visibleBlogPosts = <T extends { slug: string }>(rows: T[]) => rows.filter((r) => !isHiddenBlogSlug(r.slug));

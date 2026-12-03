@@ -37,6 +37,7 @@ export function Nav() {
             alt="Spotket Digital"
             width={1057}
             height={790}
+            sizes="96px"
             loading="eager"
             fetchPriority="high"
             className={`w-auto transition-all duration-300 ${scrolled ? "h-11" : "h-14"}`}

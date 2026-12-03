@@ -27,6 +27,7 @@ export function Footer() {
               alt="Spotket Digital"
               width={1057}
               height={790}
+            sizes="96px"
               loading="lazy"
               className="h-16 w-auto"
             />

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getBlogPost } from "@/lib/supabase";
 import { renderMarkdown } from "@/lib/markdown";
-import { pageMetadata } from "@/lib/seo";
+import { fitDescription, fitTitle, pageMetadata } from "@/lib/seo";
 import { LANDING_PAGES } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Post not found" };
   return pageMetadata(
     `/blog/${slug}`,
-    post.title,
-    post.excerpt || `${post.title} — AI automation insights from Spotket Digital.`,
+    fitTitle(post.title),
+    fitDescription(post.excerpt || `${post.title} — AI automation insights from Spotket Digital.`, post.content ?? ""),
   );
 }
 

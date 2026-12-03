@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { FaqSection } from "@/components/faq-section";
 import { CONTACT_IMAGE, LANDING_PAGES, PRICING_TIERS } from "@/lib/site";
-import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
+import { pageMetadata, breadcrumbSchema, fitDescription, fitTitle } from "@/lib/seo";
 import { getLandingPage } from "@/lib/supabase";
 import { renderMarkdown } from "@/lib/markdown";
 
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const page = await getLandingPage(slug);
   if (!page) return { title: "Page not found" };
-  return pageMetadata(`/lp/${slug}`, page.title, page.title);
+  return pageMetadata(`/lp/${slug}`, fitTitle(page.title), fitDescription(page.title, page.content ?? ""));
 }
 
 export default async function LandingPage({ params }: Props) {

@@ -484,7 +484,7 @@ export const LANDING_PAGES = [
     keyword: "AI chatbot for limo companies",
     metaTitle: "AI Chatbot for Limo Companies | Spotket Digital",
     metaDescription:
-      "A website and 24/7 AI chat assistant for limo companies that answers quote questions and texts you every new lead, built for airport runs, weddings and corporate accounts. $500/month flat.",
+      "Website and 24/7 AI chat for limo companies: answers quote questions and texts you every new lead, for airport, wedding and corporate runs. $500/month flat.",
     h1: "AI Chatbot for Limo Companies",
     heroSubheading:
       "Answer quote questions on your website at any hour, even at 2am before an airport run.",
@@ -616,7 +616,7 @@ export const LANDING_PAGES = [
     keyword: "automated review requests for small business",
     metaTitle: "Win More Customers Online for Small Business | Spotket Digital",
     metaDescription:
-      "Review requests aren't part of our package. Here's what is: a new website, a 24/7 AI chat assistant, text lead alerts and weekly SEO blog posts. $500/month flat.",
+      "Review requests aren't in our package. Here's what is: a new website, a 24/7 AI chat assistant, text lead alerts and weekly SEO blog posts. $500/month flat.",
     h1: "Win More Customers Online, Beyond Reviews",
     heroSubheading:
       "Reviews matter, but so does what customers find when they click. We build the website, chat assistant and content that turn searches into leads.",
@@ -658,7 +658,7 @@ export const LANDING_PAGES = [
   {
     slug: "website-and-ai-automation-maryland",
     keyword: "website and AI automation Maryland",
-    metaTitle: "Website and AI Automation for Maryland Businesses | Spotket",
+    metaTitle: "Website & AI Automation for Maryland Businesses | Spotket Digital",
     metaDescription:
       "Website and AI automation for Maryland small businesses: a custom website plus a 24/7 AI chat assistant that texts you every new lead. $500/month flat.",
     h1: "Website and AI Automation for Maryland Small Businesses",
@@ -879,7 +879,7 @@ export const LANDING_PAGES = [
     keyword: "AI automation for dentists",
     metaTitle: "AI Automation for Dental Practices | Spotket Digital",
     metaDescription:
-      "A website and 24/7 AI chat assistant for dental practices that answers appointment and office-hours questions any time and texts your front desk new leads. $500/month flat.",
+      "Website and 24/7 AI chat for dental practices that answers appointment and office-hours questions any time and texts your front desk new leads. $500/month flat.",
     h1: "AI Automation for Dental Practices",
     heroSubheading:
       "Patients get answers about appointments and office hours on your website, any time of day.",

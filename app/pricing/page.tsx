@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/pricing",
   "Pricing",
-  "Growth: $500/month for a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. Pro: $1,000/month adds an AI receptionist that answers your calls 24/7. 3-month minimum, then month to month.",
+  "Growth $500/mo: website, 24/7 AI chat, lead texts, 3–4 SEO posts a week. Pro $1,000/mo adds a 24/7 AI receptionist. 3-month minimum, then month to month.",
 );
 
 export default function PricingPage() {

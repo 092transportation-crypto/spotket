@@ -125,7 +125,8 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
   const text = strip(body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi, " "));
   const words = text ? text.split(" ").length : 0;
   const imgs = tags(html, "img");
-  const scripts = tags(html, "script");
+  // script FILES only: inline JSON-LD / framework data blocks aren't extra downloads
+  const scripts = tags(html, "script").filter((t) => attr(t, "src"));
   const headScripts = tags(head, "script").filter((t) => attr(t, "src") && !/\s(async|defer)\b/i.test(t) && !/type\s*=\s*["']?module/i.test(t));
   const css = tags(head, "link").filter((t) => /stylesheet/i.test(attr(t, "rel") ?? ""));
   const anchors = html.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) ?? [];
@@ -163,7 +164,7 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
   const fixedWidth = /<meta[^>]+viewport[^>]+width\s*=\s*\d{3,4}/i.test(html);
   const smallFont = /font-size\s*:\s*([0-9]|1[01])px/i.test(head);
   const reviewText = /\b(\d(\.\d)?\s*(out of 5|\/\s*5|stars?)|★★★|reviews?\b|testimonials?)\b/i.test(text);
-  const reviewLink = hrefs.some((h) => /g\.page|google\.com\/maps|maps\.app\.goo\.gl|search\?[^"']*(reviews|lrd)|yelp\.com\/biz|facebook\.com\/[^"']+\/reviews|trustpilot\.com|bbb\.org/i.test(h));
+  const reviewLink = hrefs.some((h) => /g\.page|google\.com\/maps|maps\.app\.goo\.gl|search\?[^"']*(reviews|lrd)|writereview|yelp\.com\/biz|facebook\.com\/[^"']+\/reviews|trustpilot\.com|bbb\.org/i.test(h));
   const year = new Date().getFullYear();
   const copyright = text.match(/(?:©|&copy;|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/i)?.[1];
 
@@ -174,7 +175,7 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
     c("ttfb", "speed", ttfb < 800, 3, `Server responds quickly (${ttfb} ms)`, "Your server takes over 0.8 s just to start sending the page. Faster hosting or page caching fixes this.", `${ttfb} ms`),
     c("weight", "speed", kb < 500, 2, `Page HTML is light (${kb} KB)`, `The page's HTML alone is ${kb} KB. Trim page-builder bloat and inline code so it loads faster on phones.`),
     c("blocking", "speed", headScripts.length <= 2, 2, `Few scripts block the page from showing (${headScripts.length})`, `${headScripts.length} scripts load before anything appears on screen. Deferring them lets visitors see your page sooner.`),
-    c("scripts", "speed", scripts.length <= 25, 1, `Reasonable number of scripts (${scripts.length})`, `The page loads ${scripts.length} scripts. Removing unused plugins and trackers speeds it up.`),
+    c("scripts", "speed", scripts.length <= 25, 1, `Reasonable number of script files (${scripts.length})`, `The page loads ${scripts.length} separate script files. Removing unused plugins and trackers speeds it up.`),
     c("css", "speed", css.length <= 6, 1, `Few stylesheets (${css.length})`, `${css.length} separate stylesheets load before the page shows. Combining them speeds up the first paint.`),
     c("images", "speed", imgs.length < 4 || modern, 2, "Images use modern formats (WebP/AVIF)", "Photos are in older formats. Converting them to WebP or AVIF usually cuts image size in half."),
     c("lazy", "speed", imgs.length < 6 || lazy >= imgs.length / 3, 1, "Images below the fold load lazily", "All images load at once, even ones far down the page. Lazy loading them makes the top of the page appear faster."),

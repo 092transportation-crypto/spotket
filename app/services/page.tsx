@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/services",
   "Services",
-  "Websites and AI chat assistants for small businesses and limo companies: a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. $500/month flat.",
+  "Custom website, 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week and a monthly report for small businesses. $500/month flat.",
 );
 
 const servicesFaqSchema = {

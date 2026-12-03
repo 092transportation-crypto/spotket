@@ -11,6 +11,8 @@ import { FaqSection } from "@/components/faq-section";
 import { ExploreLinks } from "@/components/explore-links";
 import {
   CONTACT_EMAIL,
+  CONTACT_PHONE_TEL,
+  GOOGLE_PROFILE_URL,
   FEATURE_HIGHLIGHTS,
   FOOTER_GUIDE_LINKS,
   HERO_IMAGE,
@@ -28,6 +30,8 @@ import {
   STATS,
 } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { getGoogleReviews } from "@/lib/google-reviews";
+import { GoogleReviewsSection } from "@/components/google-reviews";
 
 const exploreLinks = LANDING_PAGES.filter((page) =>
   (FOOTER_GUIDE_LINKS as readonly string[]).includes(page.slug),
@@ -36,22 +40,29 @@ const exploreLinks = LANDING_PAGES.filter((page) =>
 export const metadata = pageMetadata(
   "/",
   "Spotket | AI Automation That Gets Small Businesses More Customers",
-  "We build your small business website, add a 24/7 AI chat assistant that texts you every new lead, and publish 3–4 SEO blog posts a week. $500/month, 3-month minimum, then month to month.",
+  "Small business website, 24/7 AI chat that texts you every new lead, and 3–4 SEO blog posts a week. $500/month, 3-month minimum, then month to month.",
 );
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: SITE_NAME,
-  description: SITE_TAGLINE,
-  url: SITE_URL,
-  email: CONTACT_EMAIL,
-  image: `${SITE_URL}/spotket-logo.png`,
-  areaServed: { "@type": "State", name: "Maryland" },
-  priceRange: "$500/month",
-};
+// Refresh Google review data daily (the page itself stays static between refreshes).
+export const revalidate = 86400;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const reviews = await getGoogleReviews();
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: SITE_NAME,
+    description: SITE_TAGLINE,
+    url: SITE_URL,
+    email: CONTACT_EMAIL,
+    ...(CONTACT_PHONE_TEL ? { telephone: CONTACT_PHONE_TEL } : {}),
+    ...(GOOGLE_PROFILE_URL ? { sameAs: [GOOGLE_PROFILE_URL] } : {}),
+    image: `${SITE_URL}/spotket-logo.png`,
+    areaServed: { "@type": "State", name: "Maryland" },
+    priceRange: "$500/month",
+    // only real numbers from Google, only once there are reviews
+    ...(reviews ? { aggregateRating: { "@type": "AggregateRating", ratingValue: reviews.rating, reviewCount: reviews.count, bestRating: 5 } } : {}),
+  };
   return (
     <>
       <script
@@ -287,6 +298,8 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      <GoogleReviewsSection data={reviews} />
 
       <section className="border-t border-white/10 bg-navy-900/40 px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-5xl">

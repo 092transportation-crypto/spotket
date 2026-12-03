@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_TEL,
   FOOTER_GUIDE_LINKS,
+  GOOGLE_REVIEW_URL,
   LANDING_PAGES,
   LEGAL_LINKS,
   NAV_LINKS,
@@ -65,6 +68,20 @@ export function Footer() {
                     {CONTACT_EMAIL}
                   </a>
                 </li>
+                {CONTACT_PHONE && (
+                  <li>
+                    <a href={`tel:${CONTACT_PHONE_TEL}`} className="text-sm text-neutral-400 transition-colors hover:text-white">
+                      {CONTACT_PHONE}
+                    </a>
+                  </li>
+                )}
+                {GOOGLE_REVIEW_URL && (
+                  <li>
+                    <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener" className="text-sm text-neutral-400 transition-colors hover:text-white">
+                      Review us on Google
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 

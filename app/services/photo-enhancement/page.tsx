@@ -14,7 +14,7 @@ import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/services/photo-enhancement",
   "AI Listing Photo Enhancement",
-  "AI-enhanced photos for Airbnb, Zillow, and realtor listings, delivered in 24-48 hours. From $50 for 5 photos — lighting, color, and cleanup only, never the actual space.",
+  "AI-enhanced Airbnb, Zillow and realtor listing photos in 24-48 hours. From $50 for 5 photos: lighting, color and cleanup only, never the actual space.",
 );
 
 export default function PhotoEnhancementPage() {

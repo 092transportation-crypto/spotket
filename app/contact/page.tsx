@@ -2,13 +2,13 @@ import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 import { FaqSection } from "@/components/faq-section";
-import { CONTACT_EMAIL, CONTACT_FAQ, CONTACT_IMAGE } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_FAQ, CONTACT_IMAGE, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "/contact",
   "Contact",
-  "Book a free automation audit with Spotket Digital — AI automation for small business, including a new website, a 24/7 AI chat assistant and text alerts for every new lead.",
+  "Book a free automation audit with Spotket Digital: a new website, a 24/7 AI chat assistant and text alerts for every new lead for your small business.",
 );
 
 export default function ContactPage() {
@@ -38,6 +38,14 @@ export default function ContactPage() {
             >
               {CONTACT_EMAIL}
             </a>
+            {CONTACT_PHONE && (
+              <>
+                {" "}or call{" "}
+                <a href={`tel:${CONTACT_PHONE_TEL}`} className="text-brand-light hover:text-white">
+                  {CONTACT_PHONE}
+                </a>
+              </>
+            )}
             .
           </p>
         </Reveal>

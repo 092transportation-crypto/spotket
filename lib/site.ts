@@ -6,6 +6,23 @@ export const SITE_TAGLINE =
   "Websites and 24/7 AI chat assistants for small businesses, with text alerts for every new lead and weekly SEO blog posts.";
 export const CONTACT_EMAIL = "info@spotket.com";
 
+/**
+ * Business phone: set NEXT_PUBLIC_CONTACT_PHONE in Vercel (e.g. "(410) 555-0123"). Until it's set,
+ * no phone number or tap-to-call link appears anywhere (never a placeholder).
+ */
+export const CONTACT_PHONE = (process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "").trim();
+export const CONTACT_PHONE_TEL = CONTACT_PHONE ? `+${(CONTACT_PHONE.replace(/\D/g, "").length === 10 ? "1" : "") + CONTACT_PHONE.replace(/\D/g, "")}` : "";
+
+/**
+ * Google Business Profile. Set in Vercel once the profile is verified:
+ * - NEXT_PUBLIC_GOOGLE_REVIEW_URL: the "Ask for reviews" link (https://g.page/r/…/review)
+ * - NEXT_PUBLIC_GOOGLE_PROFILE_URL: the profile / Maps link (optional)
+ * - GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID: pulls the real rating and reviews (see lib/google-reviews.ts)
+ * Nothing review-related renders until these are set; ratings only ever come from Google.
+ */
+export const GOOGLE_REVIEW_URL = (process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ?? "").trim();
+export const GOOGLE_PROFILE_URL = (process.env.NEXT_PUBLIC_GOOGLE_PROFILE_URL ?? "").trim();
+
 /** The "Book a Call" link used in outbound emails. Set NEXT_PUBLIC_BOOKING_URL (a real Calendly link) to override — defaults to the contact page. */
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || `${SITE_URL}/contact`;
 

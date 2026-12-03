@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export function FloatingCta() {
   const pathname = usePathname();
 
-  if (pathname === "/contact") return null;
+  if (pathname === "/contact" || pathname === "/audit") return null;
 
   return (
     <div className="fixed inset-x-4 bottom-4 z-40 md:hidden">

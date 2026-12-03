@@ -1,11 +1,20 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { auditSite } from "@/lib/audit/run";
+import { type NextRequest, NextResponse } from "next/server";
+import { analyze, loadSite, probeFiles, runPsi, scanLinks, siteHints, CATEGORY_LABEL, type AuditResult, type Category, type Check } from "@/lib/audit/run";
+import { findBusiness, findCompetitors, type GoogleBusiness } from "@/lib/audit/google";
+import { auditCompetitor, rowFrom, type CompetitorRow } from "@/lib/audit/competitors";
 import { AuditFetchError } from "@/lib/audit/fetch-safe";
 import { allow, clientIp } from "@/lib/audit/limit";
+import { seal, type SealedAudit } from "@/lib/audit/token";
 
 export const maxDuration = 60;
 
-/** Run a free audit. Returns scores + only the top 3 fixes (the full list is emailed). */
+const slim = (c: Check) => ({ id: c.id, category: c.category, ok: c.ok, label: c.label, fix: c.fix });
+
+/**
+ * Run a free audit and stream it as NDJSON, one event per real check group as it finishes:
+ * load → speed → mobile → seo → reviews → conversion → competitors → done.
+ * Every event carries only results that were actually measured.
+ */
 export async function POST(req: NextRequest) {
   if (!allow(`run:${clientIp(req)}`, 12, 60 * 60_000)) {
     return NextResponse.json({ detail: "You've run a lot of audits. Please try again in an hour." }, { status: 429 });
@@ -16,21 +25,72 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ detail: "Invalid request" }, { status: 400 });
   }
-  try {
-    const r = await auditSite(String(body.url ?? ""));
-    return NextResponse.json({
-      url: r.url,
-      host: r.host,
-      overall: r.overall,
-      scores: r.scores,
-      fixes: r.fixes.slice(0, 3).map(({ id, category, fix }) => ({ id, category, fix })),
-      moreFixes: Math.max(0, r.fixes.length - 3),
-      passed: r.checks.length - r.fixes.length,
-      total: r.checks.length,
-    });
-  } catch (e) {
-    const known = e instanceof AuditFetchError || (e instanceof Error && !(e instanceof TypeError) && /website|address|page/i.test(e.message));
-    if (!known) console.error("audit failed:", e);
-    return NextResponse.json({ detail: known ? (e as Error).message : "Something went wrong checking that site. Please try again." }, { status: 422 });
-  }
+
+  const enc = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (o: unknown) => controller.enqueue(enc.encode(JSON.stringify(o) + "\n"));
+      try {
+        // 1. load the homepage
+        const f = await loadSite(String(body.url ?? ""));
+        const title = (f.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
+        send({ step: "load", data: { url: f.url, host: new URL(f.url).hostname.replace(/^www\./, ""), title, https: f.https, ttfbMs: f.ttfbMs, kb: Math.round(f.bytes / 1024), redirects: f.redirects } });
+
+        // everything else starts now, in parallel; steps are reported in a fixed order as their data lands
+        const filesP = probeFiles(f);
+        const linksP = scanLinks(f);
+        const psiP = runPsi(f.url);
+        const googleP = findBusiness(f.url, siteHints(f.html)).catch(() => null);
+        const competitorsP = googleP.then(async (g) => (g ? Promise.all((await findCompetitors(g, f.url)).map(auditCompetitor)) : [])).catch(() => []);
+
+        const step = (cat: Category, r: AuditResult, extra?: Record<string, unknown>) =>
+          send({ step: cat, data: { score: r.scores[cat], checks: r.checks.filter((c) => c.category === cat).map(slim), ...extra } });
+
+        const psi = await psiP;
+        step("speed", analyze(f, { psi }), { psi });
+        step("mobile", analyze(f, {}));
+        const [files, links] = await Promise.all([filesP, linksP]);
+        step("seo", analyze(f, { ...files, links }));
+        const google: GoogleBusiness | null = await googleP;
+        step("reviews", analyze(f, { google }), { google: google && { name: google.name, rating: google.rating, reviews: google.reviews, address: google.address } });
+        step("conversion", analyze(f, {}));
+
+        const comps = await competitorsP;
+        const result = analyze(f, { ...files, links, psi, google });
+        const mine = analyze(f, { ...files, google }); // same basis as competitors (no Lighthouse, no link scan)
+        const competitors: CompetitorRow[] = comps.length ? [{ ...rowFrom(google?.name ?? result.host, result.host, mine, google), you: true }, ...comps] : [];
+        send({ step: "competitors", data: { found: !!google, type: google?.type ?? null, rows: competitors } });
+
+        const lean = psi ? { ...psi, screenshot: null } : null;
+        send({
+          step: "done",
+          data: {
+            url: result.url,
+            host: result.host,
+            overall: result.overall,
+            scores: result.scores,
+            labels: CATEGORY_LABEL,
+            checks: result.checks.map(slim),
+            fixes: result.fixes.map(slim),
+            passed: result.checks.length - result.fixes.length,
+            total: result.checks.length,
+            psi: lean,
+            google: google && { name: google.name, rating: google.rating, reviews: google.reviews, type: google.type },
+            competitors,
+            token: seal({ result: { ...result, psiMetrics: lean }, competitors } satisfies SealedAudit),
+          },
+        });
+      } catch (e) {
+        const known = e instanceof AuditFetchError || (e instanceof Error && !(e instanceof TypeError) && /website|address|page/i.test(e.message));
+        if (!known) console.error("audit failed:", e);
+        send({ step: "error", detail: known ? (e as Error).message : "Something went wrong checking that site. Please try again." });
+      } finally {
+        controller.close();
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" },
+  });
 }

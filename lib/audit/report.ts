@@ -2,6 +2,7 @@
 import { escapeHtml, shell } from "../mailer";
 import { SITE_URL } from "../site";
 import { CATEGORY_LABEL, type AuditResult, type Category } from "./run";
+import type { CompetitorRow } from "./competitors";
 
 export const CTA_TEXT =
   "Spotket can fix all of this for you. We optimize your site for speed, mobile and Google so more customers find you and book.";
@@ -11,7 +12,7 @@ export const CTA_HREF = "/contact?service=preview&from=audit";
 const grade = (n: number) => (n >= 90 ? "Great" : n >= 70 ? "Good" : n >= 50 ? "Needs work" : "Poor");
 const color = (n: number) => (n >= 90 ? "#22c55e" : n >= 70 ? "#84cc16" : n >= 50 ? "#f59e0b" : "#ef4444");
 
-export function buildReportEmail(r: AuditResult, name: string): { subject: string; text: string; html: string } {
+export function buildReportEmail(r: AuditResult, name: string, competitors: CompetitorRow[] = []): { subject: string; text: string; html: string } {
   const first = name.trim().split(/\s+/)[0] || "there";
   const cats = Object.keys(CATEGORY_LABEL) as Category[];
   const subject = `Your website audit for ${r.host}: ${r.overall}/100`;
@@ -28,6 +29,9 @@ export function buildReportEmail(r: AuditResult, name: string): { subject: strin
     `What's already working (${r.checks.length - r.fixes.length}):`,
     ...r.checks.filter((c) => c.ok).map((c) => `- ${c.label}`),
     "",
+    ...(competitors.length
+      ? ["How you compare with nearby competitors (same checks for everyone):", ...competitors.map((c) => `- ${c.you ? "You" : c.name} (${c.host}): ${c.score ?? "n/a"}/100${c.rating !== null ? `, ${c.rating}★ (${c.reviews} reviews)` : ""}`), ""]
+      : []),
     CTA_TEXT,
     `${CTA_BUTTON.replace(" →", "")}: ${SITE_URL}${CTA_HREF}&website=${encodeURIComponent(r.url)}`,
     "",
@@ -64,6 +68,15 @@ export function buildReportEmail(r: AuditResult, name: string): { subject: strin
     <h2 style="font-size:16px;margin:0 0 6px;color:#fff;">What to fix (${r.fixes.length})</h2>
     <p style="margin:0 0 6px;color:#a1a1aa;font-size:13px;">Most important first.</p>
     <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">${fixes || '<tr><td style="color:#a1a1aa;">Nothing major. Nice work!</td></tr>'}</table>
+    ${competitors.length ? `<h2 style="font-size:16px;margin:0 0 6px;color:#fff;">You vs. nearby competitors</h2>
+    <p style="margin:0 0 6px;color:#a1a1aa;font-size:13px;">Same checks for everyone (homepage, Google rating, chat, booking).</p>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">${competitors
+      .map(
+        (c) => `<tr><td style="padding:8px 0;border-top:1px solid #26262f;color:${c.you ? "#a5b4fc" : "#e4e4e7"};font-size:14px;">${escapeHtml(c.you ? `You (${c.host})` : c.name)}<br><span style="color:#71717a;font-size:12px;">${escapeHtml(c.you ? "" : c.host)}</span></td>
+        <td style="padding:8px 0;border-top:1px solid #26262f;color:#a1a1aa;font-size:13px;text-align:right;white-space:nowrap;">${c.rating !== null ? `${c.rating}★ · ${c.reviews}` : ""}</td>
+        <td style="padding:8px 0 8px 12px;border-top:1px solid #26262f;text-align:right;font-weight:bold;font-size:15px;color:${c.score === null ? "#71717a" : color(c.score)};">${c.score ?? "n/a"}</td></tr>`,
+      )
+      .join("")}</table>` : ""}
     <h2 style="font-size:16px;margin:0 0 6px;color:#fff;">Already working</h2>
     <ul style="margin:0 0 22px;padding:0;list-style:none;">${good}</ul>
     <div style="background:#1b1b24;border:1px solid #3730a3;border-radius:10px;padding:18px;text-align:center;">

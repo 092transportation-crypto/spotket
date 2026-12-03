@@ -88,3 +88,16 @@ export async function probe(url: string): Promise<boolean> {
     return false;
   }
 }
+
+/** HTTP status of a same-site URL (no redirects followed; a redirect counts as working). Null if unreachable. */
+export async function probeStatus(url: string): Promise<number | null> {
+  try {
+    const u = new URL(url);
+    await assertPublic(u);
+    const res = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(5_000), headers: { "User-Agent": "SpotketAudit/1.0 (+https://www.spotket.com/audit)", Accept: "text/html" } });
+    await res.body?.cancel();
+    return res.status;
+  } catch {
+    return null;
+  }
+}

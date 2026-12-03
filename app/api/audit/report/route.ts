@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { auditSite, CATEGORY_LABEL, type Category } from "@/lib/audit/run";
+import { auditSite, normalizeUrl, CATEGORY_LABEL, type AuditResult, type Category } from "@/lib/audit/run";
+import { unseal, type SealedAudit } from "@/lib/audit/token";
+import type { CompetitorRow } from "@/lib/audit/competitors";
 import { buildReportEmail, pushAlert } from "@/lib/audit/report";
 import { allow, clientIp } from "@/lib/audit/limit";
 import { buildLeadAlertEmail, sendEmail } from "@/lib/mailer";
@@ -31,16 +33,28 @@ export async function POST(req: NextRequest) {
   if (!EMAIL_RE.test(email)) return NextResponse.json({ detail: "Please enter a valid email address." }, { status: 400 });
   if (phone.replace(/\D/g, "").length < 10) return NextResponse.json({ detail: "Please enter a valid phone number." }, { status: 400 });
 
-  let r;
+  // the signed result from the scan the visitor just saw; re-run the audit only if it's missing/expired
+  let r: AuditResult;
+  let competitors: CompetitorRow[] = [];
+  const sealed = unseal<SealedAudit>(body.token);
+  let sameSite = false;
   try {
-    r = await auditSite(String(body.url ?? ""));
-  } catch (e) {
-    return NextResponse.json({ detail: (e as Error).message || "We couldn't check that site again. Please try once more." }, { status: 422 });
+    sameSite = !!sealed && new URL(normalizeUrl(String(body.url ?? ""))).hostname.replace(/^www\./, "") === sealed.result.host;
+  } catch {}
+  if (sealed && (sameSite || !body.url)) {
+    r = sealed.result;
+    competitors = sealed.competitors ?? [];
+  } else {
+    try {
+      r = await auditSite(String(body.url ?? ""));
+    } catch (e) {
+      return NextResponse.json({ detail: (e as Error).message || "We couldn't check that site again. Please try once more." }, { status: 422 });
+    }
   }
 
   const scoreLine = (Object.keys(CATEGORY_LABEL) as Category[]).map((c) => `${CATEGORY_LABEL[c]} ${r.scores[c]}`).join(", ");
   const summary = `Website audit for ${r.host}: overall ${r.overall}/100 (${scoreLine}). Top issues: ${r.fixes.slice(0, 3).map((f) => f.label).join("; ") || "none"}.`;
-  const mail = buildReportEmail(r, name);
+  const mail = buildReportEmail(r, name, competitors);
   const alert = buildLeadAlertEmail("website audit", [
     { label: "Name", value: name },
     { label: "Business", value: business },

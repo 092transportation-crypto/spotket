@@ -55,9 +55,10 @@ export function fitTitle(title: string): Metadata["title"] {
  */
 export function fitDescription(text: string, more = ""): string {
   const clean = (s: string) => s.replace(/^\s*#{1,6}\s.*$/gm, " ").replace(/[#*_`>\[\]]|\(https?:[^)]*\)/g, "").replace(/\s+/g, " ").trim();
-  let d = clean(text);
+  // curly quotes: straight ones are sent as &quot; and bloat the tag
+  let d = clean(text).replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”");
   if (d.length < 120 && more) {
-    const extra = clean(more);
+    const extra = clean(more).replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”");
     d = d && !extra.toLowerCase().startsWith(d.toLowerCase()) ? `${d.replace(/[.!?]?$/, ".")} ${extra}` : extra || d;
   }
   if (d.length <= 160) return d;

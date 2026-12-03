@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { TermsNote } from "@/components/terms-note";
+import { PlanCards } from "@/components/plan-cards";
 import { Reveal } from "@/components/reveal";
-import { TierIcon, StepIcon } from "@/components/icons";
+import { StepIcon } from "@/components/icons";
 import {
   CONTACT_IMAGE,
   FEATURE_HIGHLIGHTS,
   PHOTO_ENHANCEMENT,
-  PRICING_TIERS,
   SERVICES_FAQ,
 } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -111,60 +110,7 @@ export default function ServicesPage() {
         </h2>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-md grid-cols-1 gap-6">
-        {PRICING_TIERS.map((tier, i) => (
-          <Reveal key={tier.name} delay={i * 80}>
-            <div
-              className={`flex h-full flex-col rounded-2xl border p-7 ${
-                tier.featured
-                  ? "border-brand/50 bg-gradient-to-b from-brand/15 via-navy-900 to-navy-900"
-                  : "border-white/10 bg-navy-900/60"
-              }`}
-            >
-              <TierIcon icon={tier.icon} featured={tier.featured} />
-              {tier.featured && (
-                <span className="mt-4 mb-4 inline-flex w-fit items-center rounded-full bg-brand/20 px-3 py-1 text-xs font-semibold text-brand-light">
-                  Most Popular
-                </span>
-              )}
-              <h3 className="mt-4 text-lg font-semibold text-white">
-                {tier.name}
-              </h3>
-              <p className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-bold text-white">
-                  ${tier.price}
-                </span>
-                <span className="text-sm text-neutral-400">/month</span>
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-                {tier.description}
-              </p>
-              <ul className="mt-6 flex-1 space-y-3">
-                {tier.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex gap-3 text-sm leading-relaxed text-neutral-300"
-                  >
-                    <span className="mt-0.5 text-brand-light">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/contact"
-                className={`mt-8 inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.02] active:scale-95 ${
-                  tier.featured
-                    ? "btn-shimmer text-white"
-                    : "border border-white/15 text-white hover:bg-white/5"
-                }`}
-              >
-                Get Started
-              </Link>
-              <TermsNote />
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <PlanCards reveal className="mt-10" />
 
       <div className="mx-auto mt-20 max-w-3xl">
         <Reveal>

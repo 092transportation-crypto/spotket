@@ -54,7 +54,7 @@ export const PRICING_TIERS = [
   },
 ] as const;
 
-/** Pro tier: shown next to Growth on /pricing only (sales-call only, no direct checkout yet). Keep in sync with /terms + /pro. */
+/** Pro tier: shown next to Growth via components/plan-cards.tsx (/pricing, home, /services). Sales-call only, no direct checkout yet. Keep in sync with /terms + /pro. */
 export const PRO_TIER = {
   name: "Pro",
   price: 1000,

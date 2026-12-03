@@ -1,5 +1,5 @@
 /** Quick, same-basis audits of nearby competitors (homepage + robots/sitemap + Google rating; no Lighthouse, no link scan). */
-import { analyze, loadSite, probeFiles, type Category } from "./run";
+import { analyze, loadSite, probeConversion, probeFiles, type Category } from "./run";
 import { bareHost, type GoogleBusiness } from "./google";
 
 export type CompetitorRow = {
@@ -25,8 +25,8 @@ export async function auditCompetitor(g: GoogleBusiness): Promise<CompetitorRow>
   const host = bareHost(g.website ?? "");
   try {
     const f = await loadSite(g.website!);
-    const files = await probeFiles(f);
-    return rowFrom(g.name, host, analyze(f, { ...files, google: g }), g);
+    const [files, conv] = await Promise.all([probeFiles(f), probeConversion(f).catch(() => null)]);
+    return rowFrom(g.name, host, analyze(f, { ...files, google: g, conv }), g);
   } catch {
     // site didn't load for us: show what Google says, no made-up score
     return { name: g.name, host, score: null, scores: null, rating: g.rating, reviews: g.reviews, chat: null, booking: null, tapToCall: null, mobile: null };

@@ -8,6 +8,7 @@
  */
 import { fetchSafe, probe, probeStatus, type Fetched } from "./fetch-safe";
 import type { GoogleBusiness } from "./google";
+import { detectKind, PROFILES, type Kind } from "./kind";
 
 export type Category = "speed" | "mobile" | "seo" | "reviews" | "conversion";
 export const CATEGORY_LABEL: Record<Category, string> = {
@@ -31,11 +32,20 @@ export type AuditResult = {
   psiMetrics?: PsiResult | null;
   links?: LinkScan | null;
   google?: GoogleBusiness | null;
+  /** detected business type; changes which checks apply and how issues are worded */
+  kind: Kind;
+  kindName: string;
+  labels: Record<Category, string>;
 };
+
+/** Store sites score trust and shopping instead of Google reviews and booking. */
+export const STORE_LABEL: Record<Category, string> = { ...CATEGORY_LABEL, reviews: "Trust", conversion: "Shop & checkout" };
 
 export type PsiResult = { performance: number; fcp: string; lcp: string; tbt: string; cls: string; speedIndex: string; screenshot: string | null };
 export type LinkScan = { checked: number; broken: string[] };
-export type Extra = { robots?: boolean; sitemap?: boolean; psi?: PsiResult | null; links?: LinkScan | null; google?: GoogleBusiness | null };
+/** What we found on the contact / quote / booking pages the homepage links to. */
+export type ConvProbe = { checked: number; form: string | null; widget: [string, string] | null };
+export type Extra = { robots?: boolean; sitemap?: boolean; psi?: PsiResult | null; links?: LinkScan | null; google?: GoogleBusiness | null; conv?: ConvProbe | null };
 
 const CHAT = [
   ["intercom", /widget\.intercom\.io|intercomcdn/],
@@ -75,7 +85,6 @@ const BOOKING = [
   ["Resy", /resy\.com/],
   ["Cal.com", /cal\.com\//],
   ["SimplyBook", /simplybook\.(me|it)/],
-  ["Wix Bookings", /wix-bookings|bookings\.wixapps\.net/],
   ["Squarespace Scheduling", /squarespacescheduling\.com|app\.squarespacescheduling/],
   ["Toast", /toasttab\.com/],
   ["ChowNow", /chownow\.com/],
@@ -90,7 +99,71 @@ const BOOKING = [
   ["HubSpot meetings", /meetings\.hubspot\.com/],
   ["Microsoft Bookings", /outlook\.office365\.com\/owa\/calendar\/[^"']*\/bookings/],
   ["Google appointments", /calendar\.app\.google|calendar\.google\.com\/calendar\/appointments/],
+  // salons
+  ["Mangomint", /mangomint\.com/],
+  ["Zenoti", /zenoti\.com/],
+  ["Phorest", /phorest\.com/],
+  ["StyleSeat", /styleseat\.com/],
+  ["Meevo", /meevo\.com/],
+  ["Rosy", /rosysalonsoftware\.com/],
+  // restaurants
+  ["PDQ online ordering", /pdqonlineordering\.com/],
+  ["Online ordering (OrderOnlineMenu)", /orderonlinemenu\.com/],
+  ["Grubhub ordering", /grubhub\.com\/restaurant/],
+  ["Uber Eats", /ubereats\.com\/store/],
+  ["BentoBox", /getbento\.com/],
+  ["Popmenu", /popmenu\.com/],
+  ["Owner.com ordering", /order\.owner\.com|\.owner\.com\/order/],
+  ["Olo", /\.olo\.com\//],
+  ["MenuSifu", /menusifu\.com/],
+  ["BeyondMenu", /beyondmenu\.com/],
+  ["MenuFy / Gloria Food", /gloriafood\.com|fbgcdn\.com/],
+  // limo, trades, medical, fitness
+  ["Limo Anywhere", /mylimobiz\.com|limoanywhere\.com/],
+  ["Moovs", /moovs\.app|moovsapp\.com/],
+  ["Workiz", /workiz\.com/],
+  ["ServiceM8", /servicem8\.com/],
+  ["Service Fusion", /servicefusion\.com/],
+  ["NexHealth", /nexhealth\.com/],
+  ["LocalMed", /localmed\.com/],
+  ["Glofox", /glofox\.com/],
+  ["Wodify", /wodify\.com/],
+  ["Zen Planner", /zenplanner\.com/],
+  ["PushPress", /pushpress\.com/],
+  // WordPress / Shopify booking plugins
+  ["Bookly", /wp-content\/plugins\/bookly/],
+  ["Amelia", /wp-content\/plugins\/ameliabooking/],
+  ["BookingPress", /wp-content\/plugins\/bookingpress/],
+  ["LatePoint", /wp-content\/plugins\/latepoint/],
+  ["Simply Schedule Appointments", /simply-schedule-appointments/],
+  ["WooCommerce Bookings", /woocommerce-bookings/],
+  ["Appointo", /appointo\.me/],
+  ["Sesami", /sesami\.co/],
+  // last: its code ships with many Wix sites, so a named booking system above wins
+  ["Wix Bookings", /wix-bookings|bookings\.wixapps\.net/],
 ] as const;
+/** Rendered markup of form builders (the form is really on the page, not just a plugin script). */
+const FORM_MARKUP = /gform_wrapper|wpforms-form|wpcf7-form|elementor-form|nf-form-cont|frm_forms|fluentform|forminator-custom-form|hbspt\.forms\.create|js\.hsforms\.net|hs-form-iframe|form\.jotform\.com|jotfor\.ms|embed\.typeform\.com|typeform\.com\/to\/|docs\.google\.com\/forms|forms\.gle\/|wufoo\.com\/(embed|forms)|formstack\.com\/forms|cognitoforms\.com|leadconnectorhq\.com\/widget\/form|msgsndr\.com\/widget\/form|sqs-block-form|formspree\.io|getform\.io|paperform\.co|tally\.so\/(r|embed)/i;
+const IFRAME_BOOK = /<iframe\b[^>]+src\s*=\s*["'][^"']*(book|schedul|appointment|reserv|quote|estimate|order|form)/i;
+const ESP = /klaviyo|list-manage\.com|mailchimp|chimpstatic|omnisend|privy\.com|attentivemobile|attn\.tv|postscript\.io|convertkit|beehiiv|mailerlite|sendinblue|brevo|contact\[tags\][^"']*newsletter|form_type"?\s*value="?customer/i;
+
+/** A form a visitor can actually use to reach the business (not a search box or a one-field newsletter signup). */
+function realForm(page: string): boolean {
+  // form-builder CSS is often loaded site-wide, so ignore <style> blocks: only markup/scripts count
+  const html = page.replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+  if (FORM_MARKUP.test(html)) return true;
+  for (const m of html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)) {
+    const [, open, inner] = m;
+    if (/role\s*=\s*["']?search|action\s*=\s*["'][^"']*search/i.test(open)) continue;
+    const inputs = tags(inner, "input").filter((t) => !/type\s*=\s*["']?(hidden|submit|button|search|checkbox|radio)\b/i.test(t));
+    const textarea = /<textarea\b/i.test(inner);
+    const tel = inputs.some((t) => /type\s*=\s*["']?tel|name\s*=\s*["']?[^"'\s>]*phone/i.test(t));
+    const email = inputs.some((t) => /type\s*=\s*["']?email|name\s*=\s*["']?[^"'\s>]*email/i.test(t));
+    const selects = (inner.match(/<select\b/gi) ?? []).length;
+    if (textarea || tel || (email && inputs.length + selects >= 2)) return true;
+  }
+  return false;
+}
 /** Visible text of buttons/links that let a visitor book, order or ask for a quote without calling. */
 const BOOK_ACTION = /\b(book(ing)?( now| online| today| an? (appointment|table|visit|call|consultation|service|session))?|schedule( now| online| today| an? (appointment|service|visit|consultation|estimate|call|cleaning|pickup))?|(make an? )?appointments?|reserve( now| online| a table| your (spot|table))?|reservations?|order( now| online| pickup| delivery| here| ahead| food)|start (your |an? )?order|place (an? |your )?order|get (a |an |your |my )?(free )?(quote|estimate)|request (a |an |your )?(free )?(quote|estimate|service|appointment|callback|consultation)|free (quote|estimate)s?)\b/i;
 const BOOK_PATH = /^\/?(book|booking|bookings|book-online|book-now|schedule|scheduling|appointments?|reserve|reservations?|order|order-online|online-ordering|quote|get-a-quote|request-a-quote|estimate|free-estimate|request-service)(\/|$|\?)/i;
@@ -140,7 +213,9 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
   const chat = CHAT.find(([, re]) => re.test(html))?.[0] ??
     // home-built or unlisted widgets: a chat button / container in the markup
     (/aria-label\s*=\s*["'][^"']*\b(open |start |live )?chat\b|\b(id|class)\s*=\s*["'][^"']*\b(chat-?widget|chatbot|live-?chat|chat-?bubble|chat-?launcher|webchat)\b|<iframe[^>]+(chat|messenger)/i.test(html) ? "chat widget" : null);
-  const booking = BOOKING.find(([, re]) => re.test(html))?.[0] ?? null;
+  const conv = extra.conv;
+  const booking = BOOKING.find(([, re]) => re.test(html))?.[0] ?? (IFRAME_BOOK.test(html) ? "embedded form" : null) ?? conv?.widget?.[0] ?? null;
+  const bookingWhere = BOOKING.some(([, re]) => re.test(html)) || IFRAME_BOOK.test(html) ? null : conv?.widget?.[1] ?? null;
   // buttons/links: visible text, aria-label, or submit-button value; or a link to a /book, /order, /quote… page
   const actionEls = [...anchors, ...(html.match(/<button\b[^>]*>[\s\S]*?<\/button>/gi) ?? []), ...tags(html, "input").filter((t) => /type\s*=\s*["']?(submit|button)/i.test(t))];
   const actionText = (el: string) => `${strip(el)} ${attr(el, "aria-label") ?? ""} ${attr(el, "value") ?? ""} ${attr(el, "title") ?? ""}`;
@@ -151,8 +226,12 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
   const bookLink = !!bookEl || !!bookPathLink;
   const bookWhat = bookEl ? actionText(bookEl).match(BOOK_ACTION)?.[0] : null;
   const bookLabel = bookWhat ? `"${bookWhat.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase()).replace(/\b(A|An|Your|My)\b/g, (m) => m.toLowerCase())}" button` : bookPathLink ? `link to ${new URL(bookPathLink, f.url).pathname}` : null;
-  const form = /<form\b/i.test(html) && /type\s*=\s*["']?(email|tel)|name\s*=\s*["']?(email|phone)/i.test(html);
+  const homeForm = realForm(html);
   const contactPage = hrefs.some((h) => /\/(contact|get-?a-?quote|quote|estimate|request)/i.test(h));
+  // the linked contact/quote pages were opened and checked; if none of them loaded, a link to one is the best evidence we have
+  const verified = !!conv && conv.checked > 0;
+  const formWhere = homeForm ? "on your homepage" : conv?.form ? `on ${conv.form}` : null;
+  const form = !!formWhere || (!verified && contactPage);
   const tel = hrefs.some((h) => /^tel:/i.test(h));
   const phoneText = /(\(\d{3}\)\s?|\b\d{3}[-.\s])\d{3}[-.\s]\d{4}\b/.test(text);
   const imgNoAlt = imgs.filter((t) => attr(t, "alt") === null).length;
@@ -163,13 +242,67 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
   const compressed = /gzip|br|zstd/i.test(f.headers.get("content-encoding") ?? "") || f.bytes < 30_000;
   const fixedWidth = /<meta[^>]+viewport[^>]+width\s*=\s*\d{3,4}/i.test(html);
   const smallFont = /font-size\s*:\s*([0-9]|1[01])px/i.test(head);
-  const reviewText = /\b(\d(\.\d)?\s*(out of 5|\/\s*5|stars?)|★★★|reviews?\b|testimonials?)\b/i.test(text);
+  const reviewText = /\b(\d(\.\d)?\s*(out of 5|\/\s*5|stars?)|★★★|reviews?\b|testimonials?|what (our )?(customers|clients|patients|guests|families|riders) (are )?say(ing)?|kind words|customer stories)\b/i.test(text) ||
+    /\b(class|id)\s*=\s*["'][^"']*\b(testimonials?|reviews?|review-(author|text|item|card))\b/i.test(body);
   const reviewLink = hrefs.some((h) => /g\.page|google\.com\/maps|maps\.app\.goo\.gl|search\?[^"']*(reviews|lrd)|writereview|yelp\.com\/biz|facebook\.com\/[^"']+\/reviews|trustpilot\.com|bbb\.org/i.test(h));
   const year = new Date().getFullYear();
   const copyright = text.match(/(?:©|&copy;|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/i)?.[1];
+  const kind = detectKind({ html, types, title, desc, h1s, text });
+  const P = PROFILES[kind];
+  const store = kind === "store";
+  const sameHostPaths = hrefs.map((h) => { try { const u = new URL(h.replace(/&amp;/g, "&"), f.url); return u.hostname.replace(/^www\./, "") === new URL(f.url).hostname.replace(/^www\./, "") ? u.pathname.toLowerCase() : null; } catch { return null; } }).filter((x): x is string => !!x);
+  // online store / brand signals
+  const productPages = [...types].some((t) => /^(Product|ProductGroup|Offer)$/.test(t)) || sameHostPaths.some((p) => /^\/(products?|shop|collections?|store|catalog|items?)(\/|$)/.test(p));
+  const cartWhat = sameHostPaths.some((p) => /^\/(cart|checkout|bag|basket)(\/|$)/.test(p)) || actionEls.some((el) => /\b(add to (cart|bag)|buy (it )?now|pre-?order|checkout)\b/i.test(actionText(el))) || /cdn\.shopify\.com|woocommerce|sqs-add-to-cart|snipcart|ecwid\.com|wix-ecommerce/i.test(html) ? "cart & checkout" : null;
+  const emailInput = /<input\b[^>]*type\s*=\s*["']?email/i.test(html);
+  const waitlist = emailInput && /\b(wait ?list|notify me|early access|first access|join the (list|drop)|get on the list|launch list|drop alerts?)\b/i.test(text) ? "waitlist signup" : null;
+  const emailCapture = emailInput || ESP.test(html);
+  const shipInfo = sameHostPaths.some((p) => /(shipping|returns?|refunds?|exchanges?|polic(y|ies)|faq|help)/.test(p)) || /\b(free shipping|ships (in|within)|returns?|refunds?|exchanges?)\b/i.test(text);
+  const social = hrefs.some((h) => /(instagram\.com|tiktok\.com|facebook\.com|pinterest\.com|youtube\.com|x\.com|twitter\.com|threads\.net)\/[^"'\s]/i.test(h));
 
   const c = (id: string, category: Category, ok: boolean, weight: number, label: string, fix: string, detail?: string): Check => ({ id, category, ok, weight, label, fix, detail });
-  const g = extra.google ?? null;
+  const g = store ? null : extra.google ?? null; // online stores aren't scored on Google Maps reviews
+
+  function localChecks(): (Check | false | null)[] {
+    const bookOk = !!booking || bookLink;
+    const reach = !bookOk && (form || (!verified && contactPage));
+    return [
+      // ── reviews
+      c("reviewsShown", "reviews", reviewText || REVIEW_WIDGETS.test(lower), 4, "Shows reviews or testimonials", "The homepage doesn't show any reviews. Showing your best Google reviews builds trust and gets more calls."),
+      c("reviewWidget", "reviews", REVIEW_WIDGETS.test(lower) || rating, 2, "Live review feed or star rating", "Reviews (if any) are static text. A live Google review feed or star rating shows new reviews automatically."),
+      c("reviewLink", "reviews", reviewLink, 2, "Link to your Google/Yelp reviews", "There's no link to your Google or Yelp reviews. Linking them makes it easy for happy customers to leave one."),
+      c("ratingSchema", "reviews", rating, 1, "Star rating readable by Google", "Google can't read a star rating from your page (no rating schema)."),
+      g && g.rating !== null && c("googleRating", "reviews", g.rating >= 4.5, 3, `Google rating ${g.rating.toFixed(1)}★`, `Your Google rating is ${g.rating.toFixed(1)}★. Most customers filter for 4.5★ and up. Asking every happy customer for a review (a text with your review link after each ${P.noun}) lifts it fastest.`),
+      g && c("googleCount", "reviews", g.reviews >= 50, 2, `${g.reviews} Google reviews`, `You have ${g.reviews} Google review${g.reviews === 1 ? "" : "s"}. Businesses with 50+ reviews win far more of the map-pack clicks; an automatic review request after each ${P.noun} gets you there.`),
+      // ── chat & booking
+      c("chat", "conversion", !!chat, 4, chat ? `Live or AI chat (${chat})` : "Live or AI chat", P.chatFix),
+      c("booking", "conversion", bookOk || reach, 4,
+        booking ? `${P.bookLabel} (${booking}${bookingWhere ? ` on ${bookingWhere}` : ""})`
+        : bookLabel ? `${P.bookLabel} (${bookLabel})`
+        : reach ? `Customers can reach you online (${formWhere ? `form ${formWhere}` : "contact page"})`
+        : P.bookLabel,
+        P.bookFix),
+      P.formFix !== null && c("form", "conversion", form, 2, formWhere ? `Contact form (${formWhere.replace(/^on your /, "")})` : "Contact form", P.formFix),
+      c("cta", "conversion", tel || bookLink || !!booking || homeForm || /\b(call now|call (us )?today|get (a |your )?(free )?(quote|estimate)|contact us|order (now|online)|book (now|online)|reserve (now|a table)|schedule (now|online|service))\b/i.test(text), 2, "Clear call to action", P.ctaFix),
+    ];
+  }
+
+  function storeChecks(): (Check | false | null)[] {
+    const buy = cartWhat ?? waitlist;
+    return [
+      // ── trust
+      c("reviewsShown", "reviews", reviewText || REVIEW_WIDGETS.test(lower), 3, "Customer reviews", "No customer reviews or photos are shown. Reviews on your product pages (Judge.me, Yotpo, Okendo, Loox) are the biggest trust signal for a store people don't know yet; collect them from your first buyers."),
+      c("shipping", "reviews", shipInfo, 3, "Shipping & returns info", "Shoppers can't find shipping or returns info from your homepage. Surprise shipping costs and unclear returns are the top reasons carts get abandoned; link a Shipping & Returns page in your footer."),
+      c("social", "reviews", social, 2, "Links to your social accounts", "There are no links to your Instagram or TikTok. Shoppers check a brand's socials before buying from a site they don't know."),
+      // ── shop & checkout
+      c("products", "conversion", productPages, 3, "Product pages", "Visitors can't reach a product page from your homepage. Link your best sellers with photos, price and sizes so they can buy in two taps."),
+      c("checkout", "conversion", !!buy, 4, buy ? `Checkout or waitlist signup (${buy})` : P.bookLabel, P.bookFix),
+      c("email", "conversion", emailCapture, 2, "Email signup", "There's no email signup. Most shoppers don't buy on their first visit; a newsletter or first-order discount signup (Klaviyo, Mailchimp) brings them back."),
+      c("chat", "conversion", !!chat, 3, chat ? `Live or AI chat (${chat})` : "Live or AI chat", P.chatFix),
+      c("cta", "conversion", !!buy || actionEls.some((el) => /\b(shop( now| all| the (drop|collection))?|buy now|join the wait ?list|get early access|notify me|pre-?order)\b/i.test(actionText(el))), 2, "Clear call to action", P.ctaFix),
+    ];
+  }
+
   const checks = ([
     // ── speed
     c("ttfb", "speed", ttfb < 800, 3, `Server responds quickly (${ttfb} ms)`, "Your server takes over 0.8 s just to start sending the page. Faster hosting or page caching fixes this.", `${ttfb} ms`),
@@ -182,16 +315,18 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
     c("compression", "speed", compressed, 1, "Text is compressed (gzip/brotli)", "Your server sends the page uncompressed. Turning on gzip or brotli is a quick win."),
     // ── mobile
     c("viewport", "mobile", /width\s*=\s*device-width/i.test(viewport) && !fixedWidth, 4, "Page fits phone screens", "The page isn't set up for phones (no mobile viewport), so it shows tiny, zoomed out text. Google ranks these lower on mobile."),
-    c("tel", "mobile", tel, 3, "Tap-to-call phone number", phoneText ? "Your phone number is on the page, but tapping it doesn't call. Make it a tap-to-call link so mobile visitors can call in one tap." : "There's no tap-to-call phone number. Most local customers are on their phones and want to call right away."),
+    !store && c("tel", "mobile", tel, 3, "Tap-to-call phone number", phoneText ? "Your phone number is on the page, but tapping it doesn't call. Make it a tap-to-call link so mobile visitors can call in one tap." : "There's no tap-to-call phone number. Most local customers are on their phones and want to call right away."),
     c("zoom", "mobile", !/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/i.test(viewport), 1, "Visitors can zoom", "Zooming is disabled, which makes the site hard to read for many visitors (and fails accessibility checks)."),
     c("fonts", "mobile", !smallFont, 1, "Readable text size", "Some text is smaller than 12px, which is hard to read on a phone."),
     c("https", "mobile", f.https, 3, "Secure (https)", "The site isn't secure (no https). Browsers show a 'Not secure' warning and Google ranks it lower."),
     // ── seo
-    c("title", "seo", title.length >= 15 && title.length <= 70, 3, "Page title is set and a good length", title ? `Your page title is ${title.length} characters ("${title.slice(0, 60)}"). Aim for 30–65 characters with your main service and city.` : "The page has no title. Add one with your main service and city, e.g. 'Plumber in Columbia, MD | Your Business'."),
+    c("title", "seo", title.length >= 15 && title.length <= 70, 3, "Page title is set and a good length", title ? `Your page title is ${title.length} characters ("${title.slice(0, 60)}"). Aim for 30–65 characters, e.g. ${P.titleExample}.` : `The page has no title. Add one that says what you ${store ? "sell" : "do and where"}, e.g. ${P.titleExample}.`),
     c("description", "seo", desc.length >= 50 && desc.length <= 170, 2, "Meta description written", desc ? `Your Google description is ${desc.length} characters. Aim for 120–160 so it isn't cut off or too thin.` : "There's no meta description, so Google picks random text for your search listing. Write one that sells your service."),
-    c("h1", "seo", h1s.length === 1, 2, "One clear main heading (H1)", h1s.length ? `The page has ${h1s.length} main headings (H1). Use exactly one that says what you do and where.` : "The page has no main heading (H1) telling Google what you do. Add one like 'Emergency Plumber in Columbia, MD'."),
-    c("schema", "seo", [...types].some((t) => LOCAL_TYPES.test(t)), 3, "Local business info for Google (schema)", "Google can't read your business details (name, address, hours, phone) from the page. Adding LocalBusiness schema helps you show up in local results."),
-    c("content", "seo", words >= 300, 2, `Enough text for Google (${words} words)`, `The homepage has only about ${words} words. Google needs more to understand your services and area; aim for 400+.`),
+    c("h1", "seo", h1s.length === 1, 2, "One clear main heading (H1)", h1s.length ? `The page has ${h1s.length} main headings (H1). Use exactly one that says what you do and where.` : `The page has no main heading (H1) telling Google what you ${store ? "sell" : "do"}. Add one like ${P.h1Example}.`),
+    store
+      ? c("schema", "seo", [...types].some((t) => /Organization|OnlineStore|Store|Product|Brand|Corporation/.test(t)), 3, "Brand & product info for Google (schema)", "Google can't read your brand or product details from the page. Adding Organization and Product schema lets Google show your logo, prices and stock in search.")
+      : c("schema", "seo", [...types].some((t) => LOCAL_TYPES.test(t)), 3, "Local business info for Google (schema)", `Google can't read your business details (name, address, hours, phone) from the page. Adding ${P.schemaType} schema helps you show up in local results.`),
+    c("content", "seo", words >= 300, 2, `Enough text for Google (${words} words)`, P.contentFix(words)),
     c("alts", "seo", imgs.length === 0 || imgNoAlt / imgs.length <= 0.2, 1, "Images have descriptions (alt text)", `${imgNoAlt} of ${imgs.length} images have no alt text. Describing them helps Google Images and screen readers.`),
     c("indexable", "seo", !/noindex/i.test(robotsMeta), 4, "Google is allowed to show this page", "The page tells Google NOT to index it (noindex). It can't appear in search results until that's removed."),
     extra.links && extra.links.checked > 0 && c("links", "seo", extra.links.broken.length === 0, 2, `No broken links (${extra.links.checked} links tested)`, `${extra.links.broken.length} of ${extra.links.checked} links we tested on your homepage are broken (${extra.links.broken.slice(0, 3).join(", ")}). Broken links frustrate visitors and waste Google's crawl.`),
@@ -199,18 +334,7 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
     extra.robots !== undefined && c("robots", "seo", extra.robots, 1, "robots.txt found", "No robots.txt was found. It's a small file that guides search engines around your site."),
     c("og", "seo", !!meta(html, "og:title") || !!meta(html, "og:image"), 1, "Looks good when shared", "Links to your site show up bare on Facebook and in texts. Adding share tags (Open Graph) gives them a title and photo."),
     c("fresh", "seo", !copyright || Number(copyright) >= year - 1, 1, "Site looks up to date", `The footer says © ${copyright}. An old year makes visitors wonder if you're still open.`),
-    // ── reviews
-    c("reviewsShown", "reviews", reviewText || REVIEW_WIDGETS.test(lower), 4, "Shows reviews or testimonials", "The homepage doesn't show any reviews. Showing your best Google reviews builds trust and gets more calls."),
-    c("reviewWidget", "reviews", REVIEW_WIDGETS.test(lower) || rating, 2, "Live review feed or star rating", "Reviews (if any) are static text. A live Google review feed or star rating shows new reviews automatically."),
-    c("reviewLink", "reviews", reviewLink, 2, "Link to your Google/Yelp reviews", "There's no link to your Google or Yelp reviews. Linking them makes it easy for happy customers to leave one."),
-    c("ratingSchema", "reviews", rating, 1, "Star rating readable by Google", "Google can't read a star rating from your page (no rating schema)."),
-    g && g.rating !== null && c("googleRating", "reviews", g.rating >= 4.5, 3, `Google rating ${g.rating.toFixed(1)}★`, `Your Google rating is ${g.rating.toFixed(1)}★. Most customers filter for 4.5★ and up. Asking every happy customer for a review (a text with your review link after each job) lifts it fastest.`),
-    g && c("googleCount", "reviews", g.reviews >= 50, 2, `${g.reviews} Google reviews`, `You have ${g.reviews} Google review${g.reviews === 1 ? "" : "s"}. Businesses with 50+ reviews win far more of the map-pack clicks; an automatic review request after each job gets you there.`),
-    // ── chat & booking
-    c("chat", "conversion", !!chat, 4, chat ? `Live or AI chat (${chat})` : "Live or AI chat", "There's no chat on your site. Visitors who have a quick question at 9 PM just leave. An AI chat answers 24/7 and collects their details."),
-    c("booking", "conversion", !!booking || bookLink, 4, booking ? `Online booking or ordering (${booking})` : bookLabel ? `Online booking, ordering or quotes (${bookLabel})` : "Online booking, ordering or quote request", "Visitors can't book, order or request a quote online. Most customers want to do it without calling, especially after hours."),
-    c("form", "conversion", form || contactPage, 2, "Contact form", "There's no contact form, so visitors who don't want to call have no easy way to reach you."),
-    c("cta", "conversion", tel || bookLink || /\b(call now|get (a )?(free )?(quote|estimate)|contact us)\b/i.test(text), 2, "Clear call to action", "There's no clear 'Call now' or 'Get a quote' button, so visitors aren't told what to do next."),
+    ...(store ? storeChecks() : localChecks()),
   ] as (Check | false | null | undefined)[]).filter((x): x is Check => !!x);
   const psiPerf = extra.psi?.performance ?? null;
   if (extra.psi) {
@@ -228,7 +352,7 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
   const overall = Math.round(0.2 * scores.speed + 0.2 * scores.mobile + 0.25 * scores.seo + 0.15 * scores.reviews + 0.2 * scores.conversion);
   // impact = weight × how badly that category is doing; ties keep a sensible order
   const fixes = checks.filter((x) => !x.ok).sort((a, b) => b.weight * (110 - scores[b.category]) - a.weight * (110 - scores[a.category]));
-  return { url: f.url, host: new URL(f.url).hostname.replace(/^www\./, ""), checkedAt: new Date().toISOString(), scores, overall, checks, fixes, psi: psiPerf !== null, psiMetrics: extra.psi ?? null, links: extra.links ?? null, google: g };
+  return { url: f.url, host: new URL(f.url).hostname.replace(/^www\./, ""), checkedAt: new Date().toISOString(), scores, overall, checks, fixes, psi: psiPerf !== null, psiMetrics: extra.psi ?? null, links: extra.links ?? null, google: g, kind, kindName: P.name, labels: store ? STORE_LABEL : CATEGORY_LABEL };
 }
 
 export function normalizeUrl(raw: string): string {
@@ -283,6 +407,41 @@ export async function scanLinks(f: Fetched, max = 10): Promise<LinkScan> {
   return { checked: list.filter((_, i) => statuses[i] !== null).length, broken };
 }
 
+/**
+ * Open up to 3 contact / quote / booking / order pages the homepage links to and look for a real
+ * form or a booking widget there, so "can't book or contact online" is only said when it's true.
+ */
+export async function probeConversion(f: Fetched): Promise<ConvProbe> {
+  const base = new URL(f.url);
+  const host = base.hostname.replace(/^www\./, "");
+  const rank = (p: string) => (/book|schedul|appointment|reserv|order/.test(p) ? 0 : /quote|estimate|consult|request/.test(p) ? 1 : 2);
+  const seen = new Map<string, number>();
+  for (const a of f.html.match(/<a\b[^>]*>/gi) ?? []) {
+    const h = attr(a, "href");
+    if (!h || /^(#|mailto:|tel:|javascript:|sms:)/i.test(h)) continue;
+    let u: URL;
+    try { u = new URL(h.replace(/&amp;/g, "&"), base); } catch { continue; }
+    if (u.hostname.replace(/^www\./, "") !== host || !/^https?:$/.test(u.protocol)) continue;
+    const p = u.pathname.toLowerCase();
+    if (!/contact|quote|estimate|book|schedul|appointment|reserv|request|consult|order/.test(p) || /\.(pdf|jpe?g|png|webp)$/.test(p)) continue;
+    u.hash = "";
+    if (u.pathname === base.pathname) continue;
+    seen.set(u.toString(), rank(p));
+  }
+  const list = [...seen].sort((a, b) => a[1] - b[1]).slice(0, 3).map(([u]) => u);
+  const pages = await Promise.all(list.map((u) => fetchSafe(u).then((r) => (r.status < 400 ? r : null)).catch(() => null)));
+  let form: string | null = null;
+  let widget: [string, string] | null = null;
+  pages.forEach((r, i) => {
+    if (!r) return;
+    const path = new URL(list[i]).pathname;
+    const w = BOOKING.find(([, re]) => re.test(r.html))?.[0] ?? (IFRAME_BOOK.test(r.html) ? "embedded form" : null);
+    if (w && !widget) widget = [w, path];
+    if (!form && realForm(r.html)) form = path;
+  });
+  return { checked: pages.filter(Boolean).length, form, widget };
+}
+
 /** Business name + city hints for the Google lookup: schema first, then og:site_name / <title>. */
 export function siteHints(html: string): { name: string; city: string | null } {
   const schemaName = html.match(/"@type"\s*:\s*"(?:LocalBusiness|[A-Za-z]*(?:Business|Service|Store|Restaurant|Dentist|Contractor|Salon|Spa|Plumber|Electrician))"[\s\S]{0,400}?"name"\s*:\s*"([^"]{2,80})"/)?.[1];
@@ -312,6 +471,6 @@ export async function probeFiles(f: Fetched): Promise<{ robots: boolean; sitemap
 /** Non-streaming audit (fallback for the report email when no signed result is sent back). */
 export async function auditSite(raw: string): Promise<AuditResult> {
   const f = await loadSite(raw);
-  const [files, links] = await Promise.all([probeFiles(f), scanLinks(f)]);
-  return analyze(f, { ...files, links });
+  const [files, links, conv] = await Promise.all([probeFiles(f), scanLinks(f), probeConversion(f)]);
+  return analyze(f, { ...files, links, conv });
 }

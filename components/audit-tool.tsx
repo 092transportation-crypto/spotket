@@ -13,13 +13,14 @@ type Row = {
   name: string; host: string; you?: boolean; score: number | null; rating: number | null; reviews: number | null;
   chat: boolean | null; booking: boolean | null; tapToCall: boolean | null; mobile: boolean | null;
 };
-type LoadData = { url: string; host: string; title: string; https: boolean; ttfbMs: number; kb: number; redirects: number };
-type Lookup = "found" | "none" | "unavailable";
+type LoadData = { url: string; host: string; title: string; https: boolean; ttfbMs: number; kb: number; redirects: number; kind?: string; kindName?: string; labels?: Record<Category, string> };
+type Lookup = "found" | "none" | "unavailable" | "skipped";
 type CatData = { score: number; checks: CheckT[]; psi?: Psi | null; google?: Google | null; lookup?: Lookup };
 type CompData = { found: boolean; lookup?: Lookup; type: string | null; rows: Row[] };
 type Done = {
   url: string; host: string; overall: number; scores: Record<Category, number>; checks: CheckT[]; fixes: CheckT[];
   passed: number; total: number; psi: Psi | null; google: Google | null; lookup?: Lookup; competitors: Row[]; token: string | null;
+  labels?: Record<Category, string>; kind?: string; kindName?: string;
 };
 type StepId = "load" | Category | "competitors";
 type Data = { load?: LoadData; speed?: CatData; mobile?: CatData; seo?: CatData; reviews?: CatData; conversion?: CatData; competitors?: CompData };
@@ -40,8 +41,17 @@ const STEPS: { id: StepId; title: string; doing: string }[] = [
   { id: "competitors", title: "Comparing local competitors", doing: "Finding businesses like yours nearby and scanning their sites" },
 ];
 
+/** Online stores: trust and shopping checks instead of Google reviews and booking, no local competitor scan. */
+const STORE_STEPS: Partial<Record<StepId, { title: string; doing: string }>> = {
+  reviews: { title: "Checking trust signals", doing: "Looking for customer reviews, shipping & returns info and social links" },
+  conversion: { title: "Checking shop & checkout", doing: "Looking for product pages, checkout or waitlist, email signup and chat" },
+  competitors: { title: "Comparing competitors", doing: "Local competitor scan" },
+};
+const stepsFor = (kind?: string) => (kind === "store" ? STEPS.map((s) => ({ ...s, ...STORE_STEPS[s.id] })) : STEPS);
+
 const CTA_TEXT = "Spotket can fix all of this for you.";
 const CTA_SUB = "We rebuild your site for speed, mobile and Google, add 24/7 AI chat and online booking, so more customers find you and book.";
+const CTA_SUB_STORE = "We rebuild your store for speed, mobile and Google, and add a 24/7 AI chat that answers sizing, shipping and order questions, so more visitors buy.";
 const CTA_BUTTON = "Get a free preview of your upgraded site →";
 
 const WHAT_WE_CHECK: { cat: Category; text: string }[] = [
@@ -73,12 +83,14 @@ function itemsFor(id: StepId, data: Data): Item[] | null {
       { text: d.https ? "Secure connection (HTTPS)" : "No secure connection (HTTPS)", state: d.https ? "ok" : "bad" },
       { text: `Server answered in ${d.ttfbMs.toLocaleString()} ms`, state: d.ttfbMs < 800 ? "ok" : "bad" },
       { text: `Downloaded ${d.kb.toLocaleString()} KB of page code`, state: "info" },
+      ...(d.kindName ? [{ text: `Business type: ${d.kindName} (checks below are for this kind of business)`, state: "info" as const }] : []),
     ];
   }
   if (id === "competitors") {
     const d = data.competitors;
     if (!d) return null;
     const rows = d.rows.filter((r) => !r.you);
+    if (d.lookup === "skipped") return [{ text: "Online store: the local competitor scan is for local businesses, so it's skipped", state: "info" }];
     if (!rows.length)
       return [{ text: d.lookup === "unavailable" ? "Google Maps lookup unavailable right now, so competitors were skipped" : d.found ? "No nearby competitors with websites found on Google Maps" : "Couldn't match your business on Google Maps, so no competitor scan", state: "info" }];
     return [
@@ -89,7 +101,7 @@ function itemsFor(id: StepId, data: Data): Item[] | null {
   const d = data[id];
   if (!d) return null;
   const items: Item[] = d.checks.map((c) => ({ text: c.label, state: c.ok ? "ok" : "bad" }));
-  if (id === "reviews") {
+  if (id === "reviews" && d.lookup !== "skipped") {
     items.unshift(
       d.google
         ? { text: `Found on Google Maps: ${d.google.name}`, state: "info" }
@@ -174,7 +186,7 @@ function ScoreRing({ score }: { score: number }) {
   );
 }
 
-function CategoryCard({ cat, score, passed, total, delay }: { cat: Category; score: number; passed: number; total: number; delay: number }) {
+function CategoryCard({ cat, label, score, passed, total, delay }: { cat: Category; label: string; score: number; passed: number; total: number; delay: number }) {
   const [go, setGo] = useState(false);
   useEffect(() => {
     const id = setTimeout(() => setGo(true), delay);
@@ -188,7 +200,7 @@ function CategoryCard({ cat, score, passed, total, delay }: { cat: Category; sco
         <span className={`flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 ${t.text}`}><CatIcon cat={cat} /></span>
         <span className={`text-[11px] font-semibold uppercase tracking-wider ${t.text}`}>{t.word}</span>
       </div>
-      <p className="mt-4 text-sm text-neutral-400">{LABEL[cat]}</p>
+      <p className="mt-4 text-sm text-neutral-400">{label}</p>
       <p className="text-3xl font-bold tabular-nums text-white">{n}</p>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/5">
         <div className={`h-full rounded-full ${t.bg}`} style={{ width: go ? `${Math.max(3, score)}%` : "0%", transition: "width 1.2s cubic-bezier(.22,1,.36,1)" }} />
@@ -311,7 +323,8 @@ export function AuditTool() {
   }, [psiShot]);
 
   // pace the reveal: each step's real results tick in one by one, then the next step starts
-  const step = STEPS[cur];
+  const steps = stepsFor(data.load?.kind);
+  const step = steps[cur];
   const stepData = data[step.id];
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const items = useMemo(() => (phase === "scanning" ? itemsFor(step.id, data) : null), [phase, step.id, stepData]);
@@ -532,7 +545,7 @@ export function AuditTool() {
             <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:mt-10 lg:grid-cols-[300px_1fr] lg:gap-14">
               <div className="hidden lg:block"><PhonePreview shot={shot} host={data.load?.host} title={data.load?.title} scanning /></div>
               <ol className="space-y-3">
-                {STEPS.map((s, i) => {
+                {steps.map((s, i) => {
                   const st = i < cur ? "done" : i === cur ? "active" : "wait";
                   const its = st === "wait" ? null : itemsFor(s.id, data);
                   const visible = st === "done" ? its ?? [] : st === "active" ? (its ?? []).slice(0, shown) : [];
@@ -630,7 +643,7 @@ function Results({
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {CATS.map((c, i) => {
             const cs = done.checks.filter((x) => x.category === c);
-            return <div key={c} className={i === CATS.length - 1 ? "col-span-2 lg:col-span-1" : ""}><CategoryCard cat={c} score={done.scores[c]} passed={cs.filter((x) => x.ok).length} total={cs.length} delay={250 + i * 110} /></div>;
+            return <div key={c} className={i === CATS.length - 1 ? "col-span-2 lg:col-span-1" : ""}><CategoryCard cat={c} label={(done.labels ?? LABEL)[c]} score={done.scores[c]} passed={cs.filter((x) => x.ok).length} total={cs.length} delay={250 + i * 110} /></div>;
           })}
         </div>
 
@@ -658,7 +671,7 @@ function Results({
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-lg font-bold text-rose-300">{i + 1}</span>
                   <div className="min-w-0">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-neutral-400">
-                      <CatIcon cat={f.category} className="h-3.5 w-3.5" />{LABEL[f.category]}
+                      <CatIcon cat={f.category} className="h-3.5 w-3.5" />{(done.labels ?? LABEL)[f.category]}
                     </span>
                     <p className="mt-2 font-semibold leading-snug text-white">{issue}</p>
                     {how && <p className="mt-2 text-sm leading-relaxed text-neutral-400"><span className="font-semibold text-emerald-300">Fix: </span>{how}</p>}
@@ -721,7 +734,7 @@ function Results({
           <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand/30 blur-3xl" aria-hidden />
           <div className="relative">
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{CTA_TEXT}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-neutral-300">{CTA_SUB}</p>
+            <p className="mx-auto mt-4 max-w-2xl text-neutral-300">{done.kind === "store" ? CTA_SUB_STORE : CTA_SUB}</p>
             <Link href={ctaHref} className="btn-shimmer mt-8 inline-flex min-h-14 items-center justify-center rounded-2xl px-7 py-4 text-base font-semibold text-white shadow-xl shadow-brand/40 transition-transform hover:scale-[1.02] active:scale-[0.98] sm:text-lg">
               {CTA_BUTTON}
             </Link>
@@ -751,7 +764,7 @@ function FullReport({ done }: { done: Done }): ReactNode {
               <li key={f.id} className="flex gap-4 py-4">
                 <span className="w-6 shrink-0 pt-0.5 text-sm font-semibold tabular-nums text-neutral-500">{i + 1}.</span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-500">{LABEL[f.category]}</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-500">{(done.labels ?? LABEL)[f.category]}</p>
                   <p className="mt-1 font-medium text-white">{issue}</p>
                   {how && <p className="mt-1 text-sm leading-relaxed text-neutral-400"><span className="text-emerald-300">Fix: </span>{how}</p>}
                 </div>

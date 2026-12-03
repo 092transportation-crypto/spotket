@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { analyze, loadSite, probeFiles, runPsi, scanLinks, siteHints, CATEGORY_LABEL, type AuditResult, type Category, type Check } from "@/lib/audit/run";
+import { analyze, loadSite, probeConversion, probeFiles, runPsi, scanLinks, siteHints, type AuditResult, type Category, type Check } from "@/lib/audit/run";
 import { findBusiness, findCompetitors, type GoogleBusiness } from "@/lib/audit/google";
 import { auditCompetitor, rowFrom, type CompetitorRow } from "@/lib/audit/competitors";
 import { AuditFetchError } from "@/lib/audit/fetch-safe";
@@ -34,13 +34,17 @@ export async function POST(req: NextRequest) {
         // 1. load the homepage
         const f = await loadSite(String(body.url ?? ""));
         const title = (f.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim().slice(0, 120);
-        send({ step: "load", data: { url: f.url, host: new URL(f.url).hostname.replace(/^www\./, ""), title, https: f.https, ttfbMs: f.ttfbMs, kb: Math.round(f.bytes / 1024), redirects: f.redirects } });
+        const first = analyze(f, {}); // business type (homepage only, so every step agrees)
+        const store = first.kind === "store";
+        send({ step: "load", data: { url: f.url, host: new URL(f.url).hostname.replace(/^www\./, ""), title, https: f.https, ttfbMs: f.ttfbMs, kb: Math.round(f.bytes / 1024), redirects: f.redirects, kind: first.kind, kindName: first.kindName, labels: first.labels } });
 
         // everything else starts now, in parallel; steps are reported in a fixed order as their data lands
         const filesP = probeFiles(f);
         const linksP = scanLinks(f);
         const psiP = runPsi(f.url);
-        const lookupP = findBusiness(f.url, siteHints(f.html)).catch(() => "unavailable" as const);
+        const convP = probeConversion(f).catch(() => null);
+        // online stores aren't scored on Google Maps reviews or local competitors
+        const lookupP = store ? Promise.resolve(null) : findBusiness(f.url, siteHints(f.html)).catch(() => "unavailable" as const);
         const googleP = lookupP.then((g) => (g === "unavailable" ? null : g));
         const competitorsP = googleP.then(async (g) => (g ? Promise.all((await findCompetitors(g, f.url)).map(auditCompetitor)) : [])).catch(() => []);
 
@@ -53,13 +57,14 @@ export async function POST(req: NextRequest) {
         const [files, links] = await Promise.all([filesP, linksP]);
         step("seo", analyze(f, { ...files, links }));
         const google: GoogleBusiness | null = await googleP;
-        const lookup = (await lookupP) === "unavailable" ? "unavailable" : google ? "found" : "none";
+        const lookup = store ? "skipped" : (await lookupP) === "unavailable" ? "unavailable" : google ? "found" : "none";
         step("reviews", analyze(f, { google }), { lookup, google: google && { name: google.name, rating: google.rating, reviews: google.reviews, address: google.address } });
-        step("conversion", analyze(f, {}));
+        const conv = await convP;
+        step("conversion", analyze(f, { conv }));
 
         const comps = await competitorsP;
-        const result = analyze(f, { ...files, links, psi, google });
-        const mine = analyze(f, { ...files, google }); // same basis as competitors (no Lighthouse, no link scan)
+        const result = analyze(f, { ...files, links, psi, google, conv });
+        const mine = analyze(f, { ...files, google, conv }); // same basis as competitors (no Lighthouse, no link scan)
         const competitors: CompetitorRow[] = comps.length ? [{ ...rowFrom(google?.name ?? result.host, result.host, mine, google), you: true }, ...comps] : [];
         send({ step: "competitors", data: { found: !!google, lookup, type: google?.type ?? null, rows: competitors } });
 
@@ -71,7 +76,9 @@ export async function POST(req: NextRequest) {
             host: result.host,
             overall: result.overall,
             scores: result.scores,
-            labels: CATEGORY_LABEL,
+            labels: result.labels,
+            kind: result.kind,
+            kindName: result.kindName,
             checks: result.checks.map(slim),
             fixes: result.fixes.map(slim),
             passed: result.checks.length - result.fixes.length,

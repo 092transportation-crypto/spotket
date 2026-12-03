@@ -21,10 +21,10 @@ export function buildReportEmail(r: AuditResult, name: string, competitors: Comp
     "",
     `Here's the full audit for ${r.host}. Overall score: ${r.overall}/100.`,
     "",
-    ...cats.map((c) => `${CATEGORY_LABEL[c]}: ${r.scores[c]}/100 (${grade(r.scores[c])})`),
+    ...cats.map((c) => `${(r.labels ?? CATEGORY_LABEL)[c]}: ${r.scores[c]}/100 (${grade(r.scores[c])})`),
     "",
     `What to fix (${r.fixes.length}), most important first:`,
-    ...r.fixes.map((f, i) => `${i + 1}. [${CATEGORY_LABEL[f.category]}] ${f.fix}`),
+    ...r.fixes.map((f, i) => `${i + 1}. [${(r.labels ?? CATEGORY_LABEL)[f.category]}] ${f.fix}`),
     "",
     `What's already working (${r.checks.length - r.fixes.length}):`,
     ...r.checks.filter((c) => c.ok).map((c) => `- ${c.label}`),
@@ -42,7 +42,7 @@ export function buildReportEmail(r: AuditResult, name: string, competitors: Comp
   const bars = cats
     .map(
       (c) => `<tr>
-        <td style="padding:7px 0;color:#d4d4d8;font-size:14px;">${escapeHtml(CATEGORY_LABEL[c])}</td>
+        <td style="padding:7px 0;color:#d4d4d8;font-size:14px;">${escapeHtml((r.labels ?? CATEGORY_LABEL)[c])}</td>
         <td style="padding:7px 0 7px 12px;width:52%;"><div style="background:#26262f;border-radius:6px;height:10px;"><div style="background:${color(r.scores[c])};width:${r.scores[c]}%;height:10px;border-radius:6px;"></div></div></td>
         <td style="padding:7px 0 7px 12px;text-align:right;color:#fff;font-size:14px;font-weight:bold;white-space:nowrap;">${r.scores[c]}</td></tr>`,
     )
@@ -50,7 +50,7 @@ export function buildReportEmail(r: AuditResult, name: string, competitors: Comp
   const fixes = r.fixes
     .map(
       (f, i) => `<tr><td style="padding:9px 0;border-top:1px solid #26262f;vertical-align:top;color:#a5b4fc;font-size:13px;width:22px;">${i + 1}.</td>
-        <td style="padding:9px 0;border-top:1px solid #26262f;color:#e4e4e7;font-size:14px;line-height:1.5;"><span style="color:#9ca3af;font-size:12px;">${escapeHtml(CATEGORY_LABEL[f.category])}</span><br>${escapeHtml(f.fix)}</td></tr>`,
+        <td style="padding:9px 0;border-top:1px solid #26262f;color:#e4e4e7;font-size:14px;line-height:1.5;"><span style="color:#9ca3af;font-size:12px;">${escapeHtml((r.labels ?? CATEGORY_LABEL)[f.category])}</span><br>${escapeHtml(f.fix)}</td></tr>`,
     )
     .join("");
   const good = r.checks

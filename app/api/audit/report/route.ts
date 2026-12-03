@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const scoreLine = (Object.keys(CATEGORY_LABEL) as Category[]).map((c) => `${CATEGORY_LABEL[c]} ${r.scores[c]}`).join(", ");
+  const scoreLine = (Object.keys(CATEGORY_LABEL) as Category[]).map((c) => `${(r.labels ?? CATEGORY_LABEL)[c]} ${r.scores[c]}`).join(", ");
   const summary = `Website audit for ${r.host}: overall ${r.overall}/100 (${scoreLine}). Top issues: ${r.fixes.slice(0, 3).map((f) => f.label).join("; ") || "none"}.`;
   const mail = buildReportEmail(r, name, competitors);
   const alert = buildLeadAlertEmail("website audit", [

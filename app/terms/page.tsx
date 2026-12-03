@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/terms",
   "Terms of Service",
-  "Spotket Terms of Service for the Spotket Growth Package: services, fees, term and cancellation, ownership, and liability.",
+  "Spotket Terms of Service for the Growth Package and Pro: services, fees, term and cancellation, ownership, and liability.",
 );
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -50,11 +50,12 @@ export default function TermsPage() {
                 these terms.
               </B>
             </p>
-            <p className="text-neutral-500">Last updated: December 1, 2026</p>
+            <p className="text-neutral-500">Last updated: December 3, 2026</p>
           </div>
 
           <Section title="1. Services">
-            <p>Spotket will provide the Spotket Growth Package:</p>
+            <p>Spotket offers two packages. Client receives the package it signs up for.</p>
+            <p><B>Growth Package.</B> Spotket will provide:</p>
             <ol className="list-decimal space-y-2 pl-5">
               <li>
                 A new website for Client&apos;s business, designed for desktop
@@ -78,6 +79,21 @@ export default function TermsPage() {
               </li>
             </ol>
             <p>
+              <B>Pro.</B> Everything in the Growth Package, plus an AI
+              receptionist on Client&apos;s business phone line that:
+            </p>
+            <ol className="list-decimal space-y-2 pl-5">
+              <li>Answers Client&apos;s calls 24/7.</li>
+              <li>Books appointments and takes messages.</li>
+              <li>Sends a text back to callers whose calls are missed.</li>
+              <li>Texts Client a summary of each call.</li>
+            </ol>
+            <p>
+              Pro includes up to 1,000 call minutes per month. Client signs up
+              for Pro by booking a call with Spotket; the receptionist goes live
+              after Client has tested and approved it.
+            </p>
+            <p>
               Work not listed above (for example ads, logos, photography or
               extra pages) is quoted separately.
             </p>
@@ -86,10 +102,11 @@ export default function TermsPage() {
           <Section title="2. Fees and payment">
             <Bullets>
               <li>
-                <B>$500 per month</B>, billed automatically by card or bank
-                through Stripe on the Start Date and the same day each month.
+                <B>Growth Package: $500 per month.</B> <B>Pro: $1,000 per
+                month.</B> Billed automatically by card or bank through Stripe
+                on the Start Date and the same day each month.
               </li>
-              <li>No setup fee.</li>
+              <li>No setup fee on either package.</li>
               <li>
                 If a payment fails and is not fixed within 7 days, Spotket may
                 pause the services until it is paid.
@@ -100,7 +117,7 @@ export default function TermsPage() {
           <Section title="3. Term and cancellation">
             <Bullets>
               <li>
-                <B>3-month minimum.</B> The first 3 months from the Start Date
+                <B>3-month minimum</B> for both packages. The first 3 months from the Start Date
                 are the minimum term. After that, the agreement continues month
                 to month.
               </li>
@@ -140,13 +157,18 @@ export default function TermsPage() {
             </Bullets>
           </Section>
 
-          <Section title="5. AI chat assistant">
+          <Section title="5. AI chat assistant and AI receptionist">
             <p>
               The assistant answers from the information Client provides and
               can make mistakes. It is not a substitute for Client&apos;s own
               judgment, and it will not give medical, legal or financial
               advice. Client is responsible for the final information shown to
               customers.
+            </p>
+            <p>
+              The same applies to the Pro AI receptionist: it answers calls from
+              the information Client provides and approves, can make mistakes,
+              and Client is responsible for the information it gives callers.
             </p>
           </Section>
 

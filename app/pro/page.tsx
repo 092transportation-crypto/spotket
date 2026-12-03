@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TierIcon } from "@/components/icons";
-import { PRICING_TIERS } from "@/lib/site";
+import { PRICING_TIERS, PRO_TIER } from "@/lib/site";
 
 /**
  * HIDDEN sales page for the Pro tier (AI receptionist). Shown to prospects by link only:
@@ -35,7 +35,7 @@ const RECEPTIONIST = [
   },
   {
     title: "A summary of every call",
-    body: "After each call you get a short text and email: who called, what they need, their number, and whether an appointment was booked.",
+    body: "After each call you get a short text: who called, what they need, their number, and whether an appointment was booked.",
   },
   {
     title: "Hands off to you when it matters",
@@ -75,7 +75,7 @@ export default function ProPage() {
           <TierIcon icon="phone" featured />
           <h2 className="mt-4 text-lg font-semibold text-white">Pro</h2>
           <p className="mt-3 flex items-baseline gap-1">
-            <span className="text-4xl font-bold text-white">$1,000</span>
+            <span className="text-4xl font-bold text-white">${PRO_TIER.price.toLocaleString("en-US")}</span>
             <span className="text-sm text-neutral-400">/month</span>
           </p>
           <p className="mt-3 text-sm leading-relaxed text-neutral-400">
@@ -83,14 +83,7 @@ export default function ProPage() {
           </p>
           <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-neutral-500">AI receptionist</p>
           <ul className="mt-3 space-y-3">
-            {[
-              "Answers calls 24/7 with a natural voice",
-              "Books appointments into your calendar",
-              "Answers your FAQs the way you approve",
-              "Texts back callers who hang up early",
-              "A text + email summary of every call",
-              "Up to 1,000 call minutes a month included",
-            ].map((f) => (
+            {PRO_TIER.features.slice(1, 6).map((f) => (
               <li key={f} className="flex gap-3 text-sm leading-relaxed text-neutral-300">
                 <span className="mt-0.5 text-brand-light">✓</span>
                 <span>{f}</span>
@@ -107,14 +100,14 @@ export default function ProPage() {
             ))}
           </ul>
           <Link
-            href="/contact"
+            href={PRO_TIER.cta.href}
             className="btn-shimmer mt-8 inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95"
           >
-            Talk to us about Pro
+            {PRO_TIER.cta.label}
           </Link>
           <p className="mt-4 text-center text-xs leading-relaxed text-neutral-500">
-            3-month minimum, then month to month. Cancel with 30 days&apos; notice. Pro terms are set out in your
-            written agreement.
+            3-month minimum, then month to month. No setup fee. Cancel with 30 days&apos; notice. See our{" "}
+            <Link href="/terms" className="underline hover:text-white">Terms of Service</Link>.
           </p>
         </div>
       </div>

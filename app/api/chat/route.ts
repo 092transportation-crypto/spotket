@@ -6,7 +6,7 @@ import { sendEmail, buildLeadAlertEmail } from "@/lib/mailer";
 import { callAnthropic, extractText, type AnthropicMessage } from "@/lib/anthropic";
 
 const FALLBACK_REPLY =
-  "Live chat isn't available right now — email hello@spotket.com and we'll get right back to you.";
+  "Live chat isn't available right now — email info@spotket.com and we'll get right back to you.";
 
 function pricingSummary(): string {
   return PRICING_TIERS.map(

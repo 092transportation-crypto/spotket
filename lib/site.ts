@@ -4,7 +4,7 @@ export const SITE_URL =
 export const SITE_NAME = "Spotket Digital";
 export const SITE_TAGLINE =
   "Websites and 24/7 AI chat assistants for small businesses, with text alerts for every new lead and weekly SEO blog posts.";
-export const CONTACT_EMAIL = "hello@spotket.com";
+export const CONTACT_EMAIL = "info@spotket.com";
 
 /** The "Book a Call" link used in outbound emails. Set NEXT_PUBLIC_BOOKING_URL (a real Calendly link) to override — defaults to the contact page. */
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || `${SITE_URL}/contact`;
@@ -36,6 +36,24 @@ export const PRICING_TIERS = [
     icon: "rocket",
   },
 ] as const;
+
+/** Pro tier: shown next to Growth on /pricing only (sales-call only, no direct checkout yet). Keep in sync with /terms + /pro. */
+export const PRO_TIER = {
+  name: "Pro",
+  price: 1000,
+  description: "Everything in Growth, plus an AI receptionist that answers your business phone.",
+  features: [
+    "Everything in Growth",
+    "AI receptionist that answers your calls 24/7",
+    "Books appointments and takes messages",
+    "Missed-call text-back",
+    "Call summaries texted to you",
+    "Up to 1,000 call minutes/month included",
+    "Same 3-month minimum, no setup fee, 30 days' notice",
+  ],
+  cta: { label: "Book a call", href: "/contact" },
+  icon: "phone",
+} as const;
 
 export const FEATURE_HIGHLIGHTS = [
   {
@@ -333,7 +351,17 @@ export const HOME_FAQ = [
 export const PRICING_FAQ = [
   {
     question: "Is there a setup fee?",
-    answer: "No. The $500/month covers the website build too.",
+    answer: "No, on either plan. The monthly price covers the website build too.",
+  },
+  {
+    question: "What's the difference between Growth and Pro?",
+    answer:
+      "Pro ($1,000/month) includes everything in Growth ($500/month) plus an AI receptionist: it answers your business calls 24/7, books appointments, takes messages, texts back missed calls and texts you a summary of each call. Up to 1,000 call minutes a month are included.",
+  },
+  {
+    question: "How do I sign up for Pro?",
+    answer:
+      "Book a call with us first. We set the receptionist up around your business and you test it before it goes live.",
   },
   {
     question: "What isn't included?",
@@ -343,7 +371,7 @@ export const PRICING_FAQ = [
   {
     question: "What happens if I want to cancel?",
     answer:
-      "There's a 3-month minimum, then it's month to month. Cancel with 30 days' written notice (email is fine). Months already paid are not refunded.",
+      "Both plans have a 3-month minimum, then it's month to month. Cancel with 30 days' written notice (email is fine). Months already paid are not refunded.",
   },
 ] as const;
 

@@ -8,13 +8,14 @@ import {
   PHOTO_ENHANCEMENT_PRICING,
   PRICING_FAQ,
   PRICING_TIERS,
+  PRO_TIER,
 } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "/pricing",
   "Pricing",
-  "$500/month flat for the Spotket Growth Package: a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. 3-month minimum, then month to month.",
+  "Growth: $500/month for a custom website, a 24/7 AI chat assistant, text alerts for new leads, 3–4 SEO blog posts a week, and a monthly report. Pro: $1,000/month adds an AI receptionist that answers your calls 24/7. 3-month minimum, then month to month.",
 );
 
 export default function PricingPage() {
@@ -32,7 +33,7 @@ export default function PricingPage() {
         </p>
       </div>
 
-      <div className="mx-auto mt-16 grid max-w-md grid-cols-1 gap-6">
+      <div className="mx-auto mt-16 grid max-w-md grid-cols-1 gap-6 md:max-w-4xl md:grid-cols-2">
         {PRICING_TIERS.map((tier) => (
           <div
             key={tier.name}
@@ -82,6 +83,30 @@ export default function PricingPage() {
             <TermsNote />
           </div>
         ))}
+        <div className="flex flex-col rounded-2xl border border-white/10 bg-navy-900/60 p-7">
+          <TierIcon icon={PRO_TIER.icon} />
+          <h2 className="mt-4 text-lg font-semibold text-white">{PRO_TIER.name}</h2>
+          <p className="mt-3 flex items-baseline gap-1">
+            <span className="text-4xl font-bold text-white">${PRO_TIER.price.toLocaleString("en-US")}</span>
+            <span className="text-sm text-neutral-400">/month</span>
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-neutral-400">{PRO_TIER.description}</p>
+          <ul className="mt-6 flex-1 space-y-3">
+            {PRO_TIER.features.map((feature) => (
+              <li key={feature} className="flex gap-3 text-sm leading-relaxed text-neutral-300">
+                <span className="mt-0.5 text-brand-light">✓</span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={PRO_TIER.cta.href}
+            className="mt-8 inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02] hover:bg-white/5 active:scale-95"
+          >
+            {PRO_TIER.cta.label}
+          </Link>
+          <TermsNote />
+        </div>
       </div>
 
       <div className="mx-auto mt-20 max-w-3xl text-center">

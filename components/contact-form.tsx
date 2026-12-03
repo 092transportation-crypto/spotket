@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 const inputCls =
   "w-full rounded-xl border border-white/15 bg-navy-900/60 px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-brand";
@@ -29,6 +29,7 @@ const CHALLENGES = [
 const HEARD_ABOUT_US = ["Google", "Instagram", "Cold call", "Referral", "Other"] as const;
 
 const SERVICE_INTERESTS = [
+  "Free website preview",
   "AI Automation Plan",
   "AI Listing Photo Enhancement",
   "Not sure yet",
@@ -39,6 +40,16 @@ type Status = "idle" | "submitting" | "sent" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  // Arriving from the free audit (/contact?service=preview&website=…): preselect the preview + fill the site.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const service = document.getElementById("service_interest") as HTMLSelectElement | null;
+    if (q.get("service") === "preview" && service) service.value = "Free website preview";
+    const site = document.getElementById("website_url") as HTMLInputElement | null;
+    const w = q.get("website");
+    if (w && site && !site.value && /^https?:\/\/[^\s]{3,300}$/i.test(w)) site.value = w;
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -52,11 +52,11 @@ export async function sendEmail(to: string, subject: string, text: string, html?
   }
 }
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function shell(innerHtml: string): string {
+export function shell(innerHtml: string): string {
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;background:#0a0a0f;padding:30px;">
       <div style="max-width:560px;margin:0 auto;background:#111116;border:1px solid #26262f;border-radius:12px;overflow:hidden;">

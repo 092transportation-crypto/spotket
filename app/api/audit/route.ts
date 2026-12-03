@@ -40,7 +40,8 @@ export async function POST(req: NextRequest) {
         const filesP = probeFiles(f);
         const linksP = scanLinks(f);
         const psiP = runPsi(f.url);
-        const googleP = findBusiness(f.url, siteHints(f.html)).catch(() => null);
+        const lookupP = findBusiness(f.url, siteHints(f.html)).catch(() => "unavailable" as const);
+        const googleP = lookupP.then((g) => (g === "unavailable" ? null : g));
         const competitorsP = googleP.then(async (g) => (g ? Promise.all((await findCompetitors(g, f.url)).map(auditCompetitor)) : [])).catch(() => []);
 
         const step = (cat: Category, r: AuditResult, extra?: Record<string, unknown>) =>
@@ -52,14 +53,15 @@ export async function POST(req: NextRequest) {
         const [files, links] = await Promise.all([filesP, linksP]);
         step("seo", analyze(f, { ...files, links }));
         const google: GoogleBusiness | null = await googleP;
-        step("reviews", analyze(f, { google }), { google: google && { name: google.name, rating: google.rating, reviews: google.reviews, address: google.address } });
+        const lookup = (await lookupP) === "unavailable" ? "unavailable" : google ? "found" : "none";
+        step("reviews", analyze(f, { google }), { lookup, google: google && { name: google.name, rating: google.rating, reviews: google.reviews, address: google.address } });
         step("conversion", analyze(f, {}));
 
         const comps = await competitorsP;
         const result = analyze(f, { ...files, links, psi, google });
         const mine = analyze(f, { ...files, google }); // same basis as competitors (no Lighthouse, no link scan)
         const competitors: CompetitorRow[] = comps.length ? [{ ...rowFrom(google?.name ?? result.host, result.host, mine, google), you: true }, ...comps] : [];
-        send({ step: "competitors", data: { found: !!google, type: google?.type ?? null, rows: competitors } });
+        send({ step: "competitors", data: { found: !!google, lookup, type: google?.type ?? null, rows: competitors } });
 
         const lean = psi ? { ...psi, screenshot: null } : null;
         send({
@@ -76,6 +78,7 @@ export async function POST(req: NextRequest) {
             total: result.checks.length,
             psi: lean,
             google: google && { name: google.name, rating: google.rating, reviews: google.reviews, type: google.type },
+            lookup,
             competitors,
             token: seal({ result: { ...result, psiMetrics: lean }, competitors } satisfies SealedAudit),
           },

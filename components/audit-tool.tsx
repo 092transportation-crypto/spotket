@@ -14,11 +14,12 @@ type Row = {
   chat: boolean | null; booking: boolean | null; tapToCall: boolean | null; mobile: boolean | null;
 };
 type LoadData = { url: string; host: string; title: string; https: boolean; ttfbMs: number; kb: number; redirects: number };
-type CatData = { score: number; checks: CheckT[]; psi?: Psi | null; google?: Google | null };
-type CompData = { found: boolean; type: string | null; rows: Row[] };
+type Lookup = "found" | "none" | "unavailable";
+type CatData = { score: number; checks: CheckT[]; psi?: Psi | null; google?: Google | null; lookup?: Lookup };
+type CompData = { found: boolean; lookup?: Lookup; type: string | null; rows: Row[] };
 type Done = {
   url: string; host: string; overall: number; scores: Record<Category, number>; checks: CheckT[]; fixes: CheckT[];
-  passed: number; total: number; psi: Psi | null; google: Google | null; competitors: Row[]; token: string | null;
+  passed: number; total: number; psi: Psi | null; google: Google | null; lookup?: Lookup; competitors: Row[]; token: string | null;
 };
 type StepId = "load" | Category | "competitors";
 type Data = { load?: LoadData; speed?: CatData; mobile?: CatData; seo?: CatData; reviews?: CatData; conversion?: CatData; competitors?: CompData };
@@ -78,7 +79,8 @@ function itemsFor(id: StepId, data: Data): Item[] | null {
     const d = data.competitors;
     if (!d) return null;
     const rows = d.rows.filter((r) => !r.you);
-    if (!rows.length) return [{ text: d.found ? "No nearby competitors with websites found on Google Maps" : "Couldn't match your business on Google Maps, so no competitor scan", state: "info" }];
+    if (!rows.length)
+      return [{ text: d.lookup === "unavailable" ? "Google Maps lookup unavailable right now, so competitors were skipped" : d.found ? "No nearby competitors with websites found on Google Maps" : "Couldn't match your business on Google Maps, so no competitor scan", state: "info" }];
     return [
       { text: `Found ${rows.length} nearby competitor${rows.length > 1 ? "s" : ""}${d.type ? ` (${d.type})` : ""} and scanned their sites`, state: "info" },
       ...rows.map((r) => ({ text: `${r.name}: ${r.score === null ? "site didn't load" : `${r.score}/100`}`, state: "info" as const })),
@@ -91,7 +93,7 @@ function itemsFor(id: StepId, data: Data): Item[] | null {
     items.unshift(
       d.google
         ? { text: `Found on Google Maps: ${d.google.name}`, state: "info" }
-        : { text: "No Google Maps listing matched this website", state: "info" },
+        : { text: d.lookup === "unavailable" ? "Google Maps lookup unavailable right now (skipped, not counted)" : "No Google Maps listing matched this website", state: "info" },
     );
   }
   return items;
@@ -787,7 +789,7 @@ function FullReport({ done }: { done: Done }): ReactNode {
           </>
         ) : (
           <p className="mt-2 text-sm text-neutral-400">
-            {done.google ? "We couldn't find nearby competitors with websites on Google Maps." : "We couldn't match your website to a Google Maps listing, so we couldn't pull nearby competitors automatically. Ask us and we'll run the comparison by hand."}
+            {done.lookup === "unavailable" ? "Google Maps was unavailable during this scan, so we couldn't pull nearby competitors. Ask us and we'll run the comparison by hand." : done.google ? "We couldn't find nearby competitors with websites on Google Maps." : "We couldn't match your website to a Google Maps listing, so we couldn't pull nearby competitors automatically. Ask us and we'll run the comparison by hand."}
           </p>
         )}
       </div>

@@ -43,10 +43,10 @@ function toBusiness(r: Row): GoogleBusiness | null {
   };
 }
 
-async function search(params: Record<string, string>): Promise<GoogleBusiness[]> {
+async function search(params: Record<string, string>): Promise<GoogleBusiness[] | null> {
   const key = process.env.RAPIDAPI_KEY;
   const host = process.env.RAPIDAPI_HOST || "local-business-data.p.rapidapi.com";
-  if (!key) return [];
+  if (!key) return null;
   try {
     const res = await fetch(`https://${host}/search?${new URLSearchParams({ language: "en", region: "us", ...params })}`, {
       headers: { "X-RapidAPI-Key": key, "X-RapidAPI-Host": host },
@@ -54,23 +54,24 @@ async function search(params: Record<string, string>): Promise<GoogleBusiness[]>
     });
     if (!res.ok) {
       console.error(`audit google search ${res.status}: ${(await res.text()).slice(0, 300)}`);
-      return [];
+      return null;
     }
     const d = await res.json();
     return Array.isArray(d?.data) ? (d.data as Row[]).map(toBusiness).filter((x): x is GoogleBusiness => !!x) : [];
   } catch (e) {
     console.error("audit google search failed:", (e as Error).message);
-    return [];
+    return null;
   }
 }
 
-/** The business whose Google listing links to this website, or null. */
-export async function findBusiness(siteUrl: string, hint: { name: string; city: string | null }): Promise<GoogleBusiness | null> {
+/** The business whose Google listing links to this website; null if none matched; "unavailable" if the lookup failed. */
+export async function findBusiness(siteUrl: string, hint: { name: string; city: string | null }): Promise<GoogleBusiness | null | "unavailable"> {
   const host = bareHost(siteUrl);
   if (!host) return null;
   const queries = [...new Set([hint.name && `${hint.name}${hint.city ? ` ${hint.city}` : ""}`, hint.name, host].filter(Boolean))] as string[];
   for (const query of queries.slice(0, 2)) {
     const rows = await search({ query, limit: "10" });
+    if (rows === null) return "unavailable";
     const hit = rows.find((r) => r.website && bareHost(r.website) === host);
     if (hit) return hit;
   }
@@ -83,7 +84,7 @@ export async function findCompetitors(me: GoogleBusiness, siteUrl: string, max =
   const host = bareHost(siteUrl);
   const geo: Record<string, string> = me.lat !== null && me.lng !== null ? { lat: String(me.lat), lng: String(me.lng), zoom: "12" } : {};
   const query = me.lat !== null ? me.type : `${me.type}${me.city ? ` in ${me.city}` : ""}`;
-  const rows = await search({ query, limit: "20", ...geo });
+  const rows = (await search({ query, limit: "20", ...geo })) ?? [];
   const seen = new Set<string>([host]);
   return rows
     .filter((r) => {

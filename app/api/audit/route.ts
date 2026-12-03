@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       try {
         // 1. load the homepage
         const f = await loadSite(String(body.url ?? ""));
-        const title = (f.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
+        const title = (f.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim().slice(0, 120);
         send({ step: "load", data: { url: f.url, host: new URL(f.url).hostname.replace(/^www\./, ""), title, https: f.https, ttfbMs: f.ttfbMs, kb: Math.round(f.bytes / 1024), redirects: f.redirects } });
 
         // everything else starts now, in parallel; steps are reported in a fixed order as their data lands

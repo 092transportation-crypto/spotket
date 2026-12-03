@@ -57,7 +57,8 @@ const CHAT = [
 const BOOKING = [
   ["Calendly", /calendly\.com/],
   ["Acuity", /acuityscheduling\.com|as\.me\//],
-  ["Square Appointments", /squareup\.com\/appointments|square\.site\/book/],
+  ["Square Appointments", /squareup\.com\/appointments|book\.squareup\.com|square\.site\/book/],
+  ["Square Online", /\.square\.site|squareup\.com\/(store|order)|checkout\.square\.site/],
   ["Vagaro", /vagaro\.com/],
   ["Booksy", /booksy\.com/],
   ["Fresha", /fresha\.com/],
@@ -74,7 +75,25 @@ const BOOKING = [
   ["Resy", /resy\.com/],
   ["Cal.com", /cal\.com\//],
   ["SimplyBook", /simplybook\.(me|it)/],
+  ["Wix Bookings", /wix-bookings|bookings\.wixapps\.net/],
+  ["Squarespace Scheduling", /squarespacescheduling\.com|app\.squarespacescheduling/],
+  ["Toast", /toasttab\.com/],
+  ["ChowNow", /chownow\.com/],
+  ["Slice", /slicelife\.com/],
+  ["DoorDash ordering", /order\.online\/|orders\.doordash\.com|doordash\.com\/store/],
+  ["Clover", /clover\.com\/online-ordering/],
+  ["Menufy", /menufy\.com/],
+  ["Tock", /exploretock\.com/],
+  ["SevenRooms", /sevenrooms\.com/],
+  ["Yelp Reservations", /yelp\.com\/reservations/],
+  ["GoHighLevel calendar", /leadconnectorhq\.com\/widget\/booking|msgsndr\.com\/widget\/booking/],
+  ["HubSpot meetings", /meetings\.hubspot\.com/],
+  ["Microsoft Bookings", /outlook\.office365\.com\/owa\/calendar\/[^"']*\/bookings/],
+  ["Google appointments", /calendar\.app\.google|calendar\.google\.com\/calendar\/appointments/],
 ] as const;
+/** Visible text of buttons/links that let a visitor book, order or ask for a quote without calling. */
+const BOOK_ACTION = /\b(book(ing)?( now| online| today| an? (appointment|table|visit|call|consultation|service|session))?|schedule( now| online| today| an? (appointment|service|visit|consultation|estimate|call|cleaning|pickup))?|(make an? )?appointments?|reserve( now| online| a table| your (spot|table))?|reservations?|order( now| online| pickup| delivery| here| ahead| food)|start (your |an? )?order|place (an? |your )?order|get (a |an |your |my )?(free )?(quote|estimate)|request (a |an |your )?(free )?(quote|estimate|service|appointment|callback|consultation)|free (quote|estimate)s?)\b/i;
+const BOOK_PATH = /^\/?(book|booking|bookings|book-online|book-now|schedule|scheduling|appointments?|reserve|reservations?|order|order-online|online-ordering|quote|get-a-quote|request-a-quote|estimate|free-estimate|request-service)(\/|$|\?)/i;
 const REVIEW_WIDGETS = /elfsight|trustindex|birdeye|podium|yotpo|trustpilot|reviewsonmywebsite|embedsocial|grade\.us|nicejob|broadly|judge\.me|stamped\.io|widget\.reviews\.io/i;
 
 const strip = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -121,7 +140,16 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
     // home-built or unlisted widgets: a chat button / container in the markup
     (/aria-label\s*=\s*["'][^"']*\b(open |start |live )?chat\b|\b(id|class)\s*=\s*["'][^"']*\b(chat-?widget|chatbot|live-?chat|chat-?bubble|chat-?launcher|webchat)\b|<iframe[^>]+(chat|messenger)/i.test(html) ? "chat widget" : null);
   const booking = BOOKING.find(([, re]) => re.test(html))?.[0] ?? null;
-  const bookLink = anchors.some((a) => /\b(book|schedule|appointment|reserve|request (a )?(quote|estimate|service))\b/i.test(strip(a)));
+  // buttons/links: visible text, aria-label, or submit-button value; or a link to a /book, /order, /quote… page
+  const actionEls = [...anchors, ...(html.match(/<button\b[^>]*>[\s\S]*?<\/button>/gi) ?? []), ...tags(html, "input").filter((t) => /type\s*=\s*["']?(submit|button)/i.test(t))];
+  const actionText = (el: string) => `${strip(el)} ${attr(el, "aria-label") ?? ""} ${attr(el, "value") ?? ""} ${attr(el, "title") ?? ""}`;
+  const bookEl = actionEls.find((el) => BOOK_ACTION.test(actionText(el)));
+  const bookPathLink = hrefs.find((h) => {
+    try { return BOOK_PATH.test(new URL(h.replace(/&amp;/g, "&"), f.url).pathname.replace(/^\/+/, "/").slice(1)) && new URL(h, f.url).hostname === new URL(f.url).hostname; } catch { return false; }
+  });
+  const bookLink = !!bookEl || !!bookPathLink;
+  const bookWhat = bookEl ? actionText(bookEl).match(BOOK_ACTION)?.[0] : null;
+  const bookLabel = bookWhat ? `"${bookWhat.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase()).replace(/\b(A|An|Your|My)\b/g, (m) => m.toLowerCase())}" button` : bookPathLink ? `link to ${new URL(bookPathLink, f.url).pathname}` : null;
   const form = /<form\b/i.test(html) && /type\s*=\s*["']?(email|tel)|name\s*=\s*["']?(email|phone)/i.test(html);
   const contactPage = hrefs.some((h) => /\/(contact|get-?a-?quote|quote|estimate|request)/i.test(h));
   const tel = hrefs.some((h) => /^tel:/i.test(h));
@@ -179,7 +207,7 @@ export function analyze(f: Fetched, extra: Extra = {}): AuditResult {
     g && c("googleCount", "reviews", g.reviews >= 50, 2, `${g.reviews} Google reviews`, `You have ${g.reviews} Google review${g.reviews === 1 ? "" : "s"}. Businesses with 50+ reviews win far more of the map-pack clicks; an automatic review request after each job gets you there.`),
     // ── chat & booking
     c("chat", "conversion", !!chat, 4, chat ? `Live or AI chat (${chat})` : "Live or AI chat", "There's no chat on your site. Visitors who have a quick question at 9 PM just leave. An AI chat answers 24/7 and collects their details."),
-    c("booking", "conversion", !!booking || bookLink, 4, booking ? `Online booking (${booking})` : "Online booking or quote request", "Visitors can't book or request a quote online. Most customers want to book without calling, especially after hours."),
+    c("booking", "conversion", !!booking || bookLink, 4, booking ? `Online booking or ordering (${booking})` : bookLabel ? `Online booking, ordering or quotes (${bookLabel})` : "Online booking, ordering or quote request", "Visitors can't book, order or request a quote online. Most customers want to do it without calling, especially after hours."),
     c("form", "conversion", form || contactPage, 2, "Contact form", "There's no contact form, so visitors who don't want to call have no easy way to reach you."),
     c("cta", "conversion", tel || bookLink || /\b(call now|get (a )?(free )?(quote|estimate)|contact us)\b/i.test(text), 2, "Clear call to action", "There's no clear 'Call now' or 'Get a quote' button, so visitors aren't told what to do next."),
   ] as (Check | false | null | undefined)[]).filter((x): x is Check => !!x);

@@ -55,9 +55,9 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex md:items-center md:gap-5">
           {CONTACT_PHONE && (
-            <a href={`tel:${CONTACT_PHONE_TEL}`} className="inline-flex items-center gap-2 text-sm font-medium text-neutral-300 transition-colors hover:text-white">
+            <a href={`tel:${CONTACT_PHONE_TEL}`} className="hidden items-center gap-2 whitespace-nowrap text-sm font-medium text-neutral-300 xl:inline-flex transition-colors hover:text-white">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></svg>
               {CONTACT_PHONE}
             </a>
@@ -71,7 +71,7 @@ export function Nav() {
         </div>
 
         {CONTACT_PHONE && (
-          <a href={`tel:${CONTACT_PHONE_TEL}`} aria-label={`Call ${CONTACT_PHONE}`} className="ml-auto mr-1 flex h-10 w-10 items-center justify-center rounded-lg text-white md:hidden">
+          <a href={`tel:${CONTACT_PHONE_TEL}`} aria-label={`Call ${CONTACT_PHONE}`} className="ml-auto mr-1 flex h-10 w-10 items-center justify-center rounded-lg text-white md:ml-4 md:mr-0 xl:hidden">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></svg>
           </a>
         )}

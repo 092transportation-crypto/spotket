@@ -104,7 +104,7 @@ export function ChatWidget() {
             {loading && <div className="w-fit rounded-xl bg-navy-800 px-3 py-2 text-sm text-neutral-400">…</div>}
             {error && (
               <div className="w-fit rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-300">
-                Something went wrong — try again, or email hello@spotket.com.
+                Something went wrong — try again, or email info@spotket.com.
               </div>
             )}
           </div>

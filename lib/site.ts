@@ -1314,6 +1314,280 @@ export const LANDING_PAGES = [
       "booking-automation-for-small-business",
     ],
   },
+  // ---- Maryland niche pages (2026-12-03). Real info only: plan facts from PRICING_TIERS/PRO_TIER,
+  // general Maryland context, no stats, no reviews. sampleNiche links to a labeled sample site.
+  {
+    slug: "websites-for-hvac-companies-maryland",
+    keyword: "HVAC websites in Maryland",
+    metaTitle: "Websites for Maryland HVAC Companies | Spotket Digital",
+    metaDescription:
+      "A fast website and 24/7 AI chat for Maryland HVAC companies: tap-to-call, service-area pages, a text for every new lead. From $500/month, no setup fee.",
+    h1: "Websites + AI for Maryland HVAC Companies",
+    heroSubheading:
+      "When a furnace quits in January or the AC gives out in July, the homeowner grabs their phone. Your website should get you the call.",
+    painPoints: [
+      "Your phone number is hard to find or can't be tapped on a phone",
+      "Customers in the towns you cover can't tell if you serve them",
+      "Questions sent at night sit unanswered until the next morning",
+      "Techs are on jobs and can't pick up every call",
+    ],
+    included: [
+      "A new website built for phones first, with a tap-to-call button on every page",
+      "Pages for your services and the Maryland towns and counties you cover",
+      "A 24/7 AI chat assistant that answers questions from your information and collects contact details",
+      "A text to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts a week and a monthly report of leads, visitors and search performance",
+    ],
+    localHeading: "Built around how Maryland HVAC work actually comes in",
+    localNotes: [
+      "Maryland swings from humid summers to cold winters, so most HVAC companies here see two rushes a year: cooling calls in summer and heating calls once the weather turns. Your site should make both easy to find: AC repair, heat pumps, furnaces and boilers, maintenance plans, whatever you really offer, each with its own clear section.",
+      "List the counties and towns you actually serve, such as Anne Arundel, Howard, Baltimore County or Prince George's, so a homeowner in Laurel or Glen Burnie can see at a glance that you cover them. If you hold a Maryland HVACR license, show the license number so customers can check it.",
+      "If calls are the bottleneck, our Pro plan adds an AI receptionist that answers your business phone 24/7, books appointments, texts back missed calls and texts you a summary of each call.",
+    ],
+    sampleNiche: "hvac",
+    faq: [
+      {
+        question: "Does the chat assistant answer my phone?",
+        answer:
+          "No. The Growth plan's assistant works on your website. The Pro plan ($1,000/month) adds an AI receptionist that answers your business phone 24/7.",
+      },
+      {
+        question: "Can you add pages for each area we serve?",
+        answer: "Yes. We build pages around your real services and the Maryland areas you cover.",
+      },
+      {
+        question: "How long does setup take?",
+        answer: "It depends on the size of your site. We give you a launch date on our first call.",
+      },
+    ],
+    relatedSlugs: ["ai-automation-for-hvac-companies", "website-and-ai-automation-maryland", "24-7-ai-receptionist-for-small-business"],
+  },
+  {
+    slug: "websites-for-roofing-companies-maryland",
+    keyword: "roofing websites in Maryland",
+    metaTitle: "Websites for Maryland Roofing Companies | Spotket Digital",
+    metaDescription:
+      "Websites for Maryland roofers: storm-repair and replacement pages, MHIC license shown, tap-to-call and 24/7 AI chat that texts you leads. From $500/month.",
+    h1: "Websites + AI for Maryland Roofing Companies",
+    heroSubheading:
+      "After a storm, homeowners search, compare a few roofers and call the one they trust. Make that you.",
+    painPoints: [
+      "Homeowners can't see your license, insurance or past work",
+      "Storm calls spike and some go unanswered",
+      "Your site doesn't show which areas you cover",
+      "Quote requests arrive with no address or photos, so you call back just to ask",
+    ],
+    included: [
+      "A new website built for phones first, with tap-to-call and a quote request that asks for the details you need",
+      "Separate pages for repair, replacement and storm damage, plus the areas you serve",
+      "A 24/7 AI chat assistant that answers questions from your information and collects contact details",
+      "A text to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts a week and a monthly report of leads, visitors and search performance",
+    ],
+    localHeading: "What Maryland homeowners look for before they call a roofer",
+    localNotes: [
+      "Home improvement contractors in Maryland, roofers included, are licensed by the Maryland Home Improvement Commission (MHIC). Put your MHIC number where people can see it, along with your insurance and how long you've been working, so a homeowner can check you out in a minute.",
+      "Summer thunderstorms and winter weather keep repair work coming in across the state, from Bowie to Frederick to the Eastern Shore. A clear storm-damage page and a short quote form that asks for the address and a photo help you sort urgent jobs from routine ones.",
+      "Use real photos of your own jobs. We never add stock \"before and after\" shots or reviews you didn't receive.",
+    ],
+    sampleNiche: "roofing",
+    faq: [
+      {
+        question: "Can the site show photos of our real jobs?",
+        answer: "Yes, send us your photos and we'll build galleries for each kind of work you do.",
+      },
+      {
+        question: "Can it answer calls during a storm rush?",
+        answer:
+          "The Growth plan's chat assistant covers your website. The Pro plan adds an AI receptionist that answers your business phone 24/7 and texts you a summary of each call.",
+      },
+      {
+        question: "Do you write the service pages?",
+        answer: "Yes, from the information you give us about your services and areas. You review them before launch.",
+      },
+    ],
+    relatedSlugs: ["custom-website-for-small-business", "website-and-ai-automation-maryland", "24-7-ai-receptionist-for-small-business"],
+  },
+  {
+    slug: "websites-for-plumbers-maryland",
+    keyword: "plumber websites in Maryland",
+    metaTitle: "Websites for Maryland Plumbers | Spotket Digital",
+    metaDescription:
+      "Websites for Maryland plumbers: emergency and service pages, tap-to-call on every page, and 24/7 AI chat that texts you every new lead. From $500/month.",
+    h1: "Websites + AI for Maryland Plumbers",
+    heroSubheading:
+      "A burst pipe doesn't wait for business hours. Your website should make calling you the obvious next step.",
+    painPoints: [
+      "Emergency customers can't find your number fast on a phone",
+      "Your site doesn't say whether you do emergencies, drains, water heaters or remodels",
+      "You're under a sink when new customers call",
+      "After-hours website visitors leave without getting in touch",
+    ],
+    included: [
+      "A new website built for phones first, with tap-to-call on every page",
+      "Clear pages for emergency service and each type of job you take",
+      "A 24/7 AI chat assistant that answers questions from your information and collects contact details",
+      "A text to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts a week and a monthly report of leads, visitors and search performance",
+    ],
+    localHeading: "Made for how Maryland plumbing jobs come in",
+    localNotes: [
+      "Cold snaps bring frozen and burst pipes; older homes in Baltimore and the older suburbs bring drain and water-line work. Spell out what you handle, and whether you take emergency calls, so the right customers call and the wrong ones don't.",
+      "Plumbers in Maryland are licensed through the State Board of Plumbing. Showing your license number and the areas you serve, such as Montgomery, Howard or Harford County, builds trust before the first call.",
+      "If missing calls is the real problem, Pro adds an AI receptionist that answers your business phone 24/7, books appointments and texts back missed calls.",
+    ],
+    faq: [
+      {
+        question: "Can the website take emergency requests at night?",
+        answer:
+          "The chat assistant answers website visitors at any hour, collects their details and texts you. It doesn't answer phone calls; that's the Pro plan's AI receptionist.",
+      },
+      {
+        question: "Do I need a contract?",
+        answer: "There's a 3-month minimum, then it's month to month. Cancel with 30 days' notice.",
+      },
+      {
+        question: "Is there a setup fee?",
+        answer: "No. Growth is $500/month and Pro is $1,000/month, with no setup fee on either.",
+      },
+    ],
+    relatedSlugs: ["ai-automation-for-plumbers", "website-and-ai-automation-maryland", "24-7-ai-receptionist-for-small-business"],
+  },
+  {
+    slug: "websites-for-med-spas-maryland",
+    keyword: "med spa websites in Maryland",
+    metaTitle: "Websites for Maryland Med Spas | Spotket Digital",
+    metaDescription:
+      "Websites for Maryland med spas: treatment pages, provider credentials, easy booking requests and 24/7 AI chat that texts you every new lead. From $500/month.",
+    h1: "Websites + AI for Maryland Med Spas",
+    heroSubheading:
+      "Clients research treatments late at night. Your site should answer their questions and make it easy to book a consultation.",
+    painPoints: [
+      "Treatment questions come in after hours and wait until morning",
+      "Clients can't tell who performs treatments or what their credentials are",
+      "Booking takes too many steps on a phone",
+      "Your site looks dated next to the spas clients compare you with",
+    ],
+    included: [
+      "A new website built for phones first, with a page for each treatment you offer",
+      "Provider bios and credentials, and a clear way to request a consultation",
+      "A 24/7 AI chat assistant that answers questions from the information you approve and collects contact details",
+      "A text to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts a week and a monthly report of leads, visitors and search performance",
+    ],
+    localHeading: "Careful, credible content for a medical service",
+    localNotes: [
+      "Med spa clients care about who is doing the treatment. Each treatment page should say what it is, who performs it and their credentials, what a consultation involves, and how to prepare, written in plain language without promises about results.",
+      "The chat assistant only answers from the information you give it. It doesn't give medical advice; for anything clinical it collects the person's details so your team can follow up.",
+      "Whether you're in Bethesda, Columbia or Annapolis, list your location, hours and parking clearly, since many clients are comparing a few spas nearby.",
+    ],
+    sampleNiche: "medspa",
+    faq: [
+      {
+        question: "Will the AI give medical advice?",
+        answer:
+          "No. It answers from the information you approve, like treatments, hours and how consultations work, and passes anything clinical to your team.",
+      },
+      {
+        question: "Can you show before-and-after photos?",
+        answer: "Only your own photos that you have permission to use. We never use stock images as results.",
+      },
+      {
+        question: "How long does setup take?",
+        answer: "It depends on the size of your site. We give you a launch date on our first call.",
+      },
+    ],
+    relatedSlugs: ["ai-chatbot-for-salons-and-spas", "website-and-ai-automation-maryland", "custom-website-for-small-business"],
+  },
+  {
+    slug: "websites-for-barbershops-maryland",
+    keyword: "barbershop websites in Maryland",
+    metaTitle: "Websites for Maryland Barbershops | Spotket Digital",
+    metaDescription:
+      "Websites for Maryland barbershops: services, prices and hours up front, tap-to-call and 24/7 AI chat that answers clients while you cut. From $500/month.",
+    h1: "Websites + AI for Maryland Barbershops",
+    heroSubheading:
+      "You're mid-cut when the phone rings. Your website can answer the hours, prices and walk-in questions for you.",
+    painPoints: [
+      "The same questions about prices, hours and walk-ins come in all day",
+      "Your Instagram looks great, but Google shows little about your shop",
+      "People message late at night and book somewhere else by morning",
+      "New clients can't find your barbers, services or parking info",
+    ],
+    included: [
+      "A new website built for phones first, with services, prices and hours up front",
+      "Barber profiles and a link to the booking system you already use",
+      "A 24/7 AI chat assistant that answers questions from your information and collects contact details",
+      "A text to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts a week and a monthly report of leads, visitors and search performance",
+    ],
+    localHeading: "What a Maryland barbershop site needs",
+    localNotes: [
+      "Most people searching for a barber want three things fast: what you charge, when you're open and whether they can walk in. Put them at the top. Then show your barbers, your work and how to book.",
+      "Barbers in Maryland are licensed through the State Board of Barbers. Shops in Silver Spring, College Park or Towson often compete within a few blocks, so a site that loads fast and answers questions quickly matters.",
+      "If you already book through an app, we link it from the site rather than replacing it.",
+    ],
+    sampleNiche: "barber",
+    faq: [
+      {
+        question: "Do I have to switch booking apps?",
+        answer: "No. We link to the booking system you already use from your website.",
+      },
+      {
+        question: "Can the chat answer price questions?",
+        answer: "Yes, from the prices and services you give us. You review its answers, and it can make mistakes, so tell us anything to fix.",
+      },
+      {
+        question: "Is there a setup fee?",
+        answer: "No. $500/month, a 3-month minimum, then month to month.",
+      },
+    ],
+    relatedSlugs: ["ai-automation-for-barbershops", "website-and-ai-automation-maryland", "ai-chatbot-for-salons-and-spas"],
+  },
+  {
+    slug: "websites-for-landscaping-companies-maryland",
+    keyword: "landscaping websites in Maryland",
+    metaTitle: "Websites for Maryland Landscapers | Spotket Digital",
+    metaDescription:
+      "Websites for Maryland landscaping companies: seasonal service pages, real project photos, quote requests and 24/7 AI chat that texts you leads. From $500/month.",
+    h1: "Websites + AI for Maryland Landscaping Companies",
+    heroSubheading:
+      "Spring cleanups, mowing, fall leaves, hardscaping: make it easy for homeowners to see what you do and ask for a quote.",
+    painPoints: [
+      "Quote requests come in while your crews are out on jobs",
+      "Your site doesn't show your real work or the areas you serve",
+      "Seasonal services are buried or missing",
+      "Homeowners can't easily send you the details you need for a quote",
+    ],
+    included: [
+      "A new website built for phones first, with tap-to-call and a quote request form",
+      "Pages for each service and season, plus galleries of your own projects",
+      "A 24/7 AI chat assistant that answers questions from your information and collects contact details",
+      "A text to your phone when the assistant captures a new lead",
+      "3–4 SEO blog posts a week and a monthly report of leads, visitors and search performance",
+    ],
+    localHeading: "Built around the Maryland landscaping year",
+    localNotes: [
+      "Landscaping work in Maryland follows the seasons: spring cleanups and planting, mowing through summer, leaf removal in fall, and in many places snow or hardscaping work over winter. Give each service you actually offer its own section so homeowners searching for it find you.",
+      "List the areas you cover, such as Ellicott City, Columbia or Clarksville, and show photos of your own projects. A quote form that asks for the address, the property size and the work needed saves a round of phone tag.",
+    ],
+    sampleNiche: "landscaping",
+    faq: [
+      {
+        question: "Can homeowners request a quote at night?",
+        answer: "Yes. The chat assistant and quote form collect their details any time and you get a text with each new lead.",
+      },
+      {
+        question: "Can you write seasonal blog posts?",
+        answer: "Yes. Growth includes 3–4 SEO blog posts a week about your business and service area.",
+      },
+      {
+        question: "How long does setup take?",
+        answer: "It depends on the size of your site. We give you a launch date on our first call.",
+      },
+    ],
+    relatedSlugs: ["ai-automation-for-landscaping-companies", "website-and-ai-automation-maryland", "custom-website-for-small-business"],
+  },
 ] as const;
 
 export const PHOTO_ENHANCEMENT = {
@@ -1377,12 +1651,48 @@ export const PHOTO_GALLERY_PLACEHOLDERS = [
 
 export type LandingPageSlug = (typeof LANDING_PAGES)[number]["slug"];
 
+/**
+ * Landing pages kept online but hidden (owner request 2026-12-03): noindex, out of the sitemap,
+ * footer, homepage, related-guide and blog links. Don't delete them; remove a slug here to restore it.
+ */
+export const HIDDEN_LANDING_SLUGS: readonly string[] = ["ai-chatbot-for-limo-companies"];
+export const isHiddenLandingSlug = (slug: string) => HIDDEN_LANDING_SLUGS.includes(slug);
+/** LANDING_PAGES minus the hidden ones: use this for every list of links and the sitemap. */
+export const PUBLIC_LANDING_PAGES = LANDING_PAGES.filter((page) => !isHiddenLandingSlug(page.slug));
+
 /** A handful of landing pages linked from the footer on every page for crawl depth. */
 export const FOOTER_GUIDE_LINKS = [
   "ai-receptionist-for-small-business",
   "booking-automation-for-small-business",
   "get-more-google-reviews-automatically",
   "custom-website-for-small-business",
-  "ai-chatbot-for-limo-companies",
   "website-and-ai-automation-maryland",
 ] as const;
+
+/**
+ * Cal.com booking link for the free 10-minute call ("username/event-slug", e.g. "spotket/10min").
+ * Set NEXT_PUBLIC_CAL_LINK in Vercel; until it's set, no calendar or "book" section renders.
+ */
+export const CAL_LINK = (process.env.NEXT_PUBLIC_CAL_LINK ?? "").trim().replace(/^https?:\/\/(app\.)?cal\.com\//, "").replace(/\/$/, "");
+
+/**
+ * "Our work" gallery: sample sites built for FICTIONAL demo businesses (555 phone numbers, no reviews
+ * or ratings). Static snapshots live in public/samples/<niche>/ and carry a "Sample site · demo business"
+ * banner; they're noindex. Always label them as samples wherever they're shown.
+ */
+export const SAMPLE_SITES = [
+  { niche: "hvac", business: "Comfort Peak Heating & Air", category: "HVAC contractor", city: "Laurel, MD" },
+  { niche: "roofing", business: "Ridgeline Roofing Co.", category: "Roofing contractor", city: "Bowie, MD" },
+  { niche: "medspa", business: "Willow & Glow Med Spa", category: "Med spa", city: "Bethesda, MD" },
+  { niche: "barber", business: "Crown & Fade Barbershop", category: "Barbershop", city: "Silver Spring, MD" },
+  { niche: "landscaping", business: "Greenfield Lawn & Landscape", category: "Landscaper", city: "Ellicott City, MD" },
+  { niche: "cleaning", business: "Brightway Home Cleaning", category: "House cleaning", city: "Columbia, MD" },
+] as const;
+
+/** Homepage demo video: a sample landscaping site vs. an outdated one (fictional business, labeled in the video). */
+export const DEMO_VIDEO = {
+  src: "/video/demo-website-a-vs-b.mp4",
+  poster: "/video/demo-website-a-vs-b-poster.jpg",
+  label:
+    "Demo video: the same fictional landscaping business with two websites. The old one fails on phones; the new one loads fast, takes bookings, answers questions at night and has a tap-to-call button.",
+} as const;

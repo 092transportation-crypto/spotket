@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { LANDING_PAGES, SITE_URL } from "@/lib/site";
+import { LANDING_PAGES, PUBLIC_LANDING_PAGES, SITE_URL, isHiddenLandingSlug } from "@/lib/site";
 import { listBlogPosts, listLandingPages } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +8,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "",
     "/services",
-    "/services/photo-enhancement",
     "/how-it-works",
     "/results",
     "/pricing",
@@ -28,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticLandingSlugs = new Set(LANDING_PAGES.map((page) => page.slug));
 
-  const staticLandingEntries: MetadataRoute.Sitemap = LANDING_PAGES.map((page) => ({
+  const staticLandingEntries: MetadataRoute.Sitemap = PUBLIC_LANDING_PAGES.map((page) => ({
     url: `${SITE_URL}/lp/${page.slug}`,
     changeFrequency: "monthly",
     priority: 0.7,
@@ -45,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic (agent-generated) landing pages, excluding any slug already
   // covered by the static LANDING_PAGES set above.
   const dynamicLandingEntries: MetadataRoute.Sitemap = pages
-    .filter((page) => !staticLandingSlugs.has(page.slug))
+    .filter((page) => !staticLandingSlugs.has(page.slug) && !isHiddenLandingSlug(page.slug))
     .map((page) => ({
       url: `${SITE_URL}/lp/${page.slug}`,
       changeFrequency: "monthly",

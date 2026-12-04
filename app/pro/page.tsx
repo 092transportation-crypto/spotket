@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TierIcon } from "@/components/icons";
+import { BookCallSection } from "@/components/cal-embed";
 import { PRICING_TIERS, PRO_TIER } from "@/lib/site";
 
 /**
@@ -111,6 +112,8 @@ export default function ProPage() {
           </p>
         </div>
       </div>
+
+      <BookCallSection sub="Ten minutes to walk through how calls come in to your business and whether the AI receptionist fits." />
 
       <div className="mx-auto mt-24 max-w-5xl">
         <h2 className="text-center text-3xl font-bold text-white sm:text-4xl">What the receptionist does</h2>

@@ -32,8 +32,7 @@ export function Footer() {
               className="h-16 w-auto"
             />
             <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-              AI automation for inboxes, meetings, invoicing, content, and
-              leads — plus custom websites that help small businesses grow.
+              Websites + AI that get local businesses more calls.
             </p>
           </div>
 

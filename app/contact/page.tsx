@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
+import { BookCallSection } from "@/components/cal-embed";
 import { Reveal } from "@/components/reveal";
 import { FaqSection } from "@/components/faq-section";
 import { CONTACT_EMAIL, CONTACT_FAQ, CONTACT_IMAGE, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/site";
@@ -26,6 +27,8 @@ export default function ContactPage() {
           what automation could do for it. No pressure, no obligation.
         </p>
       </div>
+
+      <BookCallSection sub="Pick a time that suits you. We'll look at your website and how customers reach you, and tell you straight what would help." />
 
       <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
         <Reveal className="rounded-2xl border border-white/10 bg-navy-900/60 p-7 sm:p-8">

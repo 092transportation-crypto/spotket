@@ -9,19 +9,20 @@ import { StepIcon } from "@/components/icons";
 import { ServicesSlider } from "@/components/services-slider";
 import { FaqSection } from "@/components/faq-section";
 import { ExploreLinks } from "@/components/explore-links";
+import { DemoVideo } from "@/components/demo-video";
+import { SampleSites } from "@/components/sample-sites";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_TEL,
   GOOGLE_PROFILE_URL,
   FEATURE_HIGHLIGHTS,
   FOOTER_GUIDE_LINKS,
-  HERO_IMAGE,
+  DEMO_VIDEO,
   HOME_FAQ,
   HOW_IT_WORKS_STEPS,
   LANDING_PAGES,
   LIMO_RESULT,
   OFFICE_HERO_IMAGE,
-  PHOTO_ENHANCEMENT,
   RESULTS_IMAGE,
   SITE_NAME,
   SITE_TAGLINE,
@@ -32,13 +33,15 @@ import { pageMetadata } from "@/lib/seo";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { GoogleReviewsSection } from "@/components/google-reviews";
 
-const exploreLinks = LANDING_PAGES.filter((page) =>
-  (FOOTER_GUIDE_LINKS as readonly string[]).includes(page.slug),
+const exploreLinks = LANDING_PAGES.filter(
+  (page) =>
+    (FOOTER_GUIDE_LINKS as readonly string[]).includes(page.slug) ||
+    (page.slug.startsWith("websites-for-") && page.slug.endsWith("-maryland")),
 ).map((page) => ({ href: `/lp/${page.slug}`, label: page.keyword }));
 
 export const metadata = pageMetadata(
   "/",
-  "Spotket | AI Automation That Gets Small Businesses More Customers",
+  "Spotket | Websites + AI That Get Local Businesses More Calls",
   "Small business website, 24/7 AI chat that texts you every new lead, and 3–4 SEO blog posts a week. $500/month, 3-month minimum, then month to month.",
 );
 
@@ -103,7 +106,7 @@ export default async function HomePage() {
               $500/month, flat rate
             </p>
             <LetterFadeHeading
-              text="Stop Missing Inquiries. Start Getting More Customers."
+              text="Websites + AI that get local businesses more calls."
               className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-5xl xl:text-6xl"
             />
             <p
@@ -139,19 +142,18 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <Reveal delay={200} className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="card-glow relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
-              <Image
-                src={HERO_IMAGE.src}
-                alt={HERO_IMAGE.alt}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 1024px) 90vw, 560px"
-                className="object-cover"
+          <Reveal delay={200} className="relative mx-auto w-full max-w-[17rem] sm:max-w-[19rem]">
+            <div className="card-glow relative aspect-[9/16] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-900">
+              <DemoVideo
+                src={DEMO_VIDEO.src}
+                poster={DEMO_VIDEO.poster}
+                label={DEMO_VIDEO.label}
+                className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/10 to-transparent" />
             </div>
+            <p className="mt-3 text-center text-xs text-neutral-500">
+              Demo video · fictional business
+            </p>
           </Reveal>
         </div>
 
@@ -170,6 +172,47 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="border-t border-white/10 px-4 py-20 sm:px-6">
+        <Reveal className="mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-3xl border border-white/10 lg:grid-cols-2">
+          <div className="relative hidden aspect-square lg:block">
+            <Image
+              src={RESULTS_IMAGE.src}
+              alt={RESULTS_IMAGE.alt}
+              fill
+              loading="lazy"
+              sizes="(max-width: 1024px) 0px, 400px"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center bg-gradient-to-br from-brand/15 via-navy-900 to-accent/15 p-8 text-center sm:p-12 lg:text-left">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
+              Featured case study · 92 Limo
+            </p>
+            <p className="mt-4 text-xl font-semibold text-white sm:text-2xl">
+              {LIMO_RESULT.clicks} Google clicks in 28 days for 92 Limo, up from{" "}
+              {LIMO_RESULT.prevClicks} the month before.
+            </p>
+            <p className="mt-3 text-sm text-neutral-400">
+              {LIMO_RESULT.impressions} search impressions ({LIMO_RESULT.impressionsChange}) on the
+              website we built and manage, {LIMO_RESULT.period}. Source: Google Search Console.
+            </p>
+            <p className="mt-2 text-xs text-neutral-500">{LIMO_RESULT.note}</p>
+            <div className="mt-8">
+              <Link
+                href="/results"
+                className="text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-brand-light"
+              >
+                Read the full case study &rarr;
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <section id="our-work" className="border-t border-white/10 bg-navy-900/40 px-4 py-20 sm:px-6">
+        <SampleSites />
       </section>
 
       <section className="border-t border-white/10 px-4 py-20 sm:px-6">
@@ -211,41 +254,6 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <Reveal className="mx-auto mt-12 max-w-3xl">
-            <div className="card-glow overflow-hidden rounded-2xl border border-white/10 bg-navy-900/60 p-8 sm:p-10">
-              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <StepIcon icon="camera" />
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
-                    Add-On Service
-                  </p>
-                  <h3 className="mt-1 text-xl font-bold text-white">
-                    {PHOTO_ENHANCEMENT.name}
-                  </h3>
-                </div>
-              </div>
-              <p className="mt-5 text-sm leading-relaxed text-neutral-400">
-                {PHOTO_ENHANCEMENT.shortDescription}
-              </p>
-              <p className="mt-3 text-xs text-neutral-500">
-                {PHOTO_ENHANCEMENT.disclaimer}
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/contact"
-                  className="btn-shimmer inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95"
-                >
-                  Get a Free Sample
-                </Link>
-                <Link
-                  href="/services/photo-enhancement"
-                  className="inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/5"
-                >
-                  See Pricing &amp; Details
-                </Link>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -287,42 +295,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 px-4 py-20 sm:px-6">
-        <Reveal className="mx-auto grid max-w-4xl grid-cols-1 overflow-hidden rounded-3xl border border-white/10 lg:grid-cols-2">
-          <div className="relative hidden aspect-square lg:block">
-            <Image
-              src={RESULTS_IMAGE.src}
-              alt={RESULTS_IMAGE.alt}
-              fill
-              loading="lazy"
-              sizes="(max-width: 1024px) 0px, 400px"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col justify-center bg-gradient-to-br from-brand/15 via-navy-900 to-accent/15 p-8 text-center sm:p-12 lg:text-left">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
-              Real Results
-            </p>
-            <p className="mt-4 text-xl font-semibold text-white sm:text-2xl">
-              {LIMO_RESULT.clicks} Google clicks in 28 days for 92 Limo, up from{" "}
-              {LIMO_RESULT.prevClicks} the month before.
-            </p>
-            <p className="mt-3 text-sm text-neutral-400">
-              {LIMO_RESULT.impressions} search impressions ({LIMO_RESULT.impressionsChange}) on the
-              website we built and manage, {LIMO_RESULT.period}. Source: Google Search Console.
-            </p>
-            <p className="mt-2 text-xs text-neutral-500">{LIMO_RESULT.note}</p>
-            <div className="mt-8">
-              <Link
-                href="/results"
-                className="text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-brand-light"
-              >
-                Read the full case study &rarr;
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
 
       <section className="border-t border-white/10 px-4 py-20 sm:px-6">
         <ExploreLinks

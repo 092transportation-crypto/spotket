@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
   // Permanent redirects for old dropshipping/ecommerce URLs that predate the
   // Spotket Digital rebuild — none of these routes exist in this codebase,
   // but Google may still have them indexed from the old site.
+  // Static sample sites in public/samples/<niche>/.../index.html (no JS, noindex). Files such as
+  // /samples/_assets/* are served directly; page URLs fall through to their index.html.
+  async rewrites() {
+    return [{ source: "/samples/:path*", destination: "/samples/:path*/index.html" }];
+  },
+  async headers() {
+    return [{ source: "/samples/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }];
+  },
   async redirects() {
     return [
       { source: "/shop", destination: "/", permanent: true },

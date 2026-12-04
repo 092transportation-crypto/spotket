@@ -11,11 +11,15 @@ import {
 } from "@/lib/site";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 
-export const metadata = pageMetadata(
+// Hidden 2026-12-03 (owner request): unlinked everywhere, out of the sitemap, noindex. Page kept.
+export const metadata = {
+  ...pageMetadata(
   "/services/photo-enhancement",
   "AI Listing Photo Enhancement",
   "AI-enhanced Airbnb, Zillow and realtor listing photos in 24-48 hours. From $50 for 5 photos: lighting, color and cleanup only, never the actual space.",
-);
+  ),
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+};
 
 export default function PhotoEnhancementPage() {
   const breadcrumb = breadcrumbSchema([

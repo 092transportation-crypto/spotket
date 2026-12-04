@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getBlogPost } from "@/lib/supabase";
 import { renderMarkdown } from "@/lib/markdown";
 import { fitDescription, fitTitle, pageMetadata } from "@/lib/seo";
-import { LANDING_PAGES } from "@/lib/site";
+import { PUBLIC_LANDING_PAGES as LANDING_PAGES } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 

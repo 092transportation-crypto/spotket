@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { FaqSection } from "@/components/faq-section";
-import { CONTACT_IMAGE, LANDING_PAGES, PRICING_TIERS } from "@/lib/site";
+import { CONTACT_IMAGE, LANDING_PAGES, PRICING_TIERS, PRO_TIER, PUBLIC_LANDING_PAGES, SAMPLE_SITES, isHiddenLandingSlug } from "@/lib/site";
 import { pageMetadata, breadcrumbSchema, fitDescription, fitTitle } from "@/lib/seo";
 import { getLandingPage } from "@/lib/supabase";
 import { renderMarkdown } from "@/lib/markdown";
@@ -31,7 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // file, but the root layout's title template appends that suffix again —
     // strip it here so the rendered <title> isn't doubled.
     const title = staticPage.metaTitle.replace(/ \| Spotket Digital$/, "");
-    return pageMetadata(`/lp/${slug}`, title, staticPage.metaDescription);
+    const meta = pageMetadata(`/lp/${slug}`, title, staticPage.metaDescription);
+    return isHiddenLandingSlug(slug)
+      ? { ...meta, robots: { index: false, follow: true, googleBot: { index: false, follow: true } } }
+      : meta;
   }
   const page = await getLandingPage(slug);
   if (!page) return { title: "Page not found" };
@@ -48,7 +51,9 @@ export default async function LandingPage({ params }: Props) {
       { name: "Guides", path: "/services" },
       { name: staticPage.h1, path: `/lp/${staticPage.slug}` },
     ]);
-    const related = LANDING_PAGES.filter((page) =>
+    const sample =
+      "sampleNiche" in staticPage ? SAMPLE_SITES.find((site) => site.niche === staticPage.sampleNiche) : undefined;
+    const related = PUBLIC_LANDING_PAGES.filter((page) =>
       (staticPage.relatedSlugs as readonly string[]).includes(page.slug),
     );
 
@@ -142,6 +147,53 @@ export default async function LandingPage({ params }: Props) {
           </p>
         </div>
 
+        {"localNotes" in staticPage && (
+          <div className="mx-auto mt-16 max-w-3xl">
+            <Reveal>
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">{staticPage.localHeading}</h2>
+            </Reveal>
+            <div className="mt-6 space-y-4">
+              {staticPage.localNotes.map((note) => (
+                <p key={note.slice(0, 40)} className="text-sm leading-relaxed text-neutral-300 sm:text-base">
+                  {note}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {"sampleNiche" in staticPage && sample && (
+          <div className="mx-auto mt-12 max-w-3xl">
+            <a
+              href={`/samples/${sample.niche}`}
+              target="_blank"
+              rel="noopener"
+              className="card-glow group flex flex-col gap-5 overflow-hidden rounded-2xl border border-white/10 bg-navy-900/60 p-4 sm:flex-row sm:items-center"
+            >
+              <div className="relative aspect-[8/5] w-full shrink-0 overflow-hidden rounded-xl border border-white/10 sm:w-56">
+                <Image
+                  src={`/samples/_thumbs/${sample.niche}.jpg`}
+                  alt={`Homepage of a sample website for ${sample.business}, a fictional ${sample.category.toLowerCase()}`}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 90vw, 224px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">See a sample</p>
+                <p className="mt-1 text-base font-semibold text-white">{sample.business}</p>
+                <p className="mt-1 text-sm text-neutral-400">
+                  A sample site we built for a fictional {sample.category.toLowerCase()} in {sample.city}. Made-up business, real design.
+                </p>
+                <span className="mt-3 inline-block text-sm font-semibold text-brand-light group-hover:text-white">
+                  Open the live sample &rarr;
+                </span>
+              </div>
+            </a>
+          </div>
+        )}
+
         <div className="mx-auto mt-16 max-w-3xl text-center">
           <Reveal className="rounded-2xl border border-white/10 bg-navy-900/60 p-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
@@ -153,6 +205,15 @@ export default async function LandingPage({ params }: Props) {
             <p className="mt-2 text-sm text-neutral-400">
               3-month minimum, then month to month. No setup fee. Cancel with 30 days&apos; notice.
             </p>
+            {"localNotes" in staticPage && (
+              <p className="mt-2 text-sm text-neutral-400">
+                Want your phone answered too?{" "}
+                <Link href="/pricing" className="text-brand-light hover:text-white">
+                  Pro
+                </Link>{" "}
+                adds an AI receptionist for ${PRO_TIER.price.toLocaleString("en-US")}/month.
+              </p>
+            )}
           </Reveal>
         </div>
 

@@ -16,10 +16,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) return { title: "Post not found" };
+  // Posts from HQ carry their own SEO title/description.
+  const metaTitle = "meta_title" in post && post.meta_title ? post.meta_title : post.title;
+  const metaDescription = "meta_description" in post && post.meta_description ? post.meta_description : "";
   return pageMetadata(
     `/blog/${slug}`,
-    fitTitle(post.title),
-    fitDescription(post.excerpt || `${post.title} — AI automation insights from Spotket Digital.`, post.content ?? ""),
+    fitTitle(metaTitle),
+    metaDescription ||
+      fitDescription(post.excerpt || `${post.title} — AI automation insights from Spotket Digital.`, post.content ?? ""),
   );
 }
 

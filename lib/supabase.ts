@@ -7,6 +7,7 @@
  * project exists.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { STATIC_BLOG_POSTS, getStaticBlogPost, type StaticBlogPost } from "@/lib/static-blog-posts";
 
 let cachedClient: SupabaseClient | null | undefined;
 
@@ -404,19 +405,25 @@ export const HIDDEN_BLOG_SLUGS: readonly string[] = [
 export const isHiddenBlogSlug = (slug: string) => HIDDEN_BLOG_SLUGS.includes(slug);
 export const visibleBlogPosts = <T extends { slug: string }>(rows: T[]) => rows.filter((r) => !isHiddenBlogSlug(r.slug));
 
+/** Supabase rows plus the hand-written posts in lib/static-blog-posts.ts, newest first. */
 export async function listBlogPosts() {
   const client = getClient();
-  if (!client) return [];
-  const { data, error } = await client.from("blog_posts").select("*").order("published_at", { ascending: false });
-  if (error) {
-    console.error("listBlogPosts failed:", error.message);
-    return [];
+  let rows: StaticBlogPost[] = [];
+  if (client) {
+    const { data, error } = await client.from("blog_posts").select("*").order("published_at", { ascending: false });
+    if (error) console.error("listBlogPosts failed:", error.message);
+    else rows = (data ?? []) as StaticBlogPost[];
   }
-  return visibleBlogPosts(data ?? []);
+  const staticSlugs = new Set(STATIC_BLOG_POSTS.map((post) => post.slug));
+  const merged = [...STATIC_BLOG_POSTS, ...rows.filter((row) => !staticSlugs.has(row.slug))];
+  merged.sort((a, b) => String(b.published_at ?? "").localeCompare(String(a.published_at ?? "")));
+  return visibleBlogPosts(merged);
 }
 
 export async function getBlogPost(slug: string) {
   if (isHiddenBlogSlug(slug)) return null;
+  const staticPost = getStaticBlogPost(slug);
+  if (staticPost) return staticPost;
   const client = getClient();
   if (!client) return null;
   const { data, error } = await client.from("blog_posts").select("*").eq("slug", slug).maybeSingle();
